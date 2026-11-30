@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Producto, servicio y recurso · OSS: los sistemas que operan la red · OSS: los sistemas que operan la red</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador convierte una venta en un servicio funcionando y lo mantiene vivo: producto, servicio y recurso, inventario físico y lógico, factibilidad y asignación de recursos, la orden de servicio, la orquestación, la activación, la fuerza de campo, la gestión de servicio y el camino hacia la red autónoma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="producto-servicio-recurso">
+<header class="topbar"><a class="brand" href="index.html"><b>OSS</b>: los sistemas que operan la red</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 12</span><h1>Producto, servicio y recurso: las tres capas que ordenan todo</h1><p class="lede">Lo que vende el BSS, lo que entrega el OSS y lo que se ocupa en la red son tres cosas distintas. Este capítulo las separa con una analogía de cocina, descompone el plan de Carmen pieza por pieza y muestra por qué esa separación le ahorra a un operador meses de trabajo cuando cambia de equipos.</p></header>
+<section><div class="prose"><p>Un lunes, el área de ingeniería de Fibra Ejemplo anuncia que las próximas centrales se equiparán con OLT de la marca B, más baratas que las de la marca A. En la reunión, la gerenta comercial pregunta lo único que le importa: «¿Tengo que cambiar algún plan, algún precio o alguna pantalla de venta?». La respuesta correcta es «no, ninguno». Que esa respuesta sea posible, y que sea cierta, depende de una decisión de diseño que se toma mucho antes: separar lo que se <b>vende</b> de lo que se <b>entrega</b> y de lo que se <b>usa</b> en la red.</p><p>Esas son las tres capas de este capítulo: <b>producto</b>, <b>servicio</b> y <b>recurso</b>. Las define el modelo de datos de la industria y las usan casi todos los sistemas de un operador, aunque cada uno les ponga otros nombres. Si las tienes claras, el resto del curso se ordena solo: el inventario guarda recursos, el gestor de órdenes trabaja con servicios y el BSS vende productos.</p></div></section>
+<section><h2>La analogía del restaurante</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en un restaurante. El <b>menú</b> dice «Lasaña de la casa, 12 dólares, con bebida incluida los martes». Eso es lo que el cliente pide y paga; no dice cuánta harina lleva. En la cocina hay un <b>recetario</b>: la lasaña necesita una masa, una salsa boloñesa y una bechamel, cada una con sus pasos y sus cantidades. El cliente nunca lo ve. Y en la <b>despensa</b> están los ingredientes: harina, tomates, carne, leche. Se cuentan, se acaban, se reponen y se apartan para los pedidos del día.</p></div><div class="prose"><p>Las tres capas del operador son esas tres partes del restaurante:</p><ul><li><b>El plato del menú es el producto</b>: lo que se vende, con su nombre comercial, su precio y sus promociones. «Hogar 500 + Voz».</li><li><b>La receta es el servicio</b>: lo que hay que entregar para que el producto exista, descrito en términos técnicos. «Un servicio de Internet de 500/250 y un servicio de telefonía».</li><li><b>Los ingredientes son los recursos</b>: lo que la red tiene en cantidad limitada y se le asigna a cada cliente. Un puerto, una ONT, una VLAN, una dirección IP, un número de teléfono.</li></ul><p>Fíjate en lo que la analogía deja ver. El mesero no necesita saber de qué marca es la harina, y el cocinero no necesita saber cuánto cuesta el plato. Si el proveedor de tomates cambia, <b>el menú no se reimprime</b>: solo se ajusta la receta, o ni eso. Y una misma salsa boloñesa sirve para la lasaña y para los espaguetis: las recetas se reutilizan.</p><p>La analogía tiene un límite. El plato se come y se termina; el servicio de Carmen dura años, y sus ingredientes (el puerto, la ONT, la VLAN) quedan ocupados todo ese tiempo. Por eso el operador no solo necesita recetas: necesita recordar qué ingredientes quedaron en cada plato servido. Esa memoria es el inventario de los capítulos 3 y 4.</p></div><figure class="fig fig-esquema" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:760px" role="img" aria-label="Las tres capas del operador. Arriba, el producto, en el catálogo de productos del BSS: Hogar 500 más Voz, su precio y promoción y su plazo; corresponde al menú del restaurante y le habla a ventas y finanzas. En el medio, el servicio, en el catálogo de servicios del OSS, con dos pisos: los servicios que ve el cliente (CFS), Internet 500/250 y Telefonía fija, y los servicios técnicos (RFS), acceso GPON, sesión IPoE y línea SIP; corresponde al recetario. Abajo, los recursos, en el inventario: puerto de la caja NAP, puerto PON, ONT, VLAN, dirección IP, perfil de velocidad y número de teléfono; corresponde a la despensa y le habla a la red.">
+  <defs>
+    <marker id="o21-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  
+  <text x="20" y="58" class="t t-b">Menú</text><text x="20" y="78" class="t t-m" style="font-size:12px">el plato y su precio</text>
+  <text x="20" y="200" class="t t-b">Recetario</text><text x="20" y="220" class="t t-m" style="font-size:12px">cómo se prepara</text>
+  <text x="20" y="360" class="t t-b">Despensa</text><text x="20" y="380" class="t t-m" style="font-size:12px">lo que se gasta</text>
+
+  
+  <rect x="180" y="16" width="590" height="96" rx="12" class="d-sis"/>
+  <text x="196" y="40" class="t t-b k-sis">PRODUCTO · catálogo de productos del BSS</text>
+  <rect x="196" y="56" width="170" height="40" rx="8" class="caja"/><text x="281" y="81" text-anchor="middle" class="t t-b">«Hogar 500 + Voz»</text>
+  <rect x="380" y="56" width="180" height="40" rx="8" class="caja"/><text x="470" y="81" text-anchor="middle" class="t">precio y promoción</text>
+  <rect x="574" y="56" width="180" height="40" rx="8" class="caja"/><text x="664" y="81" text-anchor="middle" class="t">plazo de 12 meses</text>
+
+  <line x1="475" y1="114" x2="475" y2="136" class="ln" style="stroke-width:2" marker-end="url(#o21-fl)"/>
+
+  
+  <rect x="180" y="140" width="590" height="152" rx="12" class="c-tra"/>
+  <text x="196" y="164" class="t t-b k-tra">SERVICIO · catálogo de servicios del OSS</text>
+  <text x="196" y="196" class="t t-b" style="font-size:12px">CFS</text><text x="196" y="212" class="t t-m" style="font-size:12px">lo ve el cliente</text>
+  <rect x="300" y="178" width="190" height="40" rx="8" class="caja"/><text x="395" y="203" text-anchor="middle" class="t">Internet 500/250</text>
+  <rect x="510" y="178" width="190" height="40" rx="8" class="caja"/><text x="605" y="203" text-anchor="middle" class="t">Telefonía fija</text>
+  <text x="196" y="256" class="t t-b" style="font-size:12px">RFS</text><text x="196" y="272" class="t t-m" style="font-size:12px">solo lo ve la red</text>
+  <rect x="300" y="238" width="130" height="40" rx="8" class="c-apl"/><text x="365" y="263" text-anchor="middle" class="t">Acceso GPON</text>
+  <rect x="442" y="238" width="130" height="40" rx="8" class="c-apl"/><text x="507" y="263" text-anchor="middle" class="t">Sesión IPoE</text>
+  <rect x="584" y="238" width="130" height="40" rx="8" class="c-apl"/><text x="649" y="263" text-anchor="middle" class="t">Línea SIP</text>
+
+  <line x1="475" y1="294" x2="475" y2="316" class="ln" style="stroke-width:2" marker-end="url(#o21-fl)"/>
+
+  
+  <rect x="180" y="320" width="590" height="96" rx="12" class="d-oper"/>
+  <text x="196" y="344" class="t t-b k-oper">RECURSO · inventario físico y lógico</text>
+  <g style="font-size:12px">
+    <rect x="196" y="358" width="78" height="40" rx="8" class="caja"/><text x="235" y="383" text-anchor="middle" class="t" style="font-size:12px">puerto NAP</text>
+    <rect x="280" y="358" width="78" height="40" rx="8" class="caja"/><text x="319" y="383" text-anchor="middle" class="t" style="font-size:12px">puerto PON</text>
+    <rect x="364" y="358" width="60" height="40" rx="8" class="caja"/><text x="394" y="383" text-anchor="middle" class="t" style="font-size:12px">ONT</text>
+    <rect x="430" y="358" width="60" height="40" rx="8" class="caja"/><text x="460" y="383" text-anchor="middle" class="t" style="font-size:12px">VLAN</text>
+    <rect x="496" y="358" width="78" height="40" rx="8" class="caja"/><text x="535" y="383" text-anchor="middle" class="t" style="font-size:12px">dirección IP</text>
+    <rect x="580" y="358" width="68" height="40" rx="8" class="caja"/><text x="614" y="383" text-anchor="middle" class="t" style="font-size:12px">perfil</text>
+    <rect x="654" y="358" width="100" height="40" rx="8" class="caja"/><text x="704" y="383" text-anchor="middle" class="t" style="font-size:12px">número fijo</text>
+  </g>
+
+  
+  <text x="790" y="58" class="t t-b k-sis">Ventas y finanzas</text><text x="790" y="78" class="t t-m" style="font-size:12px">precio, plazo, factura</text>
+  <text x="790" y="200" class="t t-b k-tra">El OSS</text><text x="790" y="220" class="t t-m" style="font-size:12px">qué hay que entregar</text>
+  <text x="790" y="360" class="t t-b k-oper">La red</text><text x="790" y="380" class="t t-m" style="font-size:12px">qué se ocupa y se cuenta</text>
+</svg></div><figcaption><b>Las tres capas.</b> Tres franjas, de arriba hacia abajo. Arriba, en naranja, el producto, que vive en el catálogo de productos del BSS: nombre, precio, promoción y plazo. En el medio, en violeta, el servicio, que vive en el catálogo de servicios del OSS, partido en dos pisos: el servicio que ve el cliente (CFS, en cajas blancas) y el servicio técnico (RFS, en fucsia). Abajo, en azul, los recursos, que viven en el inventario: puerto, ONT, VLAN, IP, perfil y número. A la izquierda, la pieza del restaurante que corresponde a cada franja: menú, recetario y despensa. A la derecha, quién habla en esa capa: ventas y finanzas arriba, el OSS en el medio, la red abajo.</figcaption></figure></section>
+<section><h2>Producto: lo que se vende</h2><div class="prose"><p>El <b>producto</b> (<i>product</i>) es lo que el cliente compra y el operador factura. Vive en el <b>catálogo de productos</b> (<i>product catalog</i>) del BSS, que es el dueño de esta capa; el curso <a href="https://aaramirez.github.io/bss/temario.html" target="_blank" rel="noopener">BSS: los sistemas del negocio del operador</a> lo estudia a fondo. Aquí basta con saber qué tiene y qué no.</p><p>El modelo de datos del TM Forum, el <b>SID</b> (<i>Shared Information/Data model</i>, modelo compartido de información y datos), distingue dos piezas dentro del producto:</p><ul><li>La <b>especificación de producto</b> (<i>product specification</i>): qué es, en términos comerciales. «Internet residencial de 500 megas de bajada y 250 de subida, con una línea de teléfono fija».</li><li>La <b>oferta de producto</b> (<i>product offering</i>): cómo se vende. Precio mensual, cargo de instalación, promoción de tres meses, plazo de 12 meses, canales donde se ofrece (web, tienda, televenta) y desde cuándo hasta cuándo está a la venta.</li></ul><p>Una misma especificación puede tener varias ofertas: «Hogar 500 + Voz» a precio normal en la tienda y con descuento en la web durante diciembre. Para la red son idénticas; para facturación, no.</p><p>Cuando Carmen compra, el BSS crea su <b>producto</b> como una instancia: «Carmen Díaz tiene un Hogar 500 + Voz desde el 3 de diciembre, pedido <code>PC-48213</code>». Ese registro sabe el precio, el plazo y la fecha de corte, pero <b>no sabe nada de la red</b>: ni el puerto, ni la VLAN, ni la marca de la ONT. Lo único técnico que lleva son las <b>características</b> (<i>characteristics</i>) que el cliente eligió y que el OSS necesita: la velocidad, si quiere voz, la dirección de instalación.</p><p>Esa es la frontera: <b>el producto dice qué se prometió; el servicio, cómo se cumple.</b></p></div></section>
+<section><h2>Servicio orientado al cliente (CFS) y servicio orientado al recurso (RFS)</h2><div class="prose"><p>La capa del servicio es la del OSS, y tiene dos pisos que conviene no mezclar.</p><p>El <b>CFS</b> (<i>Customer Facing Service</i>, servicio orientado al cliente) es el servicio tal como lo percibe y lo nombra el cliente: «mi Internet» y «mi teléfono». Tiene características que el cliente entiende, como la velocidad o el número de línea, y <b>no dice con qué tecnología se entrega</b>. El Internet de 500/250 de Carmen es el mismo CFS si le llega por fibra GPON, por XGS-PON o por radio. Por eso al CFS también se le llama servicio comercialmente visible: es lo que el BSS pide en la orden y lo que atención ve en la pantalla.</p><p>El <b>RFS</b> (<i>Resource Facing Service</i>, servicio orientado al recurso) es el servicio técnico que la red necesita para que el CFS funcione. El cliente nunca lo ve ni lo nombra, y <b>sí depende de la tecnología</b>. Para el Internet de Carmen hacen falta, entre otros:</p><ul><li>un <b>acceso GPON</b>: la ONT dada de alta en un puerto PON, con su canal de gestión;</li><li>una <b>sesión de banda ancha</b> en el BNG, del tipo <b>IPoE</b> (<i>IP over Ethernet</i>, IP sobre Ethernet), con el perfil de velocidad del plan;</li></ul><p>y para su teléfono:</p><ul><li>una <b>línea SIP</b> en la plataforma de voz: una cuenta del protocolo <b>SIP</b> (<i>Session Initiation Protocol</i>, protocolo de inicio de sesión), el que usan los teléfonos sobre IP para registrarse y hacer llamadas, con el número asignado.</li></ul><div class="tbl"><table><thead><tr><th></th><th>CFS</th><th>RFS</th></tr></thead><tbody><tr><td>Quién lo ve</td><td>El cliente, el BSS, atención</td><td>Solo el OSS y la red</td></tr><tr><td>Ejemplo</td><td>Internet 500/250, Telefonía fija</td><td>Acceso GPON, sesión IPoE, línea SIP</td></tr><tr><td>Depende de la tecnología</td><td>No</td><td>Sí</td></tr><tr><td>Si cambia la tecnología</td><td>Queda igual</td><td>Cambia o se reemplaza</td></tr></tbody></table></div><p>La regla práctica para distinguirlos: <b>si el cliente podría reclamar por él con sus propias palabras, es un CFS</b>. «Se me cayó el Internet» es un reclamo sobre un CFS. Nadie llama para decir «se cayó mi sesión IPoE».</p><p>Hay un detalle importante. Un RFS puede servir a varios CFS. El acceso GPON de Carmen es uno solo, y por él viajan su Internet y su teléfono. Si un día Carmen da de baja la voz, se borra la línea SIP, pero el acceso GPON se queda, porque el Internet lo sigue usando. Si el OSS no supiera que ese RFS es compartido, podría liberar el puerto al dar de baja la voz y dejarla sin Internet. El capítulo 11 vuelve sobre esta trampa en las bajas.</p></div></section>
+<section><h2>Recursos: lo que se ocupa en la red</h2><div class="prose"><p>Los <b>recursos</b> (<i>resources</i>) son las cosas concretas de la red que se asignan a un servicio. Tienen tres rasgos que los separan de los servicios: son <b>finitos</b> (hay 64 lugares de ONT por puerto PON en el diseño de Las Acacias, y no más), tienen <b>estado</b> (libre, reservado, asignado, en reparación) y <b>se pueden contar</b> (cuántos quedan libres en una caja, en un puerto, en un bloque de direcciones).</p><p>Se dividen en dos familias. Los <b>recursos físicos</b> (<i>physical resources</i>) se pueden tocar: un puerto de la caja NAP, un puerto PON, una ONT. Los <b>recursos lógicos</b> (<i>logical resources</i>) se configuran: una VLAN, una dirección IP, un perfil de velocidad, un número de teléfono. El capítulo 3 trata los primeros y el 4, los segundos.</p><p>Estos son los de Carmen:</p><div class="tbl"><table><thead><tr><th>Recurso</th><th>Tipo</th><th>Valor de Carmen</th><th>Se acaba</th><th>Quién lo usa</th></tr></thead><tbody><tr><td>Puerto de la caja <b>NAP</b> (<i>Network Access Point</i>, punto de acceso a la red, la caja de la manzana donde se conecta el cable de cada casa)</td><td>Físico</td><td>Puerto 6 de <code>NAP-ACA-14</code></td><td>Sí: 16 por caja</td><td>Acceso GPON</td></tr><tr><td>Puerto <b>PON</b> (<i>Passive Optical Network</i>, red óptica pasiva)</td><td>Físico</td><td><code>0/5/3</code> de la <code>OLT-NORTE-1</code></td><td>Sí: 64 ONT por puerto</td><td>Acceso GPON</td></tr><tr><td>Número de ONT en el puerto</td><td>Lógico</td><td>5 (<code>0/5/3/5</code>)</td><td>Sí: hasta 128 por puerto en muchas OLT GPON</td><td>Acceso GPON</td></tr><tr><td><b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica)</td><td>Físico</td><td>Marca A, serie <code>EJMP0002D214</code></td><td>Sí: las que haya en bodega</td><td>Acceso GPON</td></tr><tr><td><b>VLAN</b> (<i>Virtual LAN</i>, red local virtual)</td><td>Lógico</td><td>100 Internet, 30 voz, 50 gestión</td><td>Sí: 4.094 por dominio</td><td>Sesión, línea SIP, acceso</td></tr><tr><td>Perfil de velocidad</td><td>Lógico</td><td>500/250</td><td>No: se comparte</td><td>Sesión IPoE</td></tr><tr><td>Dirección IP</td><td>Lógico</td><td><code>100.64.12.142</code>, del bloque del <code>BNG-NORTE-1</code></td><td>Sí: las del bloque</td><td>Sesión IPoE</td></tr><tr><td>Número de teléfono</td><td>Lógico</td><td><code>(02) 555-0148</code></td><td>Sí: los del plan de numeración</td><td>Línea SIP</td></tr></tbody></table></div><p>Dos filas merecen comentario. El <b>perfil de velocidad</b> es un recurso que no se agota: cientos de clientes usan el mismo perfil 500/250. Se registra igual, porque el servicio tiene que decir cuál usa, pero nadie lo «reserva». Y la VLAN 100 tampoco es solo de Carmen: en el diseño de Fibra Ejemplo todos los clientes residenciales de la OLT comparten la VLAN de Internet, y cada cliente se distingue por su puerto y su número de ONT. El curso <a href="https://aaramirez.github.io/olt/temario.html" target="_blank" rel="noopener">OLT: la cabecera de la red de fibra</a> explica cómo la OLT separa ese tráfico.</p></div></section>
+<section><h2>El catálogo de servicios: las recetas técnicas, versionadas</h2><div class="prose"><p>El <b>catálogo de servicios</b> (<i>service catalog</i>) es el recetario del OSS. Para cada CFS y cada RFS guarda una <b>especificación de servicio</b> (<i>service specification</i>): un molde que dice qué características tiene, qué valores admite, de qué otros servicios depende y qué recursos necesita. A su lado hay un <b>catálogo de recursos</b> (<i>resource catalog</i>) con los moldes de cada tipo de recurso: qué es un «puerto PON GPON», qué datos tiene una «ONT marca A».</p><p>La especificación del CFS de Internet residencial de Fibra Ejemplo, simplificada, dice:</p><ul><li><b>Nombre e identificador</b>: <code>CFS-INTERNET-RES</code>, versión 3.</li><li><b>Características</b>: velocidad de bajada (200, 500 o 1.000 Mbps), velocidad de subida (la mitad de la bajada), dirección IP fija (sí o no).</li><li><b>Depende de</b>: un RFS de acceso (<code>RFS-ACCESO-GPON</code> o, desde la versión 3, <code>RFS-ACCESO-XGSPON</code>) y un RFS de sesión (<code>RFS-SESION-IPOE</code>).</li><li><b>Reglas</b>: 1.000 Mbps solo si el acceso es XGS-PON o si el puerto GPON tiene capacidad; IP fija solo con un recargo del producto.</li></ul><p>Con esa receta, el gestor de órdenes no improvisa: lee el molde y sabe qué hijos crear y qué recursos pedir. Así, agregar un plan nuevo de 800 megas es agregar un valor a una característica y probarlo, no programar un flujo nuevo.</p><h3>Versiones y ciclo de vida</h3><p>Las recetas cambian. Un día la sesión pasa de <b>PPPoE</b> (<i>Point-to-Point Protocol over Ethernet</i>, protocolo punto a punto sobre Ethernet) a IPoE; otro día se agrega XGS-PON. Si el catálogo cambiara la receta sin más, los servicios ya instalados quedarían descritos con un molde que ya no es el suyo. Por eso cada especificación tiene <b>versión</b> (<i>version</i>) y <b>estado de ciclo de vida</b> (<i>lifecycle status</i>): en diseño, en pruebas, activa, en retiro y retirada.</p><p>Las reglas de fondo son tres. <b>Las órdenes nuevas usan la versión activa.</b> <b>Cada servicio instalado recuerda con qué versión se construyó.</b> Y <b>una versión no se retira mientras queden servicios vivos que la usen</b>, salvo que se los migre. Así conviven, en la misma red, clientes con la receta de 2022 y clientes con la de este año, y el OSS sabe tratar a cada uno.</p></div><figure class="fig fig-esquema" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 380" style="min-width:760px" role="img" aria-label="Línea de tiempo de tres versiones del CFS de Internet residencial entre 2021 y 2027. La versión 1, con sesión PPPoE y solo GPON, estuvo activa de 2021 a 2023, en retiro hasta 2024 y hoy está retirada, sin servicios vivos. La versión 2, con sesión IPoE y solo GPON, estuvo activa de 2023 a 2025 y hoy está en retiro, con unos 61.000 servicios vivos. La versión 3, con IPoE y GPON o XGS-PON, está activa desde 2025, tiene unos 39.000 servicios vivos y con ella se armó el pedido de Carmen. Flechas punteadas muestran migraciones de clientes de la versión 1 a la 2 y de la 2 a la 3.">
+  <defs>
+    <marker id="o24-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  
+  <line x1="160" y1="320" x2="920" y2="320" class="ln" style="stroke-width:1.5"/>
+  <g class="t t-m" style="font-size:12px" text-anchor="middle">
+    <text x="190" y="340">2021</text><text x="310" y="340">2022</text><text x="430" y="340">2023</text><text x="550" y="340">2024</text><text x="670" y="340">2025</text><text x="790" y="340">2026</text><text x="900" y="340">2027</text>
+  </g>
+  <line x1="898" y1="40" x2="898" y2="320" class="ln ln-d" style="stroke-width:1.5"/>
+  <text x="894" y="34" text-anchor="end" class="t t-b" style="font-size:12px">hoy</text>
+
+  
+  <text x="20" y="80" class="t t-b">Versión 1</text><text x="20" y="98" class="t t-m" style="font-size:12px">PPPoE · GPON</text>
+  <rect x="190" y="66" width="240" height="30" rx="6" style="fill:var(--good-soft);stroke:var(--good)"/><text x="310" y="86" text-anchor="middle" class="t" style="font-size:12px">activa</text>
+  <rect x="430" y="66" width="120" height="30" rx="6" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="490" y="86" text-anchor="middle" class="t" style="font-size:12px">en retiro</text>
+  <rect x="550" y="66" width="348" height="30" rx="6" style="fill:var(--grid);stroke:var(--line)"/><text x="724" y="86" text-anchor="middle" class="t t-m" style="font-size:12px">retirada</text>
+  <text x="190" y="116" class="t t-m" style="font-size:12px">hoy: 0 servicios vivos</text>
+
+  
+  <text x="20" y="170" class="t t-b">Versión 2</text><text x="20" y="188" class="t t-m" style="font-size:12px">IPoE · GPON</text>
+  <rect x="430" y="156" width="240" height="30" rx="6" style="fill:var(--good-soft);stroke:var(--good)"/><text x="550" y="176" text-anchor="middle" class="t" style="font-size:12px">activa</text>
+  <rect x="670" y="156" width="228" height="30" rx="6" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="784" y="176" text-anchor="middle" class="t" style="font-size:12px">en retiro: no se vende</text>
+  <text x="430" y="206" class="t t-m" style="font-size:12px">hoy: unos 61.000 servicios vivos</text>
+
+  
+  <text x="20" y="260" class="t t-b">Versión 3</text><text x="20" y="278" class="t t-m" style="font-size:12px">IPoE · GPON o XGS-PON</text>
+  <rect x="670" y="246" width="228" height="30" rx="6" style="fill:var(--good-soft);stroke:var(--good)"/><text x="784" y="266" text-anchor="middle" class="t" style="font-size:12px">activa: órdenes nuevas</text>
+  <text x="670" y="296" class="t t-m" style="font-size:12px">hoy: unos 39.000 · aquí está Carmen</text>
+
+  
+  <path d="M500 98 C 500 130, 470 130, 470 152" class="ln ln-d" style="stroke-width:1.8" marker-end="url(#o24-fl)"/>
+  <text x="508" y="132" class="t t-m" style="font-size:12px">migración</text>
+  <path d="M740 188 C 740 220, 720 220, 720 242" class="ln ln-d" style="stroke-width:1.8" marker-end="url(#o24-fl)"/>
+  <text x="748" y="226" class="t t-m" style="font-size:12px">migración por lotes</text>
+
+  <text x="480" y="370" text-anchor="middle" class="t t-m" style="font-size:12px">Una versión no se retira mientras le queden servicios vivos. Cifras de ejemplo de Fibra Ejemplo.</text>
+</svg></div><figcaption><b>Tres versiones de una misma receta.</b> Una línea de tiempo de izquierda a derecha con tres barras, una por versión del CFS de Internet residencial. La versión 1 (sesión PPPoE, solo GPON) estuvo activa al principio y hoy está retirada: ya no le quedan clientes. La versión 2 (sesión IPoE, solo GPON) está en retiro: no se vende, pero sigue sosteniendo a miles de clientes instalados. La versión 3 (IPoE, GPON o XGS-PON) es la activa: con ella se armó el pedido de Carmen. Debajo de cada barra, cuántos servicios vivos la usan; las flechas punteadas muestran las migraciones de clientes de una versión a la siguiente.</figcaption></figure><div class="prose"><p>En el mercado, el TM Forum publica dos APIs para estos catálogos: la <b>TMF633</b> (<i>Service Catalog</i>) y la <b>TMF634</b> (<i>Resource Catalog</i>); la del catálogo de productos del BSS es la <b>TMF620</b> (<i>Product Catalog</i>). Míralas por dentro.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mira cómo una especificación de producto apunta a la de servicio</h3></div><p>Vas a descargar las especificaciones públicas del catálogo de productos (TMF620) y del catálogo de servicios (TMF633) del TM Forum y listar los campos de sus moldes. Solo descargas dos archivos de texto a tu carpeta actual.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -sL -o tmf620.json https://raw.githubusercontent.com/tmforum-apis/TMF620_ProductCatalog/main/TMF620-ProductCatalog-v4.1.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl.exe -sL -o tmf633.json https://raw.githubusercontent.com/tmforum-apis/TMF633_ServiceCatalog/main/TMF633-ServiceCatalog-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Get-Content tmf620.json -Raw | ConvertFrom-Json).definitions.ProductSpecification.properties.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Get-Content tmf633.json -Raw | ConvertFrom-Json).definitions.ServiceSpecification.properties.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Get-Content tmf633.json -Raw | ConvertFrom-Json).definitions.ResourceSpecificationRef.properties.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -sL -o tmf620.json https://raw.githubusercontent.com/tmforum-apis/TMF620_ProductCatalog/main/TMF620-ProductCatalog-v4.1.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -sL -o tmf633.json https://raw.githubusercontent.com/tmforum-apis/TMF633_ServiceCatalog/main/TMF633-ServiceCatalog-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; print(list(json.load(open('tmf620.json'))['definitions']['ProductSpecification']['properties']))"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; print(list(json.load(open('tmf633.json'))['definitions']['ServiceSpecification']['properties']))"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; print(list(json.load(open('tmf633.json'))['definitions']['ResourceSpecificationRef']['properties']))"</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la lista de la especificación de producto (TMF620) busca <code>serviceSpecification</code> y <code>resourceSpecification</code>: son las flechas que bajan del producto a las otras capas.</span></li><li><span>En la especificación de servicio (TMF633) busca <code>version</code>, <code>lifecycleStatus</code>, <code>specCharacteristic</code>, <code>serviceSpecRelationship</code> y <code>resourceSpecification</code>.</span></li><li><span>Mira qué datos tiene una referencia a un recurso: un identificador, un nombre y una versión, nada más. Borra los archivos al terminar.</span></li></ol><p><b>Qué observar:</b> el producto no copia las recetas: las <b>referencia</b> por identificador y versión, y la especificación de servicio hace lo mismo con los recursos. Cada capa apunta a la de abajo sin meterse en ella. Los campos <code>version</code> y <code>lifecycleStatus</code> son el versionado de esta sección, y <code>serviceSpecRelationship</code> es como se dice, en la norma, que un CFS depende de un RFS. Si los nombres cambiaron, el TM Forum pudo publicar una versión nueva; los archivos de esta versión siguen en los mismos repositorios.</p></div></section>
+<section><h2>Descomponer un plan de 500 megas con telefonía</h2><div class="prose"><p>Ahora junta todo con el pedido de Carmen. <b>Descomponer</b> (<i>decompose</i>) es partir lo que se vendió en servicios y recursos siguiendo las recetas. Lo hace el gestor de órdenes, el tema del capítulo 6, pero la lógica es la de este capítulo.</p><ol class="steps"><li><span><b>Del producto a los CFS.</b> El BSS manda la orden de servicio <code>OS-77120</code> para el producto «Hogar 500 + Voz». La especificación del producto dice que se realiza con dos CFS: <code>CFS-INTERNET-RES</code> con bajada 500 y subida 250, y <code>CFS-VOZ-RES</code> con una línea.</span></li><li><span><b>De cada CFS a sus RFS.</b> El catálogo dice que el Internet necesita un <code>RFS-ACCESO-GPON</code> (porque en la dirección de Carmen la red es GPON) y un <code>RFS-SESION-IPOE</code>; la voz necesita un <code>RFS-LINEA-SIP</code> y <b>el mismo</b> acceso. El gestor no crea dos accesos: reconoce que ya hay uno en la orden y lo comparte.</span></li><li><span><b>De cada RFS a sus recursos.</b> El acceso GPON pide al inventario un puerto en la caja NAP, un puerto PON con lugar, un número de ONT y una ONT (la que el técnico instale); la sesión pide el perfil 500/250 y una dirección del bloque del BNG; la línea SIP pide un número de teléfono y la VLAN 30.</span></li></ol></div><figure class="fig fig-esquema" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:780px" role="img" aria-label="Árbol de descomposición del producto Hogar 500 más Voz de Carmen. Del producto salen dos CFS: Internet 500/250 y Telefonía fija. El Internet depende de dos RFS, la sesión IPoE y el acceso GPON; la telefonía depende del mismo acceso GPON y de la línea SIP. De la sesión cuelgan el perfil 500/250, la VLAN 100 y la IP 100.64.12.142. Del acceso cuelgan el puerto 6 de la caja NAP-ACA-14, el puerto PON 0/5/3 con la ONT número 5, la ONT EJMP0002D214 y la VLAN 50 de gestión. De la línea SIP cuelgan el número (02) 555-0148 y la VLAN 30.">
+  <defs>
+    <marker id="o22-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  
+  <text x="20" y="44" class="t t-b k-sis">PRODUCTO</text>
+  <text x="20" y="138" class="t t-b k-tra">CFS</text>
+  <text x="20" y="238" class="t t-b k-apl">RFS</text>
+  <text x="20" y="300" class="t t-b k-oper">RECURSOS</text>
+
+  
+  <rect x="360" y="16" width="240" height="48" rx="10" class="d-sis"/>
+  <text x="480" y="38" text-anchor="middle" class="t t-b">«Hogar 500 + Voz»</text>
+  <text x="480" y="55" text-anchor="middle" class="t t-m" style="font-size:12px">pedido PC-48213</text>
+
+  
+  <line x1="440" y1="64" x2="320" y2="110" class="ln" style="stroke-width:1.8" marker-end="url(#o22-fl)"/>
+  <line x1="520" y1="64" x2="650" y2="110" class="ln" style="stroke-width:1.8" marker-end="url(#o22-fl)"/>
+
+  
+  <rect x="200" y="112" width="220" height="44" rx="10" class="c-tra"/><text x="310" y="139" text-anchor="middle" class="t t-b">Internet 500/250</text>
+  <rect x="540" y="112" width="220" height="44" rx="10" class="c-tra"/><text x="650" y="139" text-anchor="middle" class="t t-b">Telefonía fija</text>
+
+  
+  <line x1="270" y1="156" x2="200" y2="208" class="ln" style="stroke-width:1.8" marker-end="url(#o22-fl)"/>
+  <line x1="350" y1="156" x2="450" y2="208" class="ln" style="stroke-width:2.6" marker-end="url(#o22-fl)"/>
+  <line x1="610" y1="156" x2="510" y2="208" class="ln" style="stroke-width:2.6" marker-end="url(#o22-fl)"/>
+  <line x1="690" y1="156" x2="770" y2="208" class="ln" style="stroke-width:1.8" marker-end="url(#o22-fl)"/>
+
+  
+  <rect x="100" y="210" width="190" height="44" rx="10" class="c-apl"/><text x="195" y="237" text-anchor="middle" class="t t-b">Sesión IPoE</text>
+  <rect x="380" y="210" width="200" height="44" rx="10" class="c-apl" style="stroke-width:2.6"/><text x="480" y="230" text-anchor="middle" class="t t-b">Acceso GPON</text><text x="480" y="247" text-anchor="middle" class="t" style="font-size:12px">compartido</text>
+  <rect x="680" y="210" width="190" height="44" rx="10" class="c-apl"/><text x="775" y="237" text-anchor="middle" class="t t-b">Línea SIP</text>
+
+  
+  <g class="ln" style="stroke-width:1.2">
+    <line x1="160" y1="254" x2="85" y2="312"/><line x1="195" y1="254" x2="205" y2="312"/><line x1="230" y1="254" x2="160" y2="382"/>
+    <line x1="430" y1="254" x2="375" y2="312"/><line x1="480" y1="254" x2="550" y2="312"/><line x1="450" y1="254" x2="385" y2="382"/><line x1="520" y1="254" x2="540" y2="382"/>
+    <line x1="760" y1="254" x2="780" y2="312"/><line x1="800" y1="254" x2="815" y2="382"/>
+  </g>
+
+  
+  <rect x="20" y="312" width="130" height="44" rx="8" class="d-oper"/><text x="85" y="339" text-anchor="middle" class="t" style="font-size:12px">perfil 500/250</text>
+  <rect x="160" y="312" width="90" height="44" rx="8" class="d-oper"/><text x="205" y="339" text-anchor="middle" class="t" style="font-size:12px">VLAN 100</text>
+  <rect x="290" y="312" width="170" height="44" rx="8" class="d-oper"/><text x="375" y="331" text-anchor="middle" class="t t-mono" style="font-size:12px">NAP-ACA-14</text><text x="375" y="348" text-anchor="middle" class="t" style="font-size:12px">puerto 6</text>
+  <rect x="470" y="312" width="160" height="44" rx="8" class="d-oper"/><text x="550" y="331" text-anchor="middle" class="t t-mono" style="font-size:12px">PON 0/5/3</text><text x="550" y="348" text-anchor="middle" class="t" style="font-size:12px">ONT número 5</text>
+  <rect x="700" y="312" width="160" height="44" rx="8" class="d-oper"/><text x="780" y="339" text-anchor="middle" class="t t-mono" style="font-size:12px">(02) 555-0148</text>
+  
+  <rect x="60" y="382" width="200" height="44" rx="8" class="d-oper"/><text x="160" y="409" text-anchor="middle" class="t t-mono" style="font-size:12px">IP 100.64.12.142</text>
+  <rect x="290" y="382" width="190" height="44" rx="8" class="d-oper"/><text x="385" y="401" text-anchor="middle" class="t" style="font-size:12px">ONT marca A</text><text x="385" y="418" text-anchor="middle" class="t t-mono" style="font-size:12px">EJMP0002D214</text>
+  <rect x="495" y="382" width="90" height="44" rx="8" class="d-oper"/><text x="540" y="409" text-anchor="middle" class="t" style="font-size:12px">VLAN 50</text>
+  <rect x="770" y="382" width="90" height="44" rx="8" class="d-oper"/><text x="815" y="409" text-anchor="middle" class="t" style="font-size:12px">VLAN 30</text>
+
+  <text x="480" y="458" text-anchor="middle" class="t t-m" style="font-size:12px">Las flechas gruesas llegan al acceso GPON desde los dos CFS: si se da de baja la voz, el acceso y sus recursos se quedan.</text>
+</svg></div><figcaption><b>El árbol de «Hogar 500 + Voz».</b> De arriba hacia abajo. En la raíz, en naranja, el producto de Carmen. Debajo, en violeta, sus dos CFS: Internet 500/250 y Telefonía fija. Debajo, en fucsia, los tres RFS: acceso GPON, sesión IPoE y línea SIP; el acceso GPON tiene dos flechas gruesas que llegan desde arriba, porque lo comparten el Internet y la voz. En la fila de abajo, en azul, los recursos con los valores de Carmen: puerto 6 de NAP-ACA-14, puerto PON 0/5/3 con la ONT 5, la ONT EJMP0002D214 y la VLAN 50 cuelgan del acceso; el perfil 500/250, la VLAN 100 y la IP 100.64.12.142, de la sesión; el número (02) 555-0148 y la VLAN 30, de la línea SIP.</figcaption></figure><div class="prose"><p>El orden también importa, y sale de las mismas recetas: no se puede abrir la sesión antes de que exista el acceso, ni registrar la línea SIP antes de que la ONT esté en línea. La figura siguiente muestra la conversación entre sistemas mientras se arma el árbol.</p></div><figure class="fig fig-flujo" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 980 520" style="min-width:800px" role="img" aria-label="Flujo de la descomposición de la orden de Carmen entre cuatro participantes. Uno: el BSS manda al gestor de órdenes la orden OS-77120 con dos CFS. Dos y tres: el gestor pide al catálogo de servicios la receta del Internet y recibe la versión 3, que pide un acceso GPON y una sesión IPoE. Cuatro y cinco: pide la receta de la voz y recibe una línea SIP más el mismo acceso, compartido. Seis y siete: el gestor pide al inventario los recursos de los tres RFS y recibe nueve recursos reservados. Ocho: el gestor arma el plan con dos CFS, tres RFS y nueve recursos. Todas las fases tardan segundos.">
+  <defs>
+    <marker id="o23-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="o23-fl-bss" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+  </defs>
+  
+  <rect x="20" y="14" width="140" height="50" rx="9" class="d-sis"/><text x="90" y="44" text-anchor="middle" class="t t-b">BSS</text>
+  <rect x="230" y="14" width="140" height="50" rx="9" class="c-tra"/><text x="300" y="36" text-anchor="middle" class="t t-b">Gestor</text><text x="300" y="54" text-anchor="middle" class="t t-b">de órdenes</text>
+  <rect x="440" y="14" width="140" height="50" rx="9" class="c-tra"/><text x="510" y="36" text-anchor="middle" class="t t-b">Catálogo</text><text x="510" y="54" text-anchor="middle" class="t t-b">de servicios</text>
+  <rect x="650" y="14" width="140" height="50" rx="9" class="c-tra"/><text x="720" y="44" text-anchor="middle" class="t t-b">Inventario</text>
+  <g class="vida"><line x1="90" y1="64" x2="90" y2="500"/><line x1="300" y1="64" x2="300" y2="500"/><line x1="510" y1="64" x2="510" y2="500"/><line x1="720" y1="64" x2="720" y2="500"/></g>
+
+  
+  <line x1="90" y1="114" x2="296" y2="114" class="ln" style="stroke-width:2.4;stroke:var(--d-sis)" marker-end="url(#o23-fl-bss)"/>
+  <text x="99" y="106" class="t" style="font-size:12px">① <tspan class="t-mono">OS-77120</tspan>: dos CFS</text>
+
+  
+  <line x1="300" y1="166" x2="506" y2="166" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o23-fl)"/>
+  <text x="309" y="158" class="t" style="font-size:12px">② receta del Internet</text>
+  <line x1="510" y1="208" x2="304" y2="208" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o23-fl)"/>
+  <text x="309" y="200" class="t" style="font-size:12px">③ v3: acceso GPON + sesión IPoE</text>
+
+  
+  <line x1="300" y1="258" x2="506" y2="258" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o23-fl)"/>
+  <text x="309" y="250" class="t" style="font-size:12px">④ receta de la voz</text>
+  <line x1="510" y1="300" x2="304" y2="300" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o23-fl)"/>
+  <text x="309" y="292" class="t" style="font-size:12px">⑤ línea SIP + el mismo acceso</text>
+
+  
+  <line x1="300" y1="354" x2="716" y2="354" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o23-fl)"/>
+  <text x="309" y="346" class="t" style="font-size:12px">⑥ reservar los recursos de los tres RFS</text>
+  <line x1="720" y1="396" x2="304" y2="396" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o23-fl)"/>
+  <text x="309" y="388" class="t" style="font-size:12px">⑦ nueve recursos reservados</text>
+
+  
+  <rect x="236" y="424" width="300" height="54" rx="9" class="c-tra"/>
+  <text x="248" y="446" class="t t-b" style="font-size:12px">⑧ el plan, listo para orquestar</text>
+  <text x="248" y="466" class="t" style="font-size:12px">2 CFS · 3 RFS · 9 recursos</text>
+
+  
+  <g>
+    <path d="M840 96v32" class="ln" style="stroke-width:3;stroke:var(--d-sis)"/><text x="852" y="110" class="t t-b k-sis" style="font-size:12px">PEDIDO</text><text x="852" y="126" class="t t-m" style="font-size:12px">un mensaje</text>
+    <path d="M840 150v164" class="ln s-tra" style="stroke-width:3"/><text x="852" y="226" class="t t-b k-tra" style="font-size:12px">RECETA</text><text x="852" y="242" class="t t-m" style="font-size:12px">una consulta</text><text x="852" y="258" class="t t-m" style="font-size:12px">por cada CFS</text>
+    <path d="M840 338v72" class="ln s-tra" style="stroke-width:3"/><text x="852" y="370" class="t t-b k-tra" style="font-size:12px">RECURSOS</text><text x="852" y="386" class="t t-m" style="font-size:12px">capítulos 3 a 5</text>
+    <path d="M840 424v54" class="ln s-tra" style="stroke-width:3"/><text x="852" y="448" class="t t-b k-tra" style="font-size:12px">PLAN</text><text x="852" y="464" class="t t-m" style="font-size:12px">todo en segundos</text>
+  </g>
+</svg></div><figcaption><b>La descomposición, mensaje por mensaje.</b> Cuatro participantes: el BSS, el gestor de órdenes, el catálogo de servicios y el inventario; el tiempo corre hacia abajo. En el pedido (①), el BSS manda la orden OS-77120 con dos CFS. En la receta (② a ⑤), el gestor pide al catálogo la versión activa de cada CFS y recibe sus RFS: dos para el Internet, uno más para la voz, y la indicación de que el acceso es compartido. En los recursos (⑥ y ⑦), el gestor pide al inventario los recursos de los tres RFS y recibe nueve recursos reservados. Al final (⑧), el gestor tiene el plan: un árbol con dos CFS, tres RFS y nueve recursos, listo para la orquestación. A la derecha, las fases y cuánto tardan: todo en segundos.</figcaption></figure><div class="prose"><p>Hazlo tú. Cada pieza del plan de Carmen tiene su capa, y algunas engañan.</p></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Descompón el plan</h3></div><p class="hint">Arrastra cada pieza del plan «Hogar 500 + Voz» a su capa: producto, servicio al cliente (CFS), servicio técnico (RFS) o recurso. En el celular o con el teclado, toca la pieza y después la capa. Al acertar todas, mira el árbol completo y cuántos recursos comparten los dos servicios.</p><style>
+[id="02-lab-1"] .o2a-banco{display:flex;flex-wrap:wrap;gap:.4rem;min-height:3rem;padding:.6rem;border:1.5px dashed var(--line);border-radius:10px;margin:.5rem 0}
+[id="02-lab-1"] .o2a-ch{font:600 .85rem var(--f-display);padding:.35rem .6rem;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:grab}
+[id="02-lab-1"] .o2a-ch[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:1px}
+[id="02-lab-1"] .o2a-ch.bien{border-color:var(--good);background:var(--good-soft)}
+[id="02-lab-1"] .o2a-ch.mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="02-lab-1"] .o2a-capa{display:grid;grid-template-columns:9.5rem 1fr;gap:.5rem;align-items:start;margin:.45rem 0}
+[id="02-lab-1"] .o2a-capa>button{font:700 .85rem var(--f-display);text-align:left;padding:.5rem .6rem;border-radius:8px;border:2px solid;cursor:pointer;color:var(--ink)}
+[id="02-lab-1"] .o2a-zona{display:flex;flex-wrap:wrap;gap:.4rem;min-height:2.6rem;padding:.4rem;border-radius:8px;border:1.5px solid var(--line);background:var(--paper)}
+[id="02-lab-1"] .o2a-zona.sobre{outline:3px dashed var(--accent)}
+[id="02-lab-1"] .p>button{background:var(--d-sis-s);border-color:var(--d-sis)}
+[id="02-lab-1"] .c>button{background:var(--c-tra-s);border-color:var(--c-tra)}
+[id="02-lab-1"] .r>button{background:var(--c-apl-s);border-color:var(--c-apl)}
+[id="02-lab-1"] .x>button{background:var(--d-oper-s);border-color:var(--d-oper)}
+[id="02-lab-1"] .o2a-capa small{display:block;font-weight:500;color:var(--muted)}
+[id="02-lab-1"] svg{min-width:560px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="02-lab-1"] svg .n{stroke-width:1.5}
+[id="02-lab-1"] svg .np{fill:var(--d-sis-s);stroke:var(--d-sis)} [id="02-lab-1"] svg .nc{fill:var(--c-tra-s);stroke:var(--c-tra)}
+[id="02-lab-1"] svg .nr{fill:var(--c-apl-s);stroke:var(--c-apl)} [id="02-lab-1"] svg .nx{fill:var(--d-oper-s);stroke:var(--d-oper)}
+[id="02-lab-1"] svg .ar{stroke:var(--muted);stroke-width:1.3}
+[id="02-lab-1"] svg .ar.g{stroke:var(--warm);stroke-width:2.6}
+[id="02-lab-1"] svg text{fill:var(--ink);font-size:12px}
+@media (max-width:560px){[id="02-lab-1"] .o2a-capa{grid-template-columns:1fr}}
+</style>
+<p class="hint">Piezas sin ubicar (arrástralas o tócalas y después toca una capa):</p>
+<div class="o2a-banco" id="o2a-banco" aria-label="Piezas sin ubicar"></div>
+<div class="o2a-capa p"><button type="button" data-capa="p">Producto<small>lo que se vende</small></button><div class="o2a-zona" data-capa="p"></div></div>
+<div class="o2a-capa c"><button type="button" data-capa="c">Servicio al cliente (CFS)<small>lo que el cliente nombra</small></button><div class="o2a-zona" data-capa="c"></div></div>
+<div class="o2a-capa r"><button type="button" data-capa="r">Servicio técnico (RFS)<small>lo que la red necesita</small></button><div class="o2a-zona" data-capa="r"></div></div>
+<div class="o2a-capa x"><button type="button" data-capa="x">Recurso<small>lo que se ocupa y se cuenta</small></button><div class="o2a-zona" data-capa="x"></div></div>
+<div class="btns">
+  <button type="button" id="o2a-rev" class="primary">Revisar</button>
+  <button type="button" id="o2a-sol">Ver la solución</button>
+  <button type="button" id="o2a-ini">Empezar de nuevo</button>
+</div>
+<div class="readout texto" id="o2a-out" aria-live="polite"></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o2a-svg" viewBox="0 0 760 300" role="img" aria-label="Árbol del plan: aparece cuando todas las piezas están en su capa"></svg></div></div></section>
+<section><h2>Por qué separar: cambiar de equipos sin tocar el producto</h2><div class="prose"><p>Volvamos a la reunión del principio. Fibra Ejemplo instala OLT de la marca B en las centrales nuevas. ¿Qué cambia en cada capa?</p><ul><li><b>Producto</b>: nada. «Hogar 500 + Voz» se vende igual, al mismo precio, en todas las centrales.</li><li><b>CFS</b>: nada. El Internet sigue siendo 500/250 y la voz sigue siendo una línea.</li><li><b>RFS</b>: casi nada. El acceso sigue siendo GPON; la especificación del RFS no cambia, aunque el inventario ahora sabe que unos accesos están en OLT de la marca A y otros en la marca B.</li><li><b>Recursos</b>: aquí sí cambia. Los puertos de la marca B se numeran de otra manera, los perfiles tienen otros nombres y los comandos para dar de alta una ONT son distintos. Eso lo absorben el catálogo de recursos y el <b>adaptador</b> de la marca B en la activación (capítulo 8).</li></ul><p>Ahora imagina el mismo cambio en un operador <b>sin capas</b>, donde cada producto del catálogo guarda directamente los comandos de la OLT que hay que ejecutar. Si el catálogo tiene 30 productos (planes, combos, promociones con velocidad distinta), los 30 tienen comandos de la marca A escritos adentro. Para vender en las centrales de la marca B hay que duplicar o editar los 30, probarlos todos y mantener dos copias de cada uno para siempre. Con capas, se escribe <b>un</b> adaptador nuevo y se prueba una vez.</p></div><figure class="fig fig-comparacion" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 460" style="min-width:780px" role="img" aria-label="Comparación al cambiar de fabricante de OLT. A la izquierda, sin capas: seis productos, cada uno con una línea directa a la OLT de la marca A y otra nueva a la OLT de la marca B, doce caminos cruzados que hay que escribir y probar. A la derecha, con capas: los mismos seis productos bajan a dos CFS, que bajan a tres RFS, que llegan a la activación; solo la activación tiene dos adaptadores, uno por marca, y el cambio queda encerrado en el adaptador nuevo. Abajo, el conteo: doce piezas para tocar frente a una.">
+  
+  <rect x="10" y="10" width="455" height="440" rx="12" class="caja"/>
+  <text x="237" y="36" text-anchor="middle" class="t t-b">Sin capas: el producto guarda los comandos</text>
+  <g>
+    <rect x="30" y="56" width="60" height="34" rx="6" class="d-sis"/><text x="60" y="78" text-anchor="middle" class="t" style="font-size:12px">P1</text>
+    <rect x="100" y="56" width="60" height="34" rx="6" class="d-sis"/><text x="130" y="78" text-anchor="middle" class="t" style="font-size:12px">P2</text>
+    <rect x="170" y="56" width="60" height="34" rx="6" class="d-sis"/><text x="200" y="78" text-anchor="middle" class="t" style="font-size:12px">P3</text>
+    <rect x="240" y="56" width="60" height="34" rx="6" class="d-sis"/><text x="270" y="78" text-anchor="middle" class="t" style="font-size:12px">P4</text>
+    <rect x="310" y="56" width="60" height="34" rx="6" class="d-sis"/><text x="340" y="78" text-anchor="middle" class="t" style="font-size:12px">P5</text>
+    <rect x="380" y="56" width="60" height="34" rx="6" class="d-sis"/><text x="410" y="78" text-anchor="middle" class="t" style="font-size:12px">P6</text>
+  </g>
+  <g class="ln s-red" style="stroke-width:1.4">
+    <line x1="60" y1="90" x2="130" y2="330"/><line x1="130" y1="90" x2="130" y2="330"/><line x1="200" y1="90" x2="130" y2="330"/><line x1="270" y1="90" x2="130" y2="330"/><line x1="340" y1="90" x2="130" y2="330"/><line x1="410" y1="90" x2="130" y2="330"/>
+  </g>
+  <g class="ln" style="stroke-width:1.4;stroke:var(--warm);stroke-dasharray:5 4">
+    <line x1="60" y1="90" x2="340" y2="330"/><line x1="130" y1="90" x2="340" y2="330"/><line x1="200" y1="90" x2="340" y2="330"/><line x1="270" y1="90" x2="340" y2="330"/><line x1="340" y1="90" x2="340" y2="330"/><line x1="410" y1="90" x2="340" y2="330"/>
+  </g>
+  <rect x="70" y="330" width="120" height="40" rx="8" class="d-oper"/><text x="130" y="355" text-anchor="middle" class="t t-b">OLT marca A</text>
+  <rect x="280" y="330" width="120" height="40" rx="8" class="d-oper" style="stroke:var(--warm);stroke-width:2.4"/><text x="340" y="355" text-anchor="middle" class="t t-b">OLT marca B</text>
+  <text x="237" y="404" text-anchor="middle" class="t" style="font-size:12px">Cada producto, con comandos de cada marca.</text>
+  <text x="237" y="430" text-anchor="middle" class="t t-b" style="fill:var(--warm)">12 caminos para escribir y probar</text>
+
+  
+  <rect x="495" y="10" width="455" height="440" rx="12" class="caja"/>
+  <text x="722" y="36" text-anchor="middle" class="t t-b">Con capas: el cambio se queda abajo</text>
+  <g>
+    <rect x="515" y="56" width="60" height="34" rx="6" class="d-sis"/><text x="545" y="78" text-anchor="middle" class="t" style="font-size:12px">P1</text>
+    <rect x="585" y="56" width="60" height="34" rx="6" class="d-sis"/><text x="615" y="78" text-anchor="middle" class="t" style="font-size:12px">P2</text>
+    <rect x="655" y="56" width="60" height="34" rx="6" class="d-sis"/><text x="685" y="78" text-anchor="middle" class="t" style="font-size:12px">P3</text>
+    <rect x="725" y="56" width="60" height="34" rx="6" class="d-sis"/><text x="755" y="78" text-anchor="middle" class="t" style="font-size:12px">P4</text>
+    <rect x="795" y="56" width="60" height="34" rx="6" class="d-sis"/><text x="825" y="78" text-anchor="middle" class="t" style="font-size:12px">P5</text>
+    <rect x="865" y="56" width="60" height="34" rx="6" class="d-sis"/><text x="895" y="78" text-anchor="middle" class="t" style="font-size:12px">P6</text>
+  </g>
+  <g class="ln" style="stroke-width:1.2">
+    <line x1="545" y1="90" x2="640" y2="128"/><line x1="615" y1="90" x2="640" y2="128"/><line x1="685" y1="90" x2="640" y2="128"/><line x1="755" y1="90" x2="640" y2="128"/><line x1="755" y1="90" x2="810" y2="128"/><line x1="825" y1="90" x2="810" y2="128"/><line x1="895" y1="90" x2="810" y2="128"/>
+  </g>
+  <rect x="580" y="128" width="120" height="34" rx="6" class="c-tra"/><text x="640" y="150" text-anchor="middle" class="t" style="font-size:12px">CFS Internet</text>
+  <rect x="750" y="128" width="120" height="34" rx="6" class="c-tra"/><text x="810" y="150" text-anchor="middle" class="t" style="font-size:12px">CFS Voz</text>
+  <g class="ln" style="stroke-width:1.2">
+    <line x1="620" y1="162" x2="580" y2="196"/><line x1="660" y1="162" x2="720" y2="196"/><line x1="790" y1="162" x2="720" y2="196"/><line x1="830" y1="162" x2="860" y2="196"/>
+  </g>
+  <rect x="525" y="196" width="110" height="34" rx="6" class="c-apl"/><text x="580" y="218" text-anchor="middle" class="t" style="font-size:12px">Sesión</text>
+  <rect x="665" y="196" width="110" height="34" rx="6" class="c-apl"/><text x="720" y="218" text-anchor="middle" class="t" style="font-size:12px">Acceso</text>
+  <rect x="805" y="196" width="110" height="34" rx="6" class="c-apl"/><text x="860" y="218" text-anchor="middle" class="t" style="font-size:12px">Línea SIP</text>
+  <g class="ln" style="stroke-width:1.2"><line x1="580" y1="230" x2="700" y2="264"/><line x1="720" y1="230" x2="720" y2="264"/><line x1="860" y1="230" x2="740" y2="264"/></g>
+  <rect x="560" y="264" width="325" height="56" rx="8" class="c-tra"/>
+  <text x="722" y="284" text-anchor="middle" class="t t-b" style="font-size:12px">Activación</text>
+  <rect x="580" y="290" width="130" height="24" rx="5" class="caja"/><text x="645" y="307" text-anchor="middle" class="t" style="font-size:12px">adaptador A</text>
+  <rect x="722" y="290" width="156" height="24" rx="5" class="caja" style="stroke:var(--warm);stroke-width:2.4"/><text x="800" y="307" text-anchor="middle" class="t" style="font-size:12px">adaptador B (nuevo)</text>
+  <line x1="645" y1="314" x2="645" y2="330" class="ln s-red" style="stroke-width:1.6"/>
+  <line x1="800" y1="314" x2="800" y2="330" class="ln" style="stroke-width:1.6;stroke:var(--warm)"/>
+  <rect x="585" y="330" width="120" height="40" rx="8" class="d-oper"/><text x="645" y="355" text-anchor="middle" class="t t-b">OLT marca A</text>
+  <rect x="740" y="330" width="120" height="40" rx="8" class="d-oper" style="stroke:var(--warm);stroke-width:2.4"/><text x="800" y="355" text-anchor="middle" class="t t-b">OLT marca B</text>
+  <text x="722" y="404" text-anchor="middle" class="t" style="font-size:12px">Productos, CFS y RFS no cambian.</text>
+  <text x="722" y="430" text-anchor="middle" class="t t-b" style="fill:var(--good)">1 adaptador nuevo para escribir y probar</text>
+</svg></div><figcaption><b>Con y sin capas, al cambiar de fabricante.</b> Dos paneles. A la izquierda, sin capas: seis productos, cada uno con una flecha directa hacia la OLT de la marca A y otra, nueva, hacia la de la marca B; las flechas se cruzan y suman doce caminos que hay que probar. A la derecha, con capas: los mismos seis productos bajan a dos CFS, que bajan a tres RFS, que llegan a la activación; solo ahí hay dos adaptadores, uno por marca. El cambio queda encerrado en una caja resaltada al pie. Debajo de cada panel, cuántas piezas hay que tocar: doce frente a una.</figcaption></figure><div class="prose"><p>El mismo razonamiento vale para cambios más grandes. Si el operador pasa un barrio de GPON a <b>XGS-PON</b> (<i>10-Gigabit-capable Symmetric PON</i>, PON simétrica de 10 gigabits), el producto y el CFS quedan igual, el RFS de acceso cambia por otro (<code>RFS-ACCESO-XGSPON</code>) y los recursos cambian casi todos: otro puerto, otra ONT. Y si lo que cambia es comercial, por ejemplo una promoción nueva, solo se toca el producto: la red ni se entera. <b>Cada tipo de cambio se queda en su capa.</b></p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cambia el fabricante</h3></div><p class="hint">Elige un cambio: OLT de otra marca, paso a XGS-PON, un plan nuevo de 800 megas o una promoción. Mira qué piezas de cada capa cambian (naranja) y cuáles quedan igual (verde). Después mueve el número de productos del catálogo y compara cuántas piezas hay que editar y probar con capas y sin ellas, cuando cada producto guarda sus propios comandos.</p><style>
+[id="02-lab-2"] svg{min-width:560px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="02-lab-2"] svg .fr{stroke-width:1.5}
+[id="02-lab-2"] svg .fp{fill:var(--d-sis-s);stroke:var(--d-sis)} [id="02-lab-2"] svg .fc{fill:var(--c-tra-s);stroke:var(--c-tra)}
+[id="02-lab-2"] svg .fr2{fill:var(--c-apl-s);stroke:var(--c-apl)} [id="02-lab-2"] svg .fx{fill:var(--d-oper-s);stroke:var(--d-oper)}
+[id="02-lab-2"] svg .it{stroke-width:2}
+[id="02-lab-2"] svg .igual{fill:var(--good-soft);stroke:var(--good)}
+[id="02-lab-2"] svg .cambia{fill:var(--warm-soft);stroke:var(--warm)}
+[id="02-lab-2"] svg .tt{fill:var(--ink);font-size:15px;font-weight:700}
+[id="02-lab-2"] svg .ti{fill:var(--ink);font-size:14px;font-weight:600}
+[id="02-lab-2"] svg .tn{fill:var(--muted);font-size:13px}
+[id="02-lab-2"] .o2b-barras{display:grid;grid-template-columns:7rem 1fr 3rem;gap:.35rem .6rem;align-items:center;margin:.6rem 0;font-size:.85rem}
+[id="02-lab-2"] .o2b-b{height:14px;border-radius:7px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+[id="02-lab-2"] .o2b-b i{display:block;height:100%;transition:width .3s}
+[id="02-lab-2"] .o2b-b.con i{background:var(--good)} [id="02-lab-2"] .o2b-b.sin i{background:var(--warm)}
+@media (prefers-reduced-motion: reduce){[id="02-lab-2"] .o2b-b i{transition:none}}
+</style>
+<div class="opciones">
+  <label>Cambio
+    <select id="o2b-cam">
+      <option value="marca">Las OLT nuevas son de la marca B</option>
+      <option value="xgs">El barrio pasa de GPON a XGS-PON</option>
+      <option value="plan">Se lanza un plan nuevo de 800 megas</option>
+      <option value="promo">Se lanza una promoción de verano</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Productos en el catálogo <output id="o2b-nv">30</output><input type="range" id="o2b-n" min="5" max="60" step="5" value="30" aria-label="Número de productos en el catálogo"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o2b-svg" viewBox="0 0 900 330" role="img" aria-label="Las cuatro capas con sus piezas: en verde las que quedan igual y en naranja las que cambian con el cambio elegido"></svg></div>
+<div class="o2b-barras" aria-hidden="true">
+  <span>Con capas</span><div class="o2b-b con"><i id="o2b-bc"></i></div><b id="o2b-nc"></b>
+  <span>Sin capas</span><div class="o2b-b sin"><i id="o2b-bs"></i></div><b id="o2b-ns"></b>
+</div>
+<div class="readout texto" id="o2b-out" aria-live="polite"></div></div><div class="prose"><p>La separación tiene un costo, y conviene decirlo: más modelos que mantener, más consultas entre sistemas y la tentación de crear especificaciones para todo. Por eso los operadores pequeños suelen empezar con un catálogo de servicios mínimo, dos o tres CFS y unos pocos RFS, y lo hacen crecer cuando aparece el segundo fabricante o la segunda tecnología, que es justo cuando la separación empieza a pagar.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región creció con un sistema de activación en el que cada plan comercial tenía escrito su propio guion de comandos para la OLT. Cuando compró una segunda marca de OLT, el equipo de sistemas tuvo que duplicar los guiones de más de cuarenta planes y promociones, y durante meses aparecieron clientes que, según la central donde estaban, navegaban a la velocidad de otro plan. La solución fue dar un paso atrás: definir unos pocos servicios técnicos (acceso, sesión y voz) con sus perfiles, hacer que cada plan apuntara a esos servicios y dejar los comandos solo en un adaptador por marca. El siguiente cambio de fabricante, años después, se resolvió escribiendo un adaptador más.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en producto o en ventas, puedes crear promociones y combos sin pedir nada a la red siempre que no inventes una característica técnica nueva; si la inventas (una velocidad que no existe en el catálogo de servicios), alguien tiene que crear la receta antes de vender. Si trabajas en atención, habla con el cliente en CFS («su servicio de Internet»), pero busca la falla en los RFS y los recursos. Y si trabajas en la red, recuerda que un perfil creado a mano en una OLT, sin pasar por el catálogo, es un ingrediente que ninguna receta conoce.</p></div><div class="prose"><p>Lo que te llevas de este capítulo: <b>el producto no conoce a la red y la red no conoce al producto; el servicio es el puente entre los dos.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre un producto, un servicio y un recurso?</summary><p>El producto es lo que se vende y se factura (nombre, precio, promoción); el servicio es lo que hay que entregar para cumplirlo, descrito técnicamente; el recurso es lo que la red tiene en cantidad limitada y se asigna a cada servicio (puerto, ONT, VLAN, IP, número).</p></details><details><summary>¿Cómo distingues un CFS de un RFS?</summary><p>El CFS es el servicio que el cliente percibe y podría nombrar en un reclamo («mi Internet»), y no depende de la tecnología. El RFS es el servicio técnico que lo hace posible (acceso GPON, sesión IPoE), lo ve solo el operador y depende de la tecnología.</p></details><details><summary>¿Por qué el acceso GPON de Carmen no se libera si da de baja la voz?</summary><p>Porque ese RFS es compartido: lo usan el CFS de Internet y el de voz. Mientras el Internet siga activo, el acceso y sus recursos (puerto, ONT) siguen asignados.</p></details><details><summary>¿Para qué sirve versionar las especificaciones del catálogo de servicios?</summary><p>Para que las órdenes nuevas usen la receta activa sin romper los servicios ya instalados, que recuerdan con qué versión se construyeron. Una versión no se retira mientras tenga servicios vivos, salvo que se migren.</p></details><details><summary>Fibra Ejemplo cambia la marca de sus OLT. ¿Qué capas cambian?</summary><p>El producto y el CFS no cambian; el RFS casi no cambia; los recursos y la forma de configurarlos sí cambian, y eso lo absorben el catálogo de recursos y el adaptador de la nueva marca en la activación.</p></details><details><summary>¿Por qué el perfil de velocidad 500/250 no se «reserva» como un puerto?</summary><p>Porque no se agota: lo comparten todos los clientes de ese plan. Se registra qué perfil usa cada servicio, pero no hace falta apartarlo.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué otras entidades además de producto, servicio y recurso define el modelo SID del TM Forum, y qué es un «dominio» en ese modelo?<small>Pista: busca «TM Forum SID domains GB922».</small></li><li>¿Qué es YANG y cómo se usa para describir un servicio de red de forma que una máquina lo entienda?<small>Pista: busca «<a href="https://www.rfc-editor.org/rfc/rfc8309" target="_blank" rel="noopener">RFC 8309</a> service models YANG».</small></li><li>¿Qué es TOSCA y por qué algunos orquestadores describen sus servicios con plantillas en ese lenguaje?<small>Pista: busca «OASIS TOSCA network service».</small></li><li>¿Qué es el versionado semántico (mayor.menor.parche) y cuándo un cambio en una especificación rompe la compatibilidad?<small>Pista: busca «semantic versioning».</small></li><li>¿Qué es IMS y qué papel cumple en la telefonía fija de un operador de fibra?<small>Pista: busca «IP Multimedia Subsystem 3GPP».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://github.com/tmforum-apis/TMF633_ServiceCatalog" target="_blank" rel="noopener">TMF633 Service Catalog: especificación en GitHub (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF620_ProductCatalog" target="_blank" rel="noopener">TMF620 Product Catalog: especificación en GitHub (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://aaramirez.github.io/telco/36-oss.html" target="_blank" rel="noopener">OSS: del pedido al servicio funcionando, capítulo 36 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/telco/38-el-orquestador.html" target="_blank" rel="noopener">El orquestador, capítulo 38 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc8309" target="_blank" rel="noopener">RFC 8309: Service Models Explained (IETF, inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const raiz=document.querySelector('[id="02-lab-1"]');
+  const P=[
+    {t:'«Hogar 500 + Voz»',k:'p',e:'Es el nombre comercial: lo que se vende y se factura.'},
+    {t:'Precio y promoción de 3 meses',k:'p',e:'El precio vive en la oferta de producto del BSS; la red no lo conoce.'},
+    {t:'Plazo de 12 meses',k:'p',e:'El plazo es un término del contrato: es del producto.'},
+    {t:'Internet 500/250',k:'c',e:'Es lo que Carmen llamaría «mi Internet»: un CFS, sin tecnología.'},
+    {t:'Telefonía fija',k:'c',e:'Carmen la nombra y puede reclamar por ella: es un CFS.'},
+    {t:'Acceso GPON',k:'r',e:'Depende de la tecnología y Carmen nunca lo nombra: es un RFS. Además lo comparten los dos CFS.'},
+    {t:'Sesión IPoE',k:'r',e:'Es un servicio técnico del BNG: un RFS.'},
+    {t:'Línea SIP',k:'r',e:'La cuenta SIP en la plataforma de voz es técnica: un RFS del CFS de telefonía.'},
+    {t:'Puerto 6 de NAP-ACA-14',k:'x',e:'Se puede tocar y se acaba (16 por caja): recurso físico.'},
+    {t:'Puerto PON 0/5/3 · ONT 5',k:'x',e:'Un puerto de la OLT y un número dentro de él: recursos que se cuentan.'},
+    {t:'ONT EJMP0002D214',k:'x',e:'Un equipo concreto, con serie: recurso físico.'},
+    {t:'VLAN 100',k:'x',e:'Se configura y se registra: recurso lógico (capítulo 4).'},
+    {t:'IP 100.64.12.142',k:'x',e:'Sale de un bloque finito del BNG: recurso lógico.'},
+    {t:'Perfil 500/250',k:'x',e:'Engaña: parece el plan, pero es la configuración de velocidad en la OLT y el BNG. Es un recurso lógico, compartido por todos los clientes del plan.'},
+    {t:'Número (02) 555-0148',k:'x',e:'Engaña: el cliente lo conoce, pero es un recurso finito del plan de numeración que se asigna a la línea SIP.'}
+  ];
+  const NOM={p:'Producto',c:'CFS',r:'RFS',x:'Recurso'};
+  let pos={},sel=null;
+  function chip(i){
+    const b=document.createElement('button');b.type='button';b.className='o2a-ch';b.textContent=P[i].t;b.dataset.i=i;b.draggable=true;
+    b.setAttribute('aria-pressed',sel===i?'true':'false');
+    b.addEventListener('click',()=>{sel=sel===i?null:i;pintar();});
+    b.addEventListener('dragstart',ev=>{ev.dataTransfer.setData('text/plain',String(i));sel=i;});
+    return b;
+  }
+  function pintar(marcar){
+    $('#o2a-banco').innerHTML='';raiz.querySelectorAll('.o2a-zona').forEach(z=>z.innerHTML='');
+    P.forEach((p,i)=>{const c=chip(i);
+      if(marcar&&pos[i])c.classList.add(pos[i]===p.k?'bien':'mal');
+      (pos[i]?raiz.querySelector('.o2a-zona[data-capa="'+pos[i]+'"]'):$('#o2a-banco')).appendChild(c);});
+    arbol();
+  }
+  function poner(k){if(sel===null)return;pos[sel]=k;const i=sel;sel=null;pintar();
+    $('#o2a-out').innerHTML='<span>«'+P[i].t+'» quedó en '+NOM[k]+'. Quedan '+(P.length-Object.keys(pos).length)+' sin ubicar.</span>';}
+  raiz.querySelectorAll('[data-capa]').forEach(el=>{
+    el.addEventListener('click',ev=>{if(ev.target.closest('.o2a-ch'))return;poner(el.dataset.capa);});
+    el.addEventListener('dragover',ev=>{ev.preventDefault();el.classList.add('sobre');});
+    el.addEventListener('dragleave',()=>el.classList.remove('sobre'));
+    el.addEventListener('drop',ev=>{ev.preventDefault();el.classList.remove('sobre');sel=+ev.dataTransfer.getData('text/plain');poner(el.dataset.capa);});
+  });
+  $('#o2a-banco').addEventListener('dragover',ev=>ev.preventDefault());
+  $('#o2a-banco').addEventListener('drop',ev=>{ev.preventDefault();delete pos[+ev.dataTransfer.getData('text/plain')];sel=null;pintar();});
+  function todoBien(){return P.every((p,i)=>pos[i]===p.k);}
+  function arbol(){
+    const s=$('#o2a-svg');
+    if(!todoBien()){s.innerHTML='<text x="380" y="150" text-anchor="middle" style="fill:var(--muted);font-size:13px">El árbol del plan aparece cuando las 15 piezas están en su capa.</text>';return;}
+    const N=(x,y,w,c,t)=>'<rect class="n '+c+'" x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="30" rx="7"/><text x="'+x+'" y="'+(y+20)+'" text-anchor="middle">'+t+'</text>';
+    const L=(x1,y1,x2,y2,g)=>'<line class="ar'+(g?' g':'')+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>';
+    let h=L(380,40,230,80)+L(380,40,540,80)+L(230,110,110,150)+L(230,110,380,150,1)+L(540,110,380,150,1)+L(540,110,650,150);
+    h+=L(110,180,60,220)+L(110,180,160,220)+L(110,180,110,258)+L(380,180,290,220)+L(380,180,460,220)+L(380,180,380,258)+L(650,180,650,220);
+    h+=N(380,10,190,'np','«Hogar 500 + Voz»')+N(230,80,150,'nc','Internet 500/250')+N(540,80,150,'nc','Telefonía fija');
+    h+=N(110,150,130,'nr','Sesión IPoE')+N(380,150,150,'nr','Acceso GPON')+N(650,150,120,'nr','Línea SIP');
+    h+=N(60,220,96,'nx','Perfil 500/250')+N(160,220,96,'nx','VLAN 100')+N(110,258,140,'nx','IP 100.64.12.142');
+    h+=N(290,220,150,'nx','NAP-ACA-14, p. 6')+N(460,220,150,'nx','PON 0/5/3 · ONT 5')+N(380,258,150,'nx','ONT EJMP0002D214');
+    h+=N(650,220,150,'nx','(02) 555-0148');
+    s.innerHTML=h;
+  }
+  $('#o2a-rev').addEventListener('click',()=>{
+    pintar(true);
+    const ub=Object.keys(pos).map(Number),ok=ub.filter(i=>pos[i]===P[i].k),mal=ub.filter(i=>pos[i]!==P[i].k);
+    let h='<span class="'+(todoBien()?'ok':'big')+'">'+ok.length+' de '+P.length+' bien ubicadas'+(P.length-ub.length?' · '+(P.length-ub.length)+' sin ubicar':'')+'.</span>';
+    mal.slice(0,3).forEach(i=>{h+='<span class="warn">«'+P[i].t+'» no es '+NOM[pos[i]]+'.</span><span>'+P[i].e+'</span>';});
+    if(todoBien())h+='<span>Mira el árbol: 3 piezas de producto, 2 CFS, 3 RFS y 7 recursos. Las flechas naranjas muestran que el acceso GPON es uno solo para el Internet y la voz: si Carmen da de baja la voz, el puerto y la ONT se quedan.</span>';
+    $('#o2a-out').innerHTML=h;
+  });
+  $('#o2a-sol').addEventListener('click',()=>{P.forEach((p,i)=>pos[i]=p.k);sel=null;pintar(true);$('#o2a-rev').click();});
+  $('#o2a-ini').addEventListener('click',()=>{pos={};sel=null;pintar();$('#o2a-out').innerHTML='<span>Ubica las 15 piezas y aprieta «Revisar».</span>';});
+  pintar();$('#o2a-out').innerHTML='<span>Ubica las 15 piezas y aprieta «Revisar».</span>';
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const CAPAS=[
+    ['Producto','fp',['«Hogar 500 + Voz»','Precio y promoción','Plazo de 12 meses']],
+    ['CFS','fc',['Internet 500/250','Telefonía fija']],
+    ['RFS','fr2',['Acceso GPON','Sesión IPoE','Línea SIP']],
+    ['Recurso','fx',['Puerto PON','ONT','Perfil de velocidad','Adaptador','VLAN e IP']]
+  ];
+  const C={
+    marca:{c:{'Puerto PON':'otra numeración','Perfil de velocidad':'otro nombre','Adaptador':'uno nuevo (marca B)'},
+      con:()=>1,sin:n=>n,
+      e:'El producto, los CFS y los RFS quedan igual. Cambian la numeración de los puertos, el nombre de los perfiles y los comandos: todo eso lo absorbe un adaptador nuevo para la marca B.'},
+    xgs:{c:{'Acceso GPON':'pasa a acceso XGS-PON','Puerto PON':'puerto XGS-PON','ONT':'ONT XGS-PON','Perfil de velocidad':'perfil para XGS-PON','Adaptador':'tarjeta nueva'},
+      con:()=>3,sin:n=>n,
+      e:'El producto y los CFS quedan igual: Carmen sigue comprando 500/250. Cambia el RFS de acceso por otro, y cambian casi todos los recursos de acceso. Hay que tocar el RFS nuevo, el catálogo de recursos y el adaptador: tres piezas, tenga el catálogo los productos que tenga.'},
+    plan:{c:{'«Hogar 500 + Voz»':'se suma «Hogar 800»','Precio y promoción':'precio del plan nuevo','Internet 500/250':'admite 800/400','Perfil de velocidad':'perfil 800/400'},
+      con:()=>3,sin:()=>3,
+      e:'Un cambio comercial que trae una característica técnica nueva toca un producto, un valor del CFS y un perfil. Sin capas cuesta parecido: un producto nuevo con su guion de comandos para cada una de las dos marcas. Las capas no encarecen estos cambios; abaratan los técnicos.'},
+    promo:{c:{'Precio y promoción':'promoción de verano'},
+      con:()=>1,sin:()=>1,
+      e:'Solo cambia la oferta de producto en el BSS. La red ni se entera, con capas o sin ellas.'}
+  };
+  function calc(){
+    const k=$('#o2b-cam').value,n=+$('#o2b-n').value,c=C[k];
+    $('#o2b-nv').textContent=n;
+    let h='',y=8,camb=0;
+    CAPAS.forEach(([nom,cl,items])=>{
+      h+='<rect class="fr '+cl+'" x="6" y="'+y+'" width="888" height="72" rx="10"/><text class="tt" x="18" y="'+(y+42)+'">'+nom+'</text>';
+      const w=(780-(items.length-1)*8)/items.length;
+      items.forEach((it,j)=>{const x=104+j*(w+8),ch=c.c[it];if(ch)camb++;
+        h+='<rect class="it '+(ch?'cambia':'igual')+'" x="'+x+'" y="'+(y+10)+'" width="'+w+'" height="52" rx="8"/>'+
+           '<text class="ti" x="'+(x+w/2)+'" y="'+(y+31)+'" text-anchor="middle">'+it+'</text>'+
+           '<text class="tn" x="'+(x+w/2)+'" y="'+(y+50)+'" text-anchor="middle">'+(ch||'igual')+'</text>';});
+      y+=80;});
+    $('#o2b-svg').innerHTML=h;
+    const con=c.con(n),sin=c.sin(n),mx=Math.max(60,sin);
+    $('#o2b-bc').style.width=(con/mx*100)+'%';$('#o2b-bs').style.width=(sin/mx*100)+'%';
+    $('#o2b-nc').textContent=con;$('#o2b-ns').textContent=sin;
+    $('#o2b-out').innerHTML='<span class="big">Piezas para editar y probar: '+con+' con capas, '+sin+' sin capas.</span><span>'+c.e+'</span><span>Cambian '+camb+' de las 13 piezas del dibujo.'+(sin>con?' Sin capas, cada uno de los '+n+' productos guarda sus comandos y hay que tocarlos todos: mueve el deslizador y mira cómo crece solo esa barra.':'')+'</span>';
+  }
+  $('#o2b-cam').addEventListener('change',calc);$('#o2b-n').addEventListener('input',calc);
+  calc();
+})();
+</script>
+</body>
+</html>

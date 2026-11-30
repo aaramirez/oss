@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La orden de servicio · OSS: los sistemas que operan la red · OSS: los sistemas que operan la red</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador convierte una venta en un servicio funcionando y lo mantiene vivo: producto, servicio y recurso, inventario físico y lógico, factibilidad y asignación de recursos, la orden de servicio, la orquestación, la activación, la fuerza de campo, la gestión de servicio y el camino hacia la red autónoma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="orden-de-servicio">
+<header class="topbar"><a class="brand" href="index.html"><b>OSS</b>: los sistemas que operan la red</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 12</span><h1>La orden de servicio: del pedido comercial a las tareas técnicas</h1><p class="lede">El pedido de Carmen entra al OSS como una línea: «Hogar 500 + Voz». Sale como una docena de tareas en cuatro sistemas, una cita y un técnico. Este capítulo muestra cómo se parte el pedido, en qué orden se ejecuta, qué ve el cliente mientras tanto y qué pasa con las órdenes que se traban.</p></header>
+<section><div class="prose"><p>El miércoles a media mañana, Carmen llama al centro de atención de Fibra Ejemplo. Contrató la noche anterior y quiere saber si de verdad la visitan el jueves. La atiende Lucía, que escribe el número de cliente y ve en su pantalla una línea de tiempo: «Pedido recibido, martes 20:05 · Recursos reservados, martes 20:05 · Instalación agendada: jueves de 9 a 12 · Técnico asignado: pendiente». Lucía le contesta en diez segundos: «Sí, el jueves entre las 9 y las 12. Mañana temprano le llega un mensaje con el nombre del técnico».</p><p>Esa línea de tiempo no la escribió nadie a mano. La arma el <b>gestor de órdenes</b> (<i>service order management</i>), la pieza del OSS que recibe el pedido del BSS, lo parte en tareas, decide en qué orden se hacen, sigue cada una y avisa de cada paso. Cuando todo sale bien, nadie se acuerda de él. Cuando algo se traba, es el que sabe exactamente dónde y por qué.</p><p>Este capítulo abre ese trabajo. Toma el pedido de Carmen tal como sale del BSS y lo sigue hasta el último aviso, pasando por la descomposición, el plan de ejecución, los estados, las órdenes que caen y los cambios a mitad de camino. Lo que pasa dentro de cada paso técnico es tema de los capítulos 7, 8 y 9.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una organizadora de bodas. Los novios le piden una sola cosa: «una boda para cien personas el 12 de abril». Ella la parte en encargos: el salón, la comida, la música, las flores, las invitaciones. Sabe que hay un orden: no se encarga la comida sin saber en qué salón, ni se imprimen las invitaciones sin la dirección del salón. Les cuenta a los novios cada avance: «salón confirmado», «menú elegido». Cuando el florista cancela, no se entera la novia el día de la boda: la organizadora tiene una lista de problemas y los resuelve uno por uno. Y si a mitad de camino los novios dicen «mejor ciento veinte», sabe qué encargos cambian y cuáles ya no se pueden tocar.</p></div></section>
+<section><h2>Recibir el pedido del BSS por una API de pedidos de servicio</h2><div class="prose"><p>En el BSS, lo que compró Carmen es un <b>pedido de producto</b> (<i>product order</i>), el <code>PC-48213</code>: un plan con precio, una promoción y una fecha de inicio de cobro. El BSS no sabe nada de puertos ni de equipos, y no debe saberlo. Lo que hace es traducir el producto en los <b>servicios</b> que lo componen, según el catálogo que se vio en el capítulo 2, y mandarle al OSS una <b>orden de servicio</b> (<i>service order</i>) por la API <b>TMF641</b> (<i>Service Ordering</i>, pedidos de servicio) del TM Forum. Una <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación de aplicaciones) es la puerta por la que un programa le pide algo a otro, con reglas fijas sobre qué se pide y qué se contesta.</p><p>Resumida, la orden que llegó al OSS a las 20:05 del martes es esta:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">POST /serviceOrdering/v4/serviceOrder</span>
+<span class="ln">{</span>
+<span class="ln">  "externalId": "PC-48213",</span>
+<span class="ln">  "requestedCompletionDate": "2026-12-03T12:00:00-04:00",</span>
+<span class="ln">  "relatedParty": [ { "role": "cliente", "id": "CLI-30514", "name": "Carmen Díaz" } ],</span>
+<span class="ln">  "serviceOrderItem": [</span>
+<span class="ln">    { "id": "1", "action": "add",</span>
+<span class="ln">      "service": { "serviceSpecification": { "id": "CFS-INTERNET-RES", "version": "3" },</span>
+<span class="ln">                   "serviceCharacteristic": [ { "name": "velocidadBajada", "value": "500 Mbps" },</span>
+<span class="ln">                                              { "name": "velocidadSubida", "value": "250 Mbps" } ],</span>
+<span class="ln">                   "place": [ { "role": "instalacion", "id": "DIR-ACA-14-214" } ] } },</span>
+<span class="ln">    { "id": "2", "action": "add",</span>
+<span class="ln">      "service": { "serviceSpecification": { "id": "CFS-VOZ-RES", "version": "2" } },</span>
+<span class="ln">      "serviceOrderItemRelationship": [ { "relationshipType": "dependency",</span>
+<span class="ln">                                          "orderItem": { "itemId": "1" } } ] }</span>
+<span class="ln">  ]</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Tres detalles valen la pena. El <code>externalId</code> es el número del pedido en el BSS: con él, cualquiera puede ir de un sistema al otro. Cada línea (<i>order item</i>) pide un servicio con una <b>acción</b> (<i>action</i>): <code>add</code> para agregar, <code>modify</code> para cambiar y <code>delete</code> para dar de baja. Y la línea de voz declara una <b>dependencia</b> (<code>dependency</code>) de la línea 1: no se empieza hasta que el Internet esté hecho, porque no hay teléfono sin acceso.</p><h3>Lo primero: validar y contestar rápido</h3><p>Antes de hacer nada en la red, el gestor de órdenes <b>valida</b> (<i>validates</i>) lo que recibió. Las comprobaciones son de sentido común, pero se hacen todas, siempre, en milisegundos:</p><ul><li><b>Forma</b>: que estén todos los campos obligatorios y con el tipo correcto.</li><li><b>Catálogo</b>: que <code>CFS-INTERNET-RES</code> versión 3 exista y esté vigente.</li><li><b>Lugar</b>: que <code>DIR-ACA-14-214</code> sea una dirección conocida y que tenga una reserva de factibilidad viva (capítulo 5).</li><li><b>Duplicados</b>: que no haya otra orden con el mismo <code>externalId</code>. Si el BSS mandó dos veces el mismo pedido porque se cortó la red a mitad de la respuesta, el OSS no crea dos órdenes: devuelve la que ya tenía.</li></ul><p>Si todo está bien, el OSS contesta con un código <b>HTTP</b> <code>201</code> (<i>Created</i>, creada; HTTP es <i>Hypertext Transfer Protocol</i>, el protocolo de la web) y la orden con su número propio, <code>OS-77120</code>, en estado <code>acknowledged</code> (recibida). Si algo falla, contesta con un error y un motivo legible, y la orden queda <code>rejected</code> (rechazada) sin haber tocado nada. Lo importante es que <b>contesta enseguida</b>: el alta va a tardar días, pero el BSS no puede quedarse esperando con la conexión abierta. Desde ese momento, el OSS le irá contando las novedades por su cuenta.</p></div><figure class="fig fig-flujo" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 560" style="min-width:760px" role="img" aria-label="Flujo de la conversación entre el BSS y el gestor de órdenes: el BSS manda la orden con un POST y recibe en milisegundos un 201 con la orden OS-77120 en estado acknowledged; el gestor valida, descompone y reserva con el resto del OSS; luego el gestor avisa al BSS con eventos: la orden pasó a inProgress, hito instalación agendada, hito técnico en camino, hito servicio activo y la orden pasó a completed. Cada evento recibe un recibido del BSS">
+  <defs>
+    <marker id="o61-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="o61-fl-bss" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+  </defs>
+  <text x="20" y="40" class="t t-b t-m" style="font-size:12px">HORA</text>
+  <rect x="130" y="14" width="180" height="50" rx="9" class="d-sis"/><text x="220" y="36" text-anchor="middle" class="t t-b">BSS</text><text x="220" y="54" text-anchor="middle" class="t t-m" style="font-size:12px">pedido PC-48213</text>
+  <rect x="430" y="14" width="180" height="50" rx="9" class="c-tra"/><text x="520" y="36" text-anchor="middle" class="t t-b">Gestor de órdenes</text><text x="520" y="54" text-anchor="middle" class="t t-m" style="font-size:12px">orden OS-77120</text>
+  <rect x="740" y="14" width="200" height="50" rx="9" class="caja"/><text x="840" y="36" text-anchor="middle" class="t t-b">Resto del OSS</text><text x="840" y="54" text-anchor="middle" class="t t-m" style="font-size:12px">inventario, campo, activación</text>
+  <g class="vida"><line x1="220" y1="64" x2="220" y2="530"/><line x1="520" y1="64" x2="520" y2="530"/><line x1="840" y1="64" x2="840" y2="530"/></g>
+
+  <text x="20" y="108" class="t t-mono t-m" style="font-size:12px">mar 20:05</text>
+  <line x1="220" y1="110" x2="516" y2="110" class="ln" style="stroke-width:2.4;stroke:var(--d-sis)" marker-end="url(#o61-fl-bss)"/>
+  <text x="230" y="102" class="t" style="font-size:12px">① <tspan class="t-mono t-b">POST /serviceOrder</tspan> · Internet + voz</text>
+  <line x1="520" y1="148" x2="224" y2="148" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o61-fl)"/>
+  <text x="230" y="140" class="t" style="font-size:12px">② <tspan class="t-mono t-b">201</tspan> · OS-77120 · <tspan class="t-mono">acknowledged</tspan></text>
+  <text x="20" y="150" class="t t-mono t-m" style="font-size:12px">+ 0,2 s</text>
+
+  <line x1="520" y1="188" x2="836" y2="188" class="ln s-tra ln-d" style="stroke-width:1.8" marker-end="url(#o61-fl)"/>
+  <text x="530" y="180" class="t t-m" style="font-size:12px">valida, descompone, confirma reservas</text>
+
+  <line x1="520" y1="230" x2="224" y2="230" class="ln s-tra" style="stroke-width:2" marker-end="url(#o61-fl)"/>
+  <text x="230" y="222" class="t" style="font-size:12px">③ evento: estado <tspan class="t-mono">inProgress</tspan></text>
+  <text x="20" y="232" class="t t-mono t-m" style="font-size:12px">+ 3 s</text>
+  <line x1="520" y1="272" x2="224" y2="272" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o61-fl)"/>
+  <text x="230" y="264" class="t t-b" style="font-size:12px">④ hito: instalación agendada, jueves 9 a 12</text>
+  <text x="20" y="274" class="t t-mono t-m" style="font-size:12px">+ 4 s</text>
+
+  <line x1="840" y1="318" x2="524" y2="318" class="ln s-tra ln-d" style="stroke-width:1.8" marker-end="url(#o61-fl)"/>
+  <text x="530" y="310" class="t t-m" style="font-size:12px">la cuadrilla sale hacia la casa</text>
+  <line x1="520" y1="358" x2="224" y2="358" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o61-fl)"/>
+  <text x="230" y="350" class="t t-b" style="font-size:12px">⑤ hito: técnico en camino (Jorge)</text>
+  <text x="20" y="360" class="t t-mono t-m" style="font-size:12px">jue 10:15</text>
+
+  <line x1="840" y1="402" x2="524" y2="402" class="ln s-tra ln-d" style="stroke-width:1.8" marker-end="url(#o61-fl)"/>
+  <text x="530" y="394" class="t t-m" style="font-size:12px">instalado, activado y verificado</text>
+  <line x1="520" y1="444" x2="224" y2="444" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o61-fl)"/>
+  <text x="230" y="436" class="t t-b" style="font-size:12px">⑥ hito: servicio activo</text>
+  <text x="20" y="446" class="t t-mono t-m" style="font-size:12px">jue 11:04</text>
+  <line x1="520" y1="486" x2="224" y2="486" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o61-fl)"/>
+  <text x="230" y="478" class="t" style="font-size:12px">⑦ evento: estado <tspan class="t-mono t-b">completed</tspan></text>
+  <text x="20" y="488" class="t t-mono t-m" style="font-size:12px">jue 11:05</text>
+
+  <text x="480" y="550" text-anchor="middle" class="t t-m" style="font-size:12px">① y ② son pedido y respuesta; de ③ a ⑦ el que habla es el OSS, con eventos a los que el BSS se suscribió. Cada evento recibe un «recibido».</text>
+</svg></div><figcaption><b>La conversación entre el BSS y el gestor de órdenes.</b> Dos participantes y, al costado, el resto del OSS; el tiempo corre hacia abajo. ① El BSS manda la orden con un <code>POST</code> y ② recibe en milisegundos un <code>201</code> con la orden <code>OS-77120</code> en estado <code>acknowledged</code>. Después la conversación se da vuelta: es el OSS el que avisa, con eventos que el BSS escucha. ③ «La orden pasó a <code>inProgress</code>». ④ Hito: «instalación agendada». ⑤ Hito: «técnico en camino». ⑥ Hito: «servicio activo», y ⑦ «la orden pasó a <code>completed</code>». Cada evento recibe un «recibido» del BSS. A la izquierda, la hora de cada mensaje: milisegundos entre los primeros, un día y medio en el medio, minutos al final.</figcaption></figure><div class="prose"><p>Esa forma de trabajar, contestar rápido y avisar después, se llama <b>asíncrona</b> (<i>asynchronous</i>): quien pide no se queda esperando el resultado, sino que lo recibe cuando está listo. Los avisos son <b>eventos</b> (<i>events</i>), mensajes cortos que dicen «esto cambió», y el BSS los recibe porque se <b>suscribió</b> (<i>subscribed</i>) a ellos: le dijo al OSS a qué dirección mandarlos. Con esos eventos el BSS actualiza la pantalla de Lucía, le manda un mensaje a Carmen y, al final, empieza a cobrar.</p></div></section>
+<section><h2>Descomponer en órdenes de servicio y de recurso</h2><div class="prose"><p>La orden <code>OS-77120</code> dice qué quiere el cliente, no cómo se hace. El primer trabajo del gestor es <b>descomponerla</b> (<i>decompose</i>): partirla en piezas cada vez más técnicas, hasta llegar a tareas que un sistema concreto sabe ejecutar. Para eso usa el catálogo de servicios del capítulo 2, que tiene la receta de cada servicio.</p><p>La descomposición baja por los mismos pisos que ordenan todo el curso:</p><ul><li><b>Servicios orientados al cliente</b> (<b>CFS</b>, <i>Customer Facing Services</i>): los dos que pidió el BSS, Internet de 500/250 y voz.</li><li><b>Servicios orientados al recurso</b> (<b>RFS</b>, <i>Resource Facing Services</i>): lo que la red tiene que montar para que existan. El Internet necesita un <b>acceso óptico</b> (la ONT conectada y registrada en su puerto PON), una <b>sesión de banda ancha</b> (la cuenta y el perfil de velocidad que el <b>BNG</b>, <i>Broadband Network Gateway</i>, puerta de enlace de banda ancha, aplica al tráfico de Carmen) y la <b>configuración del equipo</b> de la casa. La voz necesita un <b>servicio de voz</b> con su número y su registro en la plataforma de telefonía.</li><li><b>Órdenes de recurso</b> (<i>resource orders</i>), por la API <b>TMF652</b> (<i>Resource Ordering</i>): confirmar el puerto 6 de la <code>NAP-ACA-14</code> y el ONU-ID 5 del puerto <code>0/5/3</code>, que estaban reservados; asignar el perfil de 500/250 en la <b>OLT</b> (<i>Optical Line Terminal</i>, terminal de línea óptica); crear la cuenta en el <b>RADIUS</b> (<i>Remote Authentication Dial-In User Service</i>, servicio de autenticación remota de usuarios), que autoriza la conexión; preparar el perfil en el <b>ACS</b> (<i>Auto Configuration Server</i>, servidor de autoconfiguración), que configura el equipo de la casa, y activar el número <code>(02) 555-0148</code>.</li><li><b>Orden de trabajo</b> (<i>work order</i>), por la API <b>TMF697</b> (<i>Work Order</i>), con su <b>cita</b> (<i>appointment</i>) por la <b>TMF646</b> (<i>Appointment</i>): la visita de un técnico para tender la acometida e instalar la ONT. Es la única tarea que hace una persona.</li></ul></div><figure class="fig fig-esquema" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 1000 350" style="min-width:780px" role="img" aria-label="Árbol de descomposición del pedido de Carmen. Arriba, el pedido de producto PC-48213 del BSS, Hogar 500 más Voz. Debajo, la orden de servicio OS-77120 con dos servicios para el cliente: Internet 500/250 y voz. Más abajo, los servicios para la red: acceso óptico, sesión de banda ancha, configuración del equipo y servicio de voz. En el último piso, las órdenes de recurso con su sistema: inventario con el puerto 6 y el ONU-ID 5, OLT con el pre-registro y el perfil, RADIUS con la cuenta de 500/250, ACS con el perfil del equipo y la plataforma de voz con el número; y la orden de trabajo de campo con su cita, la única que va a la calle">
+  <g class="ln" style="stroke-width:1.6">
+    <path d="M700 60V76H500V92"/><path d="M700 60V76H905V92"/>
+    <path d="M500 134V150H257V166"/><path d="M500 134V150H581V166"/><path d="M500 134V150H743V166"/><path d="M905 134V166"/>
+    <path d="M257 208V224H95V246"/><path d="M257 208V246"/><path d="M257 208V224H419V246"/>
+    <path d="M581 208V246"/><path d="M743 208V246"/><path d="M905 208V246"/>
+  </g>
+  <text x="20" y="30" class="t t-b k-sis" style="font-size:12px">PRODUCTO · BSS</text>
+  <text x="20" y="48" class="t t-m" style="font-size:12px">pedido de producto (TMF622)</text>
+  <rect x="580" y="18" width="240" height="42" rx="8" class="d-sis"/>
+  <text x="700" y="36" text-anchor="middle" class="t t-b t-mono" style="font-size:12px">PC-48213</text><text x="700" y="53" text-anchor="middle" class="t" style="font-size:12px">Hogar 500 + Voz</text>
+
+  <text x="20" y="104" class="t t-b k-tra" style="font-size:12px">SERVICIOS PARA EL CLIENTE (CFS)</text>
+  <text x="20" y="122" class="t t-m" style="font-size:12px">orden de servicio OS-77120 (TMF641)</text>
+  <rect x="380" y="92" width="240" height="42" rx="8" class="c-tra"/>
+  <text x="500" y="110" text-anchor="middle" class="t t-b" style="font-size:12px">Internet 500/250</text><text x="500" y="127" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">CFS-INTERNET-RES v3</text>
+  <rect x="830" y="92" width="150" height="42" rx="8" class="c-tra"/>
+  <text x="905" y="110" text-anchor="middle" class="t t-b" style="font-size:12px">Voz</text><text x="905" y="127" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">CFS-VOZ-RES v2</text>
+
+  <text x="20" y="144" class="t t-b k-tra" style="font-size:12px">SERVICIOS PARA LA RED (RFS)</text>
+  <text x="20" y="160" class="t t-m" style="font-size:12px">receta del catálogo (cap. 2)</text>
+  <rect x="182" y="166" width="150" height="42" rx="8" class="caja" style="stroke:var(--c-tra)"/>
+  <text x="257" y="184" text-anchor="middle" class="t t-b" style="font-size:12px">Acceso óptico</text><text x="257" y="201" text-anchor="middle" class="t t-m" style="font-size:12px">ONT en su puerto PON</text>
+  <rect x="506" y="166" width="150" height="42" rx="8" class="caja" style="stroke:var(--c-tra)"/>
+  <text x="581" y="184" text-anchor="middle" class="t t-b" style="font-size:12px">Sesión de banda</text><text x="581" y="201" text-anchor="middle" class="t t-b" style="font-size:12px">ancha</text>
+  <rect x="668" y="166" width="150" height="42" rx="8" class="caja" style="stroke:var(--c-tra)"/>
+  <text x="743" y="184" text-anchor="middle" class="t t-b" style="font-size:12px">Configuración</text><text x="743" y="201" text-anchor="middle" class="t t-b" style="font-size:12px">del equipo</text>
+  <rect x="830" y="166" width="150" height="42" rx="8" class="caja" style="stroke:var(--c-tra)"/>
+  <text x="905" y="184" text-anchor="middle" class="t t-b" style="font-size:12px">Servicio de voz</text><text x="905" y="201" text-anchor="middle" class="t t-m" style="font-size:12px">número y registro</text>
+
+  <text x="20" y="318" class="t t-b k-oper" style="font-size:12px">ÓRDENES DE RECURSO (TMF652) · ORDEN DE TRABAJO (TMF697) Y CITA (TMF646)</text>
+  <rect x="20" y="246" width="150" height="52" rx="8" class="d-oper"/>
+  <text x="95" y="267" text-anchor="middle" class="t t-b" style="font-size:12px">Inventario</text><text x="95" y="285" text-anchor="middle" class="t" style="font-size:12px">puerto 6, ONU-ID 5</text>
+  <rect x="182" y="246" width="150" height="52" rx="8" class="d-oper"/>
+  <text x="257" y="267" text-anchor="middle" class="t t-b" style="font-size:12px">OLT</text><text x="257" y="285" text-anchor="middle" class="t" style="font-size:12px">pre-registro y perfil</text>
+  <rect x="344" y="246" width="150" height="52" rx="8" class="c-enl"/>
+  <text x="419" y="267" text-anchor="middle" class="t t-b" style="font-size:12px">Orden de trabajo</text><text x="419" y="285" text-anchor="middle" class="t" style="font-size:12px">cita jueves 9 a 12</text>
+  <rect x="506" y="246" width="150" height="52" rx="8" class="d-oper"/>
+  <text x="581" y="267" text-anchor="middle" class="t t-b" style="font-size:12px">RADIUS</text><text x="581" y="285" text-anchor="middle" class="t" style="font-size:12px">cuenta 500/250</text>
+  <rect x="668" y="246" width="150" height="52" rx="8" class="d-oper"/>
+  <text x="743" y="267" text-anchor="middle" class="t t-b" style="font-size:12px">ACS</text><text x="743" y="285" text-anchor="middle" class="t" style="font-size:12px">perfil del equipo</text>
+  <rect x="830" y="246" width="150" height="52" rx="8" class="d-oper"/>
+  <text x="905" y="267" text-anchor="middle" class="t t-b" style="font-size:12px">Plataforma de voz</text><text x="905" y="285" text-anchor="middle" class="t t-mono" style="font-size:12px">(02) 555-0148</text>
+  <text x="20" y="340" class="t t-m" style="font-size:12px">Una línea del pedido se vuelve seis órdenes en cinco sistemas y una persona. La orden de trabajo, en verde, es la única que va a la calle.</text>
+</svg></div><figcaption><b>El pedido de Carmen, piso por piso.</b> Un árbol que crece hacia abajo. Arriba, en naranja, el pedido de producto <code>PC-48213</code> del BSS, «Hogar 500 + Voz». Debajo, en violeta, la orden de servicio <code>OS-77120</code> con sus dos servicios para el cliente: Internet 500/250 y voz. Más abajo, los servicios para la red: acceso óptico, sesión de banda ancha, configuración del equipo y servicio de voz. En el último piso, en azul, las órdenes de recurso, cada una con el sistema que la ejecuta (inventario, OLT, RADIUS, ACS, plataforma de voz), y en verde la orden de trabajo con su cita, la única que va a la calle. A la izquierda de cada piso, su nombre y la API del TM Forum que se usa para pedirlo.</figcaption></figure><div class="prose"><p>Una línea del pedido se volvió diez tareas en cinco sistemas y una persona. Esa proporción es normal, y explica por qué el gestor de órdenes existe: nadie debería coordinar eso a mano, y el BSS no debería saber que existe. Si mañana Fibra Ejemplo cambia de marca de OLT, la receta del catálogo cambia, pero el pedido que manda el BSS queda igual.</p><p>La descomposición también decide <b>qué no hacer</b>. Si Carmen ya tuviera Internet y solo agregara la voz, la receta vería que el acceso óptico ya existe y generaría solo las tareas de voz. Para eso el gestor consulta el <b>inventario de servicios</b> (capítulo 4): compara lo que se pide con lo que el cliente ya tiene, y ordena solo la diferencia.</p></div></section>
+<section><h2>Dependencias y plan de ejecución: qué va primero</h2><div class="prose"><p>Con las tareas sobre la mesa, falta el orden. Algunas tareas <b>dependen</b> (<i>depend</i>) de otras: no se puede activar la ONT en la OLT antes de que el técnico la conecte, y no tiene sentido avisarle al BSS que el servicio está activo antes de comprobarlo. Otras son <b>independientes</b> y pueden ir al mismo tiempo: la cuenta del RADIUS y el perfil del ACS no se necesitan entre sí.</p><p>El resultado se dibuja como un <b>grafo de dependencias</b> (<i>dependency graph</i>): cada tarea es un punto, y una flecha de A a B dice «B no puede empezar hasta que A termine». Como ninguna tarea puede depender, aunque sea dando la vuelta, de sí misma, el grafo no tiene ciclos; los matemáticos lo llaman <b>grafo acíclico dirigido</b> (<i>directed acyclic graph</i>, DAG). Del grafo sale el <b>plan de ejecución</b> (<i>execution plan</i>): una secuencia de rondas, donde cada ronda tiene las tareas que ya pueden correr.</p><p>Para el alta de Carmen, el plan queda así:</p><ol class="steps"><li><span>Confirmar los recursos reservados (puerto, ONU-ID y número).</span></li><li><span>Al mismo tiempo, agendar la visita y <b>pre-registrar</b> la ONT en la OLT: dejar el puerto <code>0/5/3</code> esperando un equipo, para que la OLT lo reconozca apenas se conecte.</span></li><li><span>Instalar en la casa (la visita del técnico).</span></li><li><span>Activar el servicio en la OLT con la serie real que trajo el técnico.</span></li><li><span>Al mismo tiempo, crear la cuenta en el RADIUS y el perfil en el ACS.</span></li><li><span>Verificar el servicio de punta a punta.</span></li><li><span>Avisar al BSS que la orden está completa.</span></li></ol></div><figure class="fig fig-esquema" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 1000 330" style="min-width:780px" role="img" aria-label="Grafo de dependencias del alta de Carmen con nueve tareas en siete rondas: reservar recursos; agendar la visita y pre-registrar la ONT en la OLT al mismo tiempo; instalar en la casa; activar en la OLT; crear la cuenta en el RADIUS y el perfil en el ACS al mismo tiempo; verificar el servicio; avisar al BSS. Debajo de cada tarea, cuánto tarda. El camino crítico, marcado con una línea gruesa naranja, pasa por la espera de la cita y la visita: unas 39 horas en total">
+<defs><marker id="o63-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="o63-flc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<text x="71.0" y="30" text-anchor="middle" class="t t-b t-m" style="font-size:12px">RONDA 1</text>
+<text x="211.0" y="30" text-anchor="middle" class="t t-b t-m" style="font-size:12px">RONDA 2</text>
+<text x="351.0" y="30" text-anchor="middle" class="t t-b t-m" style="font-size:12px">RONDA 3</text>
+<text x="491.0" y="30" text-anchor="middle" class="t t-b t-m" style="font-size:12px">RONDA 4</text>
+<text x="631.0" y="30" text-anchor="middle" class="t t-b t-m" style="font-size:12px">RONDA 5</text>
+<text x="771.0" y="30" text-anchor="middle" class="t t-b t-m" style="font-size:12px">RONDA 6</text>
+<text x="911.0" y="30" text-anchor="middle" class="t t-b t-m" style="font-size:12px">RONDA 7</text>
+<line x1="130" y1="155.0" x2="149" y2="85.0" class="ln s-fis" style="stroke-width:4" marker-end="url(#o63-flc)"/>
+<line x1="130" y1="155.0" x2="149" y2="225.0" class="ln" style="stroke-width:1.6" marker-end="url(#o63-fl)"/>
+<line x1="270" y1="85.0" x2="289" y2="85.0" class="ln s-fis" style="stroke-width:4" marker-end="url(#o63-flc)"/>
+<line x1="410" y1="85.0" x2="429" y2="155.0" class="ln s-fis" style="stroke-width:4" marker-end="url(#o63-flc)"/>
+<line x1="270" y1="225.0" x2="429" y2="155.0" class="ln" style="stroke-width:1.6" marker-end="url(#o63-fl)"/>
+<line x1="550" y1="155.0" x2="569" y2="85.0" class="ln" style="stroke-width:1.6" marker-end="url(#o63-fl)"/>
+<line x1="550" y1="155.0" x2="569" y2="225.0" class="ln s-fis" style="stroke-width:4" marker-end="url(#o63-flc)"/>
+<line x1="690" y1="85.0" x2="709" y2="155.0" class="ln" style="stroke-width:1.6" marker-end="url(#o63-fl)"/>
+<line x1="690" y1="225.0" x2="709" y2="155.0" class="ln s-fis" style="stroke-width:4" marker-end="url(#o63-flc)"/>
+<line x1="830" y1="155.0" x2="849" y2="155.0" class="ln s-fis" style="stroke-width:4" marker-end="url(#o63-flc)"/>
+<rect x="12" y="130" width="118" height="50" rx="8" class="c-tra" style="stroke-width:2.6"/>
+<text x="71.0" y="151" text-anchor="middle" class="t t-b" style="font-size:12px">Reservar</text><text x="71.0" y="168" text-anchor="middle" class="t t-b" style="font-size:12px">recursos</text>
+<text x="71.0" y="198" text-anchor="middle" class="t t-m t-mono" style="font-size:12px">1 s</text>
+<rect x="152" y="60" width="118" height="50" rx="8" class="c-enl" style="stroke-width:2.6"/>
+<text x="211.0" y="81" text-anchor="middle" class="t t-b" style="font-size:12px">Agendar</text><text x="211.0" y="98" text-anchor="middle" class="t t-b" style="font-size:12px">la visita</text>
+<text x="211.0" y="128" text-anchor="middle" class="t t-m t-mono" style="font-size:12px">espera: unas 38 h</text>
+<rect x="152" y="200" width="118" height="50" rx="8" class="c-tra"/>
+<text x="211.0" y="221" text-anchor="middle" class="t t-b" style="font-size:12px">Pre-registrar</text><text x="211.0" y="238" text-anchor="middle" class="t t-b" style="font-size:12px">ONT en la OLT</text>
+<text x="211.0" y="268" text-anchor="middle" class="t t-m t-mono" style="font-size:12px">5 s</text>
+<rect x="292" y="60" width="118" height="50" rx="8" class="c-enl" style="stroke-width:2.6"/>
+<text x="351.0" y="81" text-anchor="middle" class="t t-b" style="font-size:12px">Instalar</text><text x="351.0" y="98" text-anchor="middle" class="t t-b" style="font-size:12px">en la casa</text>
+<text x="351.0" y="128" text-anchor="middle" class="t t-m t-mono" style="font-size:12px">1 h</text>
+<rect x="432" y="130" width="118" height="50" rx="8" class="c-tra" style="stroke-width:2.6"/>
+<text x="491.0" y="151" text-anchor="middle" class="t t-b" style="font-size:12px">Activar</text><text x="491.0" y="168" text-anchor="middle" class="t t-b" style="font-size:12px">en la OLT</text>
+<text x="491.0" y="198" text-anchor="middle" class="t t-m t-mono" style="font-size:12px">10 s</text>
+<rect x="572" y="60" width="118" height="50" rx="8" class="c-tra"/>
+<text x="631.0" y="81" text-anchor="middle" class="t t-b" style="font-size:12px">Cuenta en</text><text x="631.0" y="98" text-anchor="middle" class="t t-b" style="font-size:12px">el RADIUS</text>
+<text x="631.0" y="128" text-anchor="middle" class="t t-m t-mono" style="font-size:12px">2 s</text>
+<rect x="572" y="200" width="118" height="50" rx="8" class="c-tra" style="stroke-width:2.6"/>
+<text x="631.0" y="221" text-anchor="middle" class="t t-b" style="font-size:12px">Perfil en</text><text x="631.0" y="238" text-anchor="middle" class="t t-b" style="font-size:12px">el ACS</text>
+<text x="631.0" y="268" text-anchor="middle" class="t t-m t-mono" style="font-size:12px">30 s</text>
+<rect x="712" y="130" width="118" height="50" rx="8" class="c-tra" style="stroke-width:2.6"/>
+<text x="771.0" y="151" text-anchor="middle" class="t t-b" style="font-size:12px">Verificar</text><text x="771.0" y="168" text-anchor="middle" class="t t-b" style="font-size:12px">el servicio</text>
+<text x="771.0" y="198" text-anchor="middle" class="t t-m t-mono" style="font-size:12px">60 s</text>
+<rect x="852" y="130" width="118" height="50" rx="8" class="c-tra" style="stroke-width:2.6"/>
+<text x="911.0" y="151" text-anchor="middle" class="t t-b" style="font-size:12px">Avisar</text><text x="911.0" y="168" text-anchor="middle" class="t t-b" style="font-size:12px">al BSS</text>
+<text x="911.0" y="198" text-anchor="middle" class="t t-m t-mono" style="font-size:12px">1 s</text>
+<line x1="20" y1="296" x2="60" y2="296" class="ln s-fis" style="stroke-width:4"/><text x="70" y="300" class="t" style="font-size:12px">camino crítico: unas 39 horas, casi todas esperando la cita</text>
+<rect x="510" y="286" width="20" height="16" rx="4" class="c-enl"/><text x="538" y="300" class="t" style="font-size:12px">tareas de la cuadrilla</text><rect x="700" y="286" width="20" height="16" rx="4" class="c-tra"/><text x="728" y="300" class="t" style="font-size:12px">tareas de sistemas</text>
+<text x="20" y="322" class="t t-m" style="font-size:12px">Las tareas apiladas en una misma ronda corren al mismo tiempo. Acelerar la cuenta del RADIUS no adelanta la orden ni un minuto.</text>
+</svg></div><figcaption><b>El grafo del alta y su camino crítico.</b> Nueve tareas como cajas, de izquierda a derecha, unidas por flechas de dependencia. Las cajas apiladas en la misma columna pueden correr al mismo tiempo: la agenda y el pre-registro en la OLT; la cuenta del RADIUS y el perfil del ACS. Debajo de cada caja, cuánto tarda: segundos para las tareas de sistema, más de un día para esperar la cita y una hora para la instalación. La línea gruesa naranja marca el camino crítico, el que define cuánto dura toda la orden: pasa por la cita y la visita. Acelerar la cuenta del RADIUS no adelanta a Carmen ni un minuto.</figcaption></figure><div class="prose"><p>En el grafo aparece una idea que ordena las prioridades: el <b>camino crítico</b> (<i>critical path</i>), la cadena de tareas dependientes que más tarda. Cuánto dura la orden lo decide ese camino y nada más. En un alta de fibra el camino crítico casi siempre pasa por la cita: las tareas de sistema suman segundos, la espera hasta la visita suma horas o días. Por eso los operadores que quieren instalar más rápido trabajan sobre la agenda y las cuadrillas (capítulo 9), no sobre la velocidad del RADIUS.</p><p>El plan no lo inventa el gestor cada vez: viene en la receta del catálogo, junto con la descomposición, y está <b>versionado</b> como ella. Lo que sí hace el gestor en cada orden es recortarlo: si una tarea no aplica, la saca, y si una nueva aparece, la encaja según sus dependencias. Mira qué pasa si alguien cambia el orden.</p></div><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Plan de ejecución</h3></div><p class="hint">Mira el grafo de dependencias del alta de Carmen. Sube y baja las tareas en la lista para cambiar el orden en que se ejecutan y aprieta «Ejecutar»: cada tarea que corre antes que algo que necesita queda marcada, con lo que pasaría en la red. Mira también cuánto dura la orden si todo va en fila y cuánto si se aprovecha lo que puede ir en paralelo.</p><style>
+[id="06-lab-1"] svg{min-width:560px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="06-lab-1"] .o6a-n rect{fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.5}
+[id="06-lab-1"] .o6a-n.campo rect{fill:var(--c-enl-s);stroke:var(--c-enl)}
+[id="06-lab-1"] .o6a-n.mal rect{fill:var(--warm-soft);stroke:var(--warm);stroke-width:3}
+[id="06-lab-1"] .o6a-n text{fill:var(--ink);font-size:12px;font-weight:600}
+[id="06-lab-1"] .o6a-n .num{fill:var(--accent);font:700 12px var(--f-mono)}
+[id="06-lab-1"] .o6a-e{stroke:var(--muted);stroke-width:1.6;fill:none}
+[id="06-lab-1"] .o6a-e.mal{stroke:var(--warm);stroke-width:3;stroke-dasharray:6 4}
+[id="06-lab-1"] .o6a-lista{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:o6a}
+[id="06-lab-1"] .o6a-lista li{counter-increment:o6a;display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font:500 .9rem var(--f-display)}
+[id="06-lab-1"] .o6a-lista li::before{content:counter(o6a);font:700 .85rem var(--f-mono);color:var(--accent);text-align:center}
+[id="06-lab-1"] .o6a-lista li.mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="06-lab-1"] .o6a-lista button{padding:2px 9px;min-width:34px}
+[id="06-lab-1"] .o6a-dur{color:var(--muted);font-family:var(--f-mono);font-size:.8rem}
+</style>
+<div class="btns">
+  <button type="button" id="o6a-ok">Orden correcto</button>
+  <button type="button" id="o6a-mez">Mezclar</button>
+  <button type="button" id="o6a-run" class="primary">Ejecutar</button>
+</div>
+<ol class="o6a-lista" id="o6a-lista" aria-label="Orden de ejecución de las tareas"></ol>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o6a-svg" viewBox="0 0 700 250" role="img" aria-label="Grafo de dependencias del alta: cada tarea con su número de turno en el orden elegido; las dependencias que se rompen se marcan en rojo"></svg></div>
+<div class="readout texto" id="o6a-out" aria-live="polite"></div>
+<p class="hint">El número sobre cada caja del grafo es su turno en la lista. Una flecha roja punteada es una dependencia rota: la tarea de la derecha corre antes que la de la izquierda.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Calcula un plan de ejecución con Python</h3></div><p><b>Python</b>, el lenguaje de programación, trae desde su versión 3.9 un módulo llamado <code>graphlib</code> que hace exactamente lo que hace el gestor de órdenes con un grafo: lo recorre en rondas y avisa si hay un ciclo. Guarda el programa como <code>plan.py</code>; no se conecta a nada.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">from graphlib import TopologicalSorter, CycleError</span>
+<span class="ln"></span>
+<span class="ln"># cada tarea, con las tareas que necesita terminadas antes</span>
+<span class="ln">alta = {</span>
+<span class="ln">    "reservar recursos": [],</span>
+<span class="ln">    "agendar visita": ["reservar recursos"],</span>
+<span class="ln">    "preparar ONT en la OLT": ["reservar recursos"],</span>
+<span class="ln">    "instalar en la casa": ["agendar visita"],</span>
+<span class="ln">    "activar en la OLT": ["preparar ONT en la OLT", "instalar en la casa"],</span>
+<span class="ln">    "cuenta en el RADIUS": ["activar en la OLT"],</span>
+<span class="ln">    "perfil en el ACS": ["activar en la OLT"],</span>
+<span class="ln">    "verificar el servicio": ["cuenta en el RADIUS", "perfil en el ACS"],</span>
+<span class="ln">    "avisar al BSS": ["verificar el servicio"],</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">plan = TopologicalSorter(alta)</span>
+<span class="ln">plan.prepare()</span>
+<span class="ln">ronda = 1</span>
+<span class="ln">while plan.is_active():</span>
+<span class="ln">    listas = plan.get_ready()</span>
+<span class="ln">    print("Ronda", ronda, ":", " | ".join(listas))</span>
+<span class="ln">    plan.done(*listas)</span>
+<span class="ln">    ronda += 1</span>
+<span class="ln"></span>
+<span class="ln"># un error de diseño: la reserva espera a la verificación</span>
+<span class="ln">alta["reservar recursos"] = ["verificar el servicio"]</span>
+<span class="ln">try:</span>
+<span class="ln">    list(TopologicalSorter(alta).static_order())</span>
+<span class="ln">except CycleError as e:</span>
+<span class="ln">    print("Plan imposible, hay un ciclo:", " -&gt; ".join(e.args[1]))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 30 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python plan.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 plan.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira las siete rondas: en la segunda y en la quinta aparecen dos tareas juntas, separadas por <code>|</code>. Son las que pueden ir en paralelo.</span></li><li><span>Lee la última línea: el programa encontró un ciclo y lo muestra completo, de la reserva a la reserva.</span></li><li><span>Agrega una tarea nueva, por ejemplo <code>"activar el número de voz": ["reservar recursos"]</code>, y haz que <code>"verificar el servicio"</code> también la necesite. Vuelve a correrlo y mira en qué ronda queda.</span></li></ol><p><b>Qué observar:</b> con solo declarar qué necesita cada tarea, el orden sale solo; nadie tuvo que escribirlo. Así trabajan los gestores de órdenes y los motores de flujo del capítulo 7. Y un ciclo no es un plan lento: es un plan imposible, porque ninguna tarea del ciclo puede empezar nunca. Si la orden de tu versión de Python muestra las tareas de una ronda en otro orden, no importa: dentro de una ronda no hay orden.</p></div></section>
+<section><h2>Estados e hitos que ve el BSS y el cliente</h2><div class="prose"><p>Mientras se ejecuta, la orden tiene un <b>estado</b> (<i>state</i>), y el BSS lo conoce siempre. La TMF641 fija la lista, para que todos los sistemas usen las mismas palabras:</p><div class="tbl"><table><thead><tr><th>Estado</th><th>Qué quiere decir</th></tr></thead><tbody><tr><td><code>acknowledged</code></td><td>Recibida y validada; todavía no empezó</td></tr><tr><td><code>rejected</code></td><td>Rechazada en la validación; no se tocó nada</td></tr><tr><td><code>inProgress</code></td><td>En ejecución</td></tr><tr><td><code>pending</code></td><td>Esperando algo de afuera, como que el cliente confirme una cita</td></tr><tr><td><code>held</code></td><td>Detenida por un problema que alguien tiene que resolver</td></tr><tr><td><code>completed</code></td><td>Terminada: el servicio funciona</td></tr><tr><td><code>failed</code></td><td>Terminó mal y no se pudo completar nada</td></tr><tr><td><code>partial</code></td><td>Terminó con algunas líneas hechas y otras no: por ejemplo, Internet sí y voz no</td></tr><tr><td><code>assessingCancellation</code>, <code>pendingCancellation</code>, <code>cancelled</code></td><td>Los tres pasos de una cancelación, de los que habla la penúltima sección</td></tr></tbody></table></div></div><figure class="fig fig-esquema" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:760px" role="img" aria-label="Estados de una orden de servicio según la TMF641. Camino feliz: acknowledged, inProgress, completed. Desde acknowledged se puede ir a rejected. Desde inProgress se baja a pending cuando se espera al cliente y a held cuando hay un problema, y de los dos se vuelve a inProgress. Al final, tres salidas: completed, partial y failed. Abajo, la rama de la cancelación: assessingCancellation, pendingCancellation y cancelled">
+  <defs>
+    <marker id="o64-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+  </defs>
+  <g class="t t-b t-mono" style="font-size:12px">
+    <rect x="20" y="60" width="170" height="44" rx="22" class="caja" style="stroke-width:2"/><text x="105" y="87" text-anchor="middle">acknowledged</text>
+    <rect x="300" y="60" width="170" height="44" rx="22" class="c-tra"/><text x="385" y="87" text-anchor="middle">inProgress</text>
+    <rect x="740" y="60" width="190" height="44" rx="22" class="c-enl"/><text x="835" y="87" text-anchor="middle">completed</text>
+    <rect x="20" y="170" width="170" height="44" rx="22" class="c-apl"/><text x="105" y="197" text-anchor="middle">rejected</text>
+    <rect x="200" y="170" width="140" height="44" rx="22" class="caja"/><text x="270" y="197" text-anchor="middle">pending</text>
+    <rect x="360" y="170" width="140" height="44" rx="22" class="c-fis"/><text x="430" y="197" text-anchor="middle">held</text>
+    <rect x="740" y="150" width="190" height="44" rx="22" class="c-fis"/><text x="835" y="177" text-anchor="middle">partial</text>
+    <rect x="740" y="230" width="190" height="44" rx="22" class="c-apl"/><text x="835" y="257" text-anchor="middle">failed</text>
+    <rect x="140" y="310" width="210" height="44" rx="22" class="caja ln-d" style="stroke-width:1.6"/><text x="245" y="337" text-anchor="middle">assessingCancellation</text>
+    <rect x="410" y="310" width="210" height="44" rx="22" class="caja ln-d" style="stroke-width:1.6"/><text x="515" y="337" text-anchor="middle">pendingCancellation</text>
+    <rect x="680" y="310" width="170" height="44" rx="22" class="caja" style="stroke-width:2"/><text x="765" y="337" text-anchor="middle">cancelled</text>
+  </g>
+
+  <line x1="192" y1="82" x2="296" y2="82" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o64-fl)"/>
+  <line x1="472" y1="82" x2="736" y2="82" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o64-fl)"/>
+  <text x="604" y="74" text-anchor="middle" class="t" style="font-size:12px">todo hecho y verificado</text>
+  <line x1="105" y1="106" x2="105" y2="166" class="ln s-tra" style="stroke-width:2" marker-end="url(#o64-fl)"/>
+  <text x="114" y="140" class="t t-m" style="font-size:12px">validación</text>
+  <text x="114" y="156" class="t t-m" style="font-size:12px">fallida</text>
+  <line x1="350" y1="108" x2="290" y2="166" class="ln s-tra" style="stroke-width:2" marker-start="url(#o64-fl)" marker-end="url(#o64-fl)"/>
+  <line x1="410" y1="108" x2="428" y2="166" class="ln s-tra" style="stroke-width:2" marker-start="url(#o64-fl)" marker-end="url(#o64-fl)"/>
+  <text x="270" y="234" text-anchor="middle" class="t t-m" style="font-size:12px">espera al cliente</text>
+  <text x="430" y="234" text-anchor="middle" class="t t-m" style="font-size:12px">problema: bandeja</text>
+  <line x1="472" y1="96" x2="736" y2="170" class="ln s-tra" style="stroke-width:2" marker-end="url(#o64-fl)"/>
+  <line x1="472" y1="100" x2="736" y2="250" class="ln s-tra" style="stroke-width:2" marker-end="url(#o64-fl)"/>
+
+  <line x1="270" y1="242" x2="250" y2="306" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o64-fl)"/>
+  <line x1="352" y1="332" x2="406" y2="332" class="ln s-tra" style="stroke-width:2" marker-end="url(#o64-fl)"/>
+  <line x1="622" y1="332" x2="676" y2="332" class="ln s-tra" style="stroke-width:2" marker-end="url(#o64-fl)"/>
+  <text x="20" y="262" class="t t-b" style="font-size:12px">CANCELACIÓN</text>
+  <text x="20" y="278" class="t t-m" style="font-size:12px">desde acknowledged,</text>
+  <text x="20" y="294" class="t t-m" style="font-size:12px">inProgress, pending o held</text>
+  <text x="245" y="374" text-anchor="middle" class="t t-m" style="font-size:12px">¿pasó el punto de no retorno?</text>
+  <text x="515" y="374" text-anchor="middle" class="t t-m" style="font-size:12px">deshace lo hecho y libera</text>
+  <text x="765" y="374" text-anchor="middle" class="t t-m" style="font-size:12px">todo limpio</text>
+  <text x="20" y="30" class="t t-b" style="font-size:12px">Estados de la orden en la TMF641. El BSS los conoce siempre por los eventos de cambio de estado.</text>
+</svg></div><figcaption><b>Los estados de una orden de servicio.</b> Las cajas son los estados de la TMF641 y las flechas, los cambios posibles. El camino feliz va de izquierda a derecha por arriba: <code>acknowledged</code>, <code>inProgress</code>, <code>completed</code>. Desde <code>acknowledged</code> se puede ir a <code>rejected</code>. Desde <code>inProgress</code> se baja a <code>pending</code> cuando se espera al cliente y a <code>held</code> cuando hay un problema, y desde los dos se vuelve a <code>inProgress</code>. Al final, tres salidas: <code>completed</code> en verde, <code>partial</code> en naranja y <code>failed</code> en rojo. Abajo, la rama de la cancelación, que puede salir de casi cualquier estado anterior al final.</figcaption></figure><div class="prose"><p>Los estados sirven para los sistemas, pero dicen poco a una persona: «<code>inProgress</code>» puede ser «esperando la cita del jueves» o «la OLT está respondiendo ahora mismo». Por eso, además de los estados, el gestor publica <b>hitos</b> (<i>milestones</i>): eventos con nombre de negocio que marcan un avance que le importa a alguien. Para un alta de Fibra Ejemplo son seis:</p><ol class="steps"><li><span><b>Pedido recibido</b>: la orden se validó.</span></li><li><span><b>Recursos asegurados</b>: el puerto, el ONU-ID y el número están reservados.</span></li><li><span><b>Instalación agendada</b>: con fecha y franja horaria.</span></li><li><span><b>Técnico en camino</b>: la cuadrilla salió hacia la casa.</span></li><li><span><b>Instalado</b>: la ONT está conectada y con luz.</span></li><li><span><b>Servicio activo</b>: la red confirmó que todo funciona.</span></li></ol><p>Cada hito tiene un dueño que lo espera. El tercero dispara el mensaje de confirmación a Carmen; el cuarto, el aviso con el nombre de Jorge, el técnico, y la hora estimada; el sexto, el inicio del cobro en el BSS y la encuesta de satisfacción. Lucía, en atención, ve los seis en su pantalla, y por eso pudo contestar en diez segundos.</p><p>Hay un séptimo aviso que no es un hito, sino una alarma: <b>en riesgo</b> (<i>jeopardy</i>), que la TMF641 también define como evento propio. Lo emite el gestor cuando, con lo que sabe, la orden probablemente no llegue a la fecha comprometida: la cita se reagendó dos veces, la instalación lleva un día detenida o el camino crítico ya pasa la fecha. Llega antes del incumplimiento, no después, para que alguien actúe a tiempo.</p></div></section>
+<section><h2>Fallout: la orden que cae a una bandeja manual</h2><div class="prose"><p>No todas las órdenes terminan solas. Algunas se traban en un paso que el sistema no sabe resolver: la OLT no encuentra la ONT, la dirección no aparece, el técnico encontró el puerto ocupado. A esas órdenes la industria las llama <b>fallout</b> (literalmente, «lo que se cae»): órdenes que salen del camino automático y caen a una <b>bandeja</b> (<i>queue</i>, cola) donde una persona las resuelve.</p><p>El fallout no es un fracaso del sistema: es su válvula de seguridad. Un gestor que no tuviera bandeja tendría dos malas opciones ante un problema que no entiende: seguir adelante y dejar el servicio a medias, o rendirse y dejar al cliente sin nada. La bandeja es la tercera opción: <b>detener, explicar y pedir ayuda</b>.</p><p>Para que una bandeja funcione, cada orden que cae tiene que llegar con tres cosas:</p><ul><li><b>En qué paso cayó</b> y en qué estado quedaron los pasos anteriores: qué se hizo y qué no.</li><li><b>El motivo</b>, con un <b>código de causa</b> (<i>reason code</i>) de una lista fija, más el detalle técnico: «<code>OLT-NORTE-1</code> responde: ONT <code>EJMP0002E351</code> no detectada en <code>0/5/3</code>; detectada <code>EJMP0002E531</code>».</li><li><b>Las acciones posibles</b>: reintentar el paso, corregir un dato y seguir, devolver a campo, cancelar.</li></ul><p>Las causas se repiten mucho más de lo que parece. En casi cualquier operador, la mayoría de las órdenes caídas se explican por un puñado de motivos: datos mal cargados en la venta, inventario que no coincide con la calle, datos del cierre de campo con errores, y sistemas que no contestaron a tiempo. Contar las causas convierte la bandeja de un lugar donde se apagan incendios en una lista de arreglos: si un tercio de las órdenes cae por direcciones mal escritas, lo que hay que mejorar es el formulario de venta, no contratar más gente para la bandeja.</p><p>El indicador que se mira es la <b>tasa de fallout</b> (<i>fallout rate</i>): de cada cien órdenes, cuántas necesitaron una mano humana. Su opuesto, el porcentaje que pasa sin que nadie la toque, se llama <b>flujo directo</b> (<i>flow-through</i>), y es el número que los operadores quieren subir año a año.</p></div><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Bandeja de fallout</h3></div><p class="hint">Ocho órdenes de Las Acacias cayeron a la bandeja esta mañana. Lee el motivo de cada una y elige qué hacer. Después de cada decisión verás si era la acción correcta y a qué causa pertenece. Al final, mira el gráfico con las causas de todas las órdenes caídas del mes: ¿qué arreglarías primero?</p><style>
+[id="06-lab-2"] .o6b-card{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:12px 14px;display:grid;gap:6px}
+[id="06-lab-2"] .o6b-card h4{margin:0;font:700 1rem var(--f-display)}
+[id="06-lab-2"] .o6b-card .o6b-dat{font:500 .85rem var(--f-mono);color:var(--muted)}
+[id="06-lab-2"] .o6b-card .o6b-mot{font:500 .92rem var(--f-mono);background:var(--card);border-left:3px solid var(--warm);padding:6px 10px;border-radius:0 6px 6px 0;overflow-wrap:anywhere}
+[id="06-lab-2"] .o6b-ops{display:grid;gap:6px}
+[id="06-lab-2"] .o6b-ops button{text-align:left;white-space:normal}
+[id="06-lab-2"] .o6b-ops button.bien{border-color:var(--good);background:var(--good-soft)}
+[id="06-lab-2"] .o6b-ops button.malo{border-color:var(--warm);background:var(--warm-soft)}
+[id="06-lab-2"] .o6b-prog{font:600 .85rem var(--f-display);color:var(--muted)}
+[id="06-lab-2"] .o6b-bar{display:grid;gap:5px;font:500 .86rem var(--f-display)}
+[id="06-lab-2"] .o6b-bar div{display:grid;grid-template-columns:minmax(110px,170px) 1fr 54px;gap:8px;align-items:center}
+[id="06-lab-2"] .o6b-bar i{display:block;height:14px;border-radius:7px;background:var(--accent);min-width:2px}
+[id="06-lab-2"] .o6b-bar i.top{background:var(--warm)}
+[id="06-lab-2"] .o6b-bar b{font-family:var(--f-mono);text-align:right}
+</style>
+<div class="o6b-prog" id="o6b-prog" aria-live="polite"></div>
+<div class="o6b-card" id="o6b-card"></div>
+<div class="btns"><button type="button" id="o6b-sig" class="primary" disabled>Siguiente orden ▶</button><button type="button" id="o6b-ini">Empezar de nuevo</button></div>
+<div class="readout texto" id="o6b-out" aria-live="polite"></div>
+<div class="o6b-bar" id="o6b-bar" aria-live="polite"></div></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región tenía una bandeja de fallout que crecía cada mes, y la respuesta había sido sumar personas para vaciarla. Cuando empezaron a registrar el código de causa de cada orden resuelta, apareció un patrón: casi la mitad de las órdenes caídas venían de dos causas que no tenían nada de técnico. Una era la dirección cargada a mano por el vendedor, con abreviaturas que el sistema no reconocía. La otra era el número de serie de la ONT tecleado por el técnico al cerrar, con dígitos invertidos. La solución fue llevar las dos al origen: un buscador de direcciones en el formulario de venta, que solo deja elegir direcciones del catálogo, y la lectura del código de barras de la ONT con la cámara de la app del técnico. La bandeja se redujo a una fracción, y las personas que la atendían pasaron a ocuparse de las causas que de verdad necesitaban criterio.</p></div></section>
+<section><h2>Cambios y cancelaciones a mitad de camino</h2><div class="prose"><p>El miércoles por la tarde, después de hablar con Lucía, Carmen lo piensa mejor: su hijo juega en línea y prefiere el plan de 1.000 megas. Vuelve a llamar. La orden <code>OS-77120</code> todavía no se instaló. ¿Qué pasa?</p><p>Un cambio a mitad de camino se resuelve de una de dos maneras, y cada operador elige la suya:</p><ul><li><b>Revisar la orden en curso.</b> El BSS manda un cambio sobre la misma orden y el gestor compara lo nuevo con lo viejo: la velocidad cambia, el puerto no, la voz no. Solo se rehacen las tareas afectadas: el perfil de la OLT, la cuenta del RADIUS y, antes que nada, una nueva consulta de factibilidad, porque 1.000 megas tienen una regla propia (capítulo 5). Es lo más fino, y lo más difícil de programar bien.</li><li><b>Cancelar y volver a pedir.</b> Se cancela la orden vieja, se liberan sus recursos y se crea una orden nueva con el plan de 1.000. Es más simple, pero tiene un riesgo: entre la liberación y la nueva reserva, el puerto de Carmen podría quedar libre y llevárselo otra venta.</li></ul><p>En los dos casos hay un concepto que manda: el <b>punto de no retorno</b> (<i>point of no return</i>), el paso después del cual cancelar ya no es deshacer sino hacer algo nuevo. Antes de la visita, cancelar es barato: se liberan las reservas y se anula la cita. Después de la instalación, la ONT ya está en la pared y la acometida tendida; cancelar implica recuperar el equipo. Y después de la activación ya no hay nada que cancelar: el servicio existe, y lo que corresponde es una orden de baja, con su propio camino (capítulo 11).</p><p>La TMF641 trata la cancelación como una orden aparte, con su propia API (<code>cancelServiceOrder</code>), y le da tres estados. En <code>assessingCancellation</code> el gestor <b>evalúa</b> si todavía se puede cancelar: si la orden ya pasó el punto de no retorno, la cancelación se rechaza. En <code>pendingCancellation</code> deshace lo hecho: libera el puerto, el ONU-ID y el número, borra el pre-registro de la OLT y anula la orden de trabajo de campo. Y en <code>cancelled</code>, todo quedó limpio. Deshacer paso por paso, en orden inverso, es el trabajo de la <b>compensación</b>, que el capítulo 7 desarrolla a fondo.</p><p>Carmen tuvo suerte: el cambio llegó un día antes de la visita, la factibilidad confirmó que el puerto <code>0/5/3</code> aguantaba los 1.000 megas y el gestor revisó la orden sin perder el puerto ni la cita. En este curso, sin embargo, la seguimos con su plan original de 500 megas, que es el que tiene durante el primer año: la llamada sirvió para preguntar, y al final decidió esperar.</p></div></section>
+<section><h2>Tiempos de instalación comprometidos y cómo se miden</h2><div class="prose"><p>Cuando Carmen contrató, la página le prometió algo: «instalamos en un máximo de 5 días hábiles». Esa promesa es el <b>tiempo comprometido</b> (<i>committed time</i>) de la instalación, y en algunos países el regulador fija un máximo y pide reportarlo. Medirlo bien parece simple, y no lo es.</p><p>La medida más usada es el tiempo <b>de la orden a la activación</b> (<i>order to activate</i>): desde que el pedido se acepta hasta que el servicio queda activo. Para que el número sea justo, hay que decidir tres cosas.</p><p><b>Cuándo arranca el reloj.</b> ¿Cuando Carmen apretó «Contratar», cuando el OSS aceptó la orden o cuando el área de crédito aprobó la venta? Cada respuesta da números distintos, y lo importante es que sea siempre la misma.</p><p><b>Cuándo se detiene.</b> Al servicio activo y verificado, no al «técnico se fue». Una instalación con la ONT en la pared y sin navegar no está terminada.</p><p><b>Cuándo se pausa.</b> Si el cliente pidió la cita para dentro de una semana, o no estaba en casa a la hora acordada, esos días no son culpa del operador. El reloj se <b>detiene</b> (<i>clock stop</i>) mientras la orden espera al cliente, y vuelve a correr cuando el cliente responde. Por eso el estado <code>pending</code> importa tanto: es el que deja constancia de que se esperaba a alguien de afuera.</p></div><figure class="fig fig-comparacion" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 330" style="min-width:760px" role="img" aria-label="Línea de tiempo de la orden de Carmen, del martes a las 20:05 al jueves a las 11:05. El reloj de calendario corre de punta a punta: 39 horas. El reloj comprometido solo cuenta horario hábil y se detiene mientras se espera al cliente: corre el miércoles de 8 a 14, se detiene de 14 a 18 porque Carmen eligió la cita del jueves, y corre el jueves de 8 a 11:05: unas 9 horas hábiles. Sobre la línea, los hitos: pedido recibido, recursos asegurados e instalación agendada el martes; técnico en camino y servicio activo el jueves">
+<line x1="209.3" y1="50" x2="209.3" y2="230" class="vida"/><text x="215.3" y="226" class="t t-m" style="font-size:12px">miércoles</text>
+<line x1="695.5" y1="50" x2="695.5" y2="230" class="vida"/><text x="701.5" y="226" class="t t-m" style="font-size:12px">jueves</text>
+<text x="136.0" y="226" class="t t-m" style="font-size:12px">martes</text>
+<text x="10" y="104" class="t t-b" style="font-size:12px">Calendario</text><text x="10" y="120" class="t t-m" style="font-size:12px">39 h</text>
+<rect x="130.0" y="92" width="790.0" height="22" rx="4" class="c-tra"/>
+<text x="10" y="174" class="t t-b" style="font-size:12px">Comprometido</text><text x="10" y="190" class="t t-m" style="font-size:12px">unas 9 h hábiles</text>
+<rect x="130.0" y="162" width="790.0" height="22" rx="4" class="caja"/>
+<rect x="371.4" y="162" width="121.5" height="22" rx="4" class="c-enl"/>
+<rect x="492.9" y="162" width="81.0" height="22" rx="4" class="c-fis"/>
+<rect x="857.5" y="162" width="62.5" height="22" rx="4" class="c-enl"/>
+<text x="432.2" y="204" text-anchor="middle" class="t k-enl" style="font-size:12px">corre 6 h</text>
+<text x="496.9" y="204" class="t k-fis" style="font-size:12px">pausa: Carmen eligió el jueves</text>
+<text x="920.0" y="204" text-anchor="end" class="t k-enl" style="font-size:12px">corre 3 h</text>
+<text x="134.0" y="152" class="t t-m" style="font-size:12px">noche: fuera de horario hábil, no corre</text>
+<line x1="130.0" y1="34" x2="130.0" y2="90" class="ln s-tra" style="stroke-width:1.6"/><circle cx="130.0" cy="90" r="5" style="fill:var(--c-tra)"/><text x="136.0" y="30" text-anchor="start" class="t" style="font-size:12px">mar 20:05 · pedido recibido, recursos asegurados, instalación agendada</text>
+<line x1="903.1" y1="74" x2="903.1" y2="90" class="ln s-tra" style="stroke-width:1.6"/><circle cx="903.1" cy="90" r="5" style="fill:var(--c-tra)"/><text x="897.1" y="70" text-anchor="end" class="t" style="font-size:12px">jue 10:15 · técnico en camino</text>
+<line x1="920.0" y1="54" x2="920.0" y2="90" class="ln s-tra" style="stroke-width:1.6"/><circle cx="920.0" cy="90" r="5" style="fill:var(--c-tra)"/><text x="914.0" y="50" text-anchor="end" class="t" style="font-size:12px">jue 11:04 · servicio activo</text>
+<text x="10" y="262" class="t t-m" style="font-size:12px">Si Carmen hubiera pedido la cita para el lunes siguiente, el reloj de calendario marcaría casi seis días; el comprometido, casi lo mismo que ahora,</text>
+<text x="10" y="280" class="t t-m" style="font-size:12px">porque esos días se esperaba al cliente. Por eso importa registrar cada espera con el estado pending: es lo que permite detener el reloj con justicia.</text>
+<text x="10" y="310" class="t t-m" style="font-size:12px">Horario hábil de ejemplo: de lunes a viernes, de 8 a 18. Promesa de Fibra Ejemplo: 5 días hábiles.</text>
+</svg></div><figcaption><b>El reloj de la orden de Carmen.</b> Una línea de tiempo del martes a las 20:05 al jueves a las 11:05. Arriba, el reloj de calendario: corre de punta a punta, 39 horas. Abajo, el reloj comprometido, que solo cuenta el horario hábil y se detiene mientras se espera al cliente: no corre la noche del martes; corre el miércoles de 8 a 14; se detiene de 14 a 18, porque había cupo esa tarde y Carmen prefirió el jueves; y corre el jueves de 8 hasta la activación. Suma unas 9 horas hábiles, muy lejos de los 5 días prometidos. Sobre la línea, los hitos en su momento. Al pie, qué habría pasado con una cita para el lunes siguiente.</figcaption></figure><div class="prose"><p>Una vez medido cada caso, falta resumirlos. El <b>promedio</b> (<i>average</i>) engaña: diez instalaciones en dos días y una en treinta dan un promedio de cuatro días y medio, que no le pasó a nadie. Por eso los operadores miran también el <b>porcentaje que cumple</b> la promesa («el 92 % se instaló en 5 días hábiles o menos») y el <b>percentil 90</b> (<i>90th percentile</i>): el tiempo dentro del cual se instaló el 90 % de las órdenes. Y miran la cola larga, las órdenes más viejas que siguen abiertas, porque cada una es un cliente que ya está molesto.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en atención, pide ver los hitos de la orden y no solo su estado, y fíjate si está marcada «en riesgo»: es la que va a generar la próxima llamada. Si trabajas en ventas, cada dirección bien elegida del catálogo es una orden que no cae a la bandeja. Si trabajas en la bandeja de fallout, registra siempre el código de causa, aunque la orden se resuelva en un minuto: ese registro es lo único que permite que mañana caigan menos. Y si diseñas el proceso, recuerda que la orden se mide desde que el cliente la vive, no desde que el sistema la ve.</p></div><div class="prose"><p>La orden <code>OS-77120</code> quedó partida en diez tareas, con su plan en siete rondas, sus seis hitos y una promesa de cinco días hábiles. Lo que te llevas de este capítulo: <b>una orden bien descompuesta deja ver en qué paso está cada cliente y por qué se detuvo.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre el pedido de producto <code>PC-48213</code> y la orden de servicio <code>OS-77120</code>?</summary><p>El pedido de producto es del BSS: lo que Carmen compró, con precio y condiciones. La orden de servicio es lo que el BSS le pide al OSS: los servicios que hay que entregar (Internet 500/250 y voz), sin precios ni equipos.</p></details><details><summary>¿Por qué el OSS contesta con un <code>201</code> en milisegundos si el alta va a tardar días?</summary><p>Porque la conversación es asíncrona: el OSS valida, acepta y devuelve el número de orden enseguida, y después avisa con eventos cada cambio de estado y cada hito. El BSS no se queda esperando con la conexión abierta.</p></details><details><summary>¿Qué es el camino crítico de una orden y por dónde pasa en un alta de fibra?</summary><p>Es la cadena de tareas dependientes que más tarda, y define la duración de toda la orden. En un alta de fibra pasa casi siempre por la espera de la cita y la visita del técnico.</p></details><details><summary>¿Qué diferencia hay entre un estado y un hito?</summary><p>El estado es la situación técnica de la orden en una lista fija de la TMF641 (<code>inProgress</code>, <code>held</code>, <code>completed</code>…). El hito es un evento con nombre de negocio que marca un avance que le importa a alguien, como «instalación agendada» o «servicio activo».</p></details><details><summary>¿Qué tres cosas tiene que traer una orden que cae a la bandeja de fallout?</summary><p>En qué paso cayó (y qué se hizo antes), el motivo con un código de causa y el detalle técnico, y las acciones posibles.</p></details><details><summary>¿Por qué el reloj del tiempo comprometido se detiene en algunos momentos?</summary><p>Porque hay esperas que dependen del cliente, como una cita pedida para más adelante o una visita en la que no estaba en casa. Esos tiempos no se cuentan en contra del operador, y quedan registrados con el estado <code>pending</code>.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo funciona el algoritmo de Kahn, que ordena las tareas de un grafo de dependencias, y cómo detecta un ciclo?<small>Pista: busca «algoritmo de Kahn ordenamiento topológico».</small></li><li>¿Qué es el método PERT y cómo estima la duración de un proyecto cuando cada tarea tiene una duración incierta?<small>Pista: busca «PERT estimación de tres puntos».</small></li><li>¿Qué dice el principio de Pareto y por qué se usa para ordenar las causas de un problema?<small>Pista: busca «diagrama de Pareto calidad».</small></li><li>¿Qué es una cola de mensajes como Apache Kafka y por qué muchos operadores la usan para repartir los eventos de las órdenes?<small>Pista: busca «Apache Kafka publicar suscribir».</small></li><li>¿Qué plazos de instalación fija el regulador de telecomunicaciones de tu país, y cómo se los informan los operadores?<small>Pista: busca en el sitio del regulador «indicadores de calidad plazo de instalación».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/38-el-orquestador.html" target="_blank" rel="noopener">El orquestador: cómo una orden se vuelve configuración, capítulo 38 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF641_ServiceOrder" target="_blank" rel="noopener">TMF641 Service Ordering: especificación en GitHub (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://docs.python.org/3/library/graphlib.html" target="_blank" rel="noopener">graphlib: ordenar un grafo de dependencias (documentación de Python, inglés) <small>referencia</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Topological_sorting" target="_blank" rel="noopener">Topological sorting (Wikipedia, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const T={
+    res:{n:'Reservar recursos',d:1,c:0,y:100},
+    age:{n:'Agendar la visita',d:136800,c:1,y:30,campo:1},
+    pre:{n:'Pre-registrar la ONT en la OLT',d:5,c:1,y:170},
+    ins:{n:'Instalar en la casa',d:3600,c:2,y:30,campo:1},
+    act:{n:'Activar en la OLT',d:10,c:3,y:100},
+    rad:{n:'Cuenta en el RADIUS',d:2,c:4,y:30},
+    acs:{n:'Perfil en el ACS',d:30,c:4,y:170},
+    ver:{n:'Verificar el servicio',d:60,c:5,y:100},
+    bss:{n:'Avisar al BSS',d:1,c:6,y:100}
+  };
+  const corto={res:['Reservar','recursos'],age:['Agendar','visita'],pre:['Pre-registro','en la OLT'],ins:['Instalar','en la casa'],act:['Activar','en la OLT'],rad:['Cuenta','RADIUS'],acs:['Perfil','ACS'],ver:['Verificar','servicio'],bss:['Avisar','al BSS']};
+  const DEP=[['res','age','Se agenda una visita sin puerto asegurado: si otra venta se lo lleva, el técnico va en vano.'],
+    ['res','pre','Se pre-registra la ONT en un puerto PON y un ONU-ID que nadie apartó: otra venta podría tomar el mismo número.'],
+    ['age','ins','El técnico llega sin cita: nadie le abre la puerta y la visita se pierde.'],
+    ['ins','act','La OLT busca la ONT EJMP0002D214 en el puerto 0/5/3 y no la encuentra: todavía no hay fibra conectada.'],
+    ['pre','act','No hay nada pre-registrado en la OLT: la activación no sabe en qué puerto ni con qué ONU-ID buscar la ONT.'],
+    ['act','rad','Queda una cuenta en el RADIUS para un acceso que todavía no existe; si la OLT falla después, la cuenta queda huérfana.'],
+    ['act','acs','El ACS prepara un perfil para un equipo que no está en línea; si la activación falla, queda un perfil huérfano.'],
+    ['rad','ver','La verificación prueba la sesión antes de que exista la cuenta: falla, y la orden cae a la bandeja por nada.'],
+    ['acs','ver','La verificación revisa el equipo antes de que reciba su perfil: el Wi-Fi y la voz no están, y la prueba falla.'],
+    ['ver','bss','El BSS recibe «servicio activo» y empieza a cobrar algo que nadie comprobó.']];
+  const BUENO=['res','age','pre','ins','act','rad','acs','ver','bss'];
+  let orden=BUENO.slice(), mal=[];
+  const dur=s=>s>=3600?(s/3600).toLocaleString('es',{maximumFractionDigits:1})+' h':s>=60?(s/60)+' min':s+' s';
+  function lista(){
+    const ul=$('#o6a-lista');ul.innerHTML='';
+    orden.forEach((k,i)=>{const li=document.createElement('li');if(mal.some(m=>m[1]===k))li.className='mal';
+      li.innerHTML='<span>'+T[k].n+' <span class="o6a-dur">'+dur(T[k].d)+'</span></span><span class="btns"><button type="button" aria-label="Subir '+T[k].n+'"'+(i===0?' disabled':'')+'>▲</button><button type="button" aria-label="Bajar '+T[k].n+'"'+(i===orden.length-1?' disabled':'')+'>▼</button></span>';
+      const [up,dn]=li.querySelectorAll('button');
+      up.addEventListener('click',()=>{mover(i,-1,'up');});dn.addEventListener('click',()=>{mover(i,1,'dn');});
+      ul.appendChild(li);});
+  }
+  function mover(i,dx,cual){const j=i+dx;[orden[i],orden[j]]=[orden[j],orden[i]];mal=[];lista();grafo();$('#o6a-out').innerHTML='<span>Cambiaste el orden. Aprieta «Ejecutar» para ver qué pasa.</span>';
+    const b=$('#o6a-lista').children[j].querySelectorAll('button')[cual==='up'?0:1];if(b&&!b.disabled)b.focus();else $('#o6a-lista').children[j].querySelector('button:not([disabled])').focus();}
+  function grafo(){
+    const X=c=>8+c*99, W=88, H=44;
+    let h='';
+    DEP.forEach(([a,b])=>{const A=T[a],B=T[b];const m=mal.some(x=>x[0]===a&&x[1]===b);
+      h+='<path class="o6a-e'+(m?' mal':'')+'" d="M'+(X(A.c)+W)+' '+(A.y+H/2)+'L'+X(B.c)+' '+(B.y+H/2)+'"/>';});
+    Object.keys(T).forEach(k=>{const t=T[k],m=mal.some(x=>x[1]===k);
+      h+='<g class="o6a-n'+(t.campo?' campo':'')+(m?' mal':'')+'"><rect x="'+X(t.c)+'" y="'+t.y+'" width="'+W+'" height="'+H+'" rx="7"/>'+
+      '<text x="'+(X(t.c)+W/2)+'" y="'+(t.y+19)+'" text-anchor="middle">'+corto[k][0]+'</text><text x="'+(X(t.c)+W/2)+'" y="'+(t.y+35)+'" text-anchor="middle">'+corto[k][1]+'</text>'+
+      '<text class="num" x="'+(X(t.c)+4)+'" y="'+(t.y-4)+'">turno '+(orden.indexOf(k)+1)+'</text></g>';});
+    $('#o6a-svg').innerHTML=h;
+  }
+  function ejecutar(){
+    const pos={};orden.forEach((k,i)=>pos[k]=i);
+    mal=DEP.filter(([a,b])=>pos[a]>pos[b]);
+    lista();grafo();
+    const fila=orden.reduce((s,k)=>s+T[k].d,0);
+    // paralelo: camino más largo del grafo
+    const fin={};BUENO.forEach(k=>{const pre=DEP.filter(e=>e[1]===k).map(e=>fin[e[0]]);fin[k]=(pre.length?Math.max(...pre):0)+T[k].d;});
+    const par=fin.bss, ahorro=fila-par;
+    let t='';
+    if(!mal.length)t='<span class="ok">El orden respeta todas las dependencias: la orden llega a «completed».</span>';
+    else t='<span class="warn">'+mal.length+' dependencia'+(mal.length>1?'s rotas':' rota')+':</span>'+mal.map(m=>'<span>• «'+T[m[1]].n+'» corrió antes que «'+T[m[0]].n+'». '+m[2]+'</span>').join('');
+    t+='<span>Todo en fila: '+dur(fila)+'. Con lo que puede ir en paralelo: '+dur(par)+'. El paralelo ahorra apenas '+ahorro+' s, porque el camino crítico pasa por la espera de la cita (38 h) y la visita (1 h).</span>';
+    $('#o6a-out').innerHTML=t;
+  }
+  $('#o6a-ok').addEventListener('click',()=>{orden=BUENO.slice();mal=[];lista();grafo();ejecutar();});
+  $('#o6a-mez').addEventListener('click',()=>{for(let i=orden.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[orden[i],orden[j]]=[orden[j],orden[i]];}mal=[];lista();grafo();ejecutar();});
+  $('#o6a-run').addEventListener('click',ejecutar);
+  lista();grafo();ejecutar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const C=['Datos de venta','Inventario','Datos de campo','Sistemas','Cliente','Planta y red','Catálogo'];
+  const MES=[46,38,27,21,15,9,4];
+  const O=[
+    {id:'OS-77135',casa:'casa 247, manzana 16',paso:'Validación de la dirección',mot:'DIR no encontrada: «Acacias mz16 cs 247 frente al parque»',
+     ops:['Reintentar la validación en una hora','Pedir al vendedor que elija la dirección del catálogo y relanzar','Cancelar la orden por falta de cobertura'],ok:1,c:0,
+     ex:'La dirección se escribió a mano, con abreviaturas y una referencia. Reintentar da el mismo error y cancelar pierde una venta que sí es factible. Se corrige el dato en el origen.'},
+    {id:'OS-77141',casa:'casa 231, manzana 15',paso:'Activar en la OLT',mot:'OLT-NORTE-1: ONT EJMP0002E351 no detectada en 0/5/3; detectada EJMP0002E531 sin registrar',
+     ops:['Devolver a campo para que el técnico vuelva a la casa','Corregir la serie con la foto del cierre de campo y reintentar el paso','Reintentar la activación tal como está'],ok:1,c:2,
+     ex:'La ONT instalada es la EJMP0002E531, pero la orden se cargó con la EJMP0002E351: dígitos invertidos al teclear. La foto de la etiqueta en el cierre confirma la serie real. No hace falta volver a la casa.'},
+    {id:'OS-77144',casa:'casa 198, manzana 13',paso:'Perfil en el ACS',mot:'ACS: sin respuesta tras 3 reintentos (tiempo de espera agotado)',
+     ops:['Reintentar el paso más tarde y revisar si el ACS tiene un problema general','Borrar la orden y crear una nueva','Mandar un técnico a la casa'],ok:0,c:3,
+     ex:'Es un error pasajero de un sistema, no de esta orden. Si hay muchas órdenes con el mismo motivo, el problema es el ACS y hay que avisar a quien lo opera. Rehacer la orden o mandar a alguien no arregla nada.'},
+    {id:'OS-77150',casa:'casa 205, manzana 13',paso:'Instalar en la casa',mot:'Campo: puerto 9 de la NAP-ACA-13 ocupado por una acometida sin registrar',
+     ops:['Asignar otro puerto libre de la caja, seguir y pedir una auditoría de la caja','Cancelar la venta','Desconectar la acometida que ocupa el puerto'],ok:0,c:1,
+     ex:'Es un puerto fantasma: libre en el sistema y ocupado en la calle. Se usa otro puerto para no frenar a este cliente y se audita la caja, porque esa acometida es de alguien que el inventario no conoce. Desconectarla dejaría sin servicio a otra casa.'},
+    {id:'OS-77152',casa:'casa 228, manzana 15',paso:'Cuenta en el RADIUS',mot:'RADIUS: la cuenta ya existe (creada a las 09:14:03 por OS-77152)',
+     ops:['Borrar la cuenta y crearla otra vez','Comprobar que la cuenta es de esta misma orden, darla por buena y seguir','Cancelar la orden'],ok:1,c:3,
+     ex:'La cuenta la creó esta misma orden en un intento anterior cuya respuesta se perdió. Si el paso fuera idempotente, este error no existiría: el capítulo 7 lo trata a fondo.'},
+    {id:'OS-77158',casa:'casa 240, manzana 15',paso:'Descomposición',mot:'Catálogo: CFS-INTERNET-RES versión 2 retirada el 1 de diciembre',
+     ops:['Volver a descomponer con la versión vigente del catálogo','Reactivar la versión 2 del catálogo','Pedir al cliente que vuelva a comprar'],ok:0,c:6,
+     ex:'La venta se hizo con una versión de la receta que ya no existe. Se descompone de nuevo con la vigente; reactivar una versión retirada afectaría a todas las órdenes nuevas.'},
+    {id:'OS-77160',casa:'casa 235, manzana 15',paso:'Instalar en la casa',mot:'Campo: luz medida en la roseta −28,1 dBm (rango de la ONT: −8 a −27)',
+     ops:['Activar igual y ver si navega','Derivar a mantenimiento de planta para revisar la fibra de la caja a la casa','Cambiar la ONT por otra de la misma marca'],ok:1,c:5,
+     ex:'Con −28,1 dBm la ONT está fuera de su rango: aunque enganche, va a fallar. El problema está en la fibra (un empalme o un conector sucio), no en el equipo. Lo revisa planta.'},
+    {id:'OS-77163',casa:'casa 250, manzana 16',paso:'Instalar en la casa',mot:'Campo: cliente ausente en la franja acordada (jueves 14 a 18)',
+     ops:['Cancelar la orden','Reagendar con el cliente y dejar la orden en pending, con el reloj detenido','Mandar otra cuadrilla esa misma tarde'],ok:1,c:4,
+     ex:'La espera depende del cliente: se reagenda y la orden queda en pending, así esos días no cuentan contra el tiempo comprometido.'}
+  ];
+  let i=0,res=[],hecho=false;
+  function mostrar(){
+    const o=O[i];hecho=false;$('#o6b-sig').disabled=true;
+    $('#o6b-prog').textContent='Orden '+(i+1)+' de '+O.length+' en la bandeja';
+    $('#o6b-card').innerHTML='<h4>'+o.id+' · '+o.casa+'</h4><span class="o6b-dat">Cayó en el paso: '+o.paso+'</span><span class="o6b-mot">'+o.mot+'</span><span style="font:600 .85rem var(--f-display)">¿Qué haces?</span><div class="o6b-ops">'+o.ops.map((t,k)=>'<button type="button" data-k="'+k+'">'+t+'</button>').join('')+'</div>';
+    $('#o6b-card').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>elegir(+b.dataset.k)));
+    $('#o6b-out').innerHTML='<span>Lee el motivo y elige una acción.</span>';
+  }
+  function elegir(k){
+    if(hecho)return;hecho=true;const o=O[i],bien=k===o.ok;res.push({c:o.c,bien});
+    $('#o6b-card').querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(j===o.ok)b.classList.add('bien');else if(j===k)b.classList.add('malo');});
+    $('#o6b-out').innerHTML='<span class="'+(bien?'ok':'warn')+'">'+(bien?'Bien resuelta.':'No era la mejor acción.')+' Causa: '+C[o.c]+'.</span><span>'+o.ex+'</span>';
+    if(i<O.length-1){$('#o6b-sig').disabled=false;$('#o6b-sig').focus();}else fin();
+  }
+  function fin(){
+    const n=res.filter(r=>r.bien).length;
+    const tot=MES.slice();res.forEach(r=>tot[r.c]++);
+    const idx=tot.map((v,k)=>k).sort((a,b)=>tot[b]-tot[a]);const suma=tot.reduce((a,b)=>a+b,0);const max=tot[idx[0]];
+    let acum=0,h='<span style="font-weight:700">Causas de las '+suma+' órdenes caídas del mes, de mayor a menor:</span>';
+    idx.forEach((k,p)=>{acum+=tot[k];h+='<div><span>'+C[k]+'</span><i class="'+(p<2?'top':'')+'" style="width:'+(tot[k]/max*100)+'%"></i><b>'+tot[k]+'</b></div>';});
+    $('#o6b-bar').innerHTML=h;
+    const dos=tot[idx[0]]+tot[idx[1]];
+    $('#o6b-out').innerHTML+='<span class="big">Resolviste bien '+n+' de '+O.length+'.</span><span>En el mes, las dos primeras causas ('+C[idx[0]].toLowerCase()+' y '+C[idx[1]].toLowerCase()+') suman '+dos+' de '+suma+' órdenes, el '+Math.round(dos/suma*100)+' %. Arreglarlas en el origen (un buscador de direcciones en la venta, inventario conciliado) vacía la bandeja más que sumar personas.</span>';
+  }
+  $('#o6b-sig').addEventListener('click',()=>{if(i<O.length-1){i++;mostrar();}});
+  $('#o6b-ini').addEventListener('click',()=>{i=0;res=[];$('#o6b-bar').innerHTML='';mostrar();});
+  mostrar();
+})();
+</script>
+</body>
+</html>

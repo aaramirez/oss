@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hacia la red autónoma · OSS: los sistemas que operan la red · OSS: los sistemas que operan la red</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador convierte una venta en un servicio funcionando y lo mantiene vivo: producto, servicio y recurso, inventario físico y lógico, factibilidad y asignación de recursos, la orden de servicio, la orquestación, la activación, la fuerza de campo, la gestión de servicio y el camino hacia la red autónoma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="hacia-la-red-autonoma">
+<header class="topbar"><a class="brand" href="index.html"><b>OSS</b>: los sistemas que operan la red</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 12</span><h1>Hacia la red autónoma: lazo cerrado, intención y arquitectura del OSS</h1><p class="lede">Una red que se corrige sola suena a ciencia ficción, pero ya hay partes de la operación que funcionan así. Este capítulo muestra cómo se arma un OSS moderno, qué significa cerrar el lazo entre detectar y actuar, cómo mide la industria la autonomía y por dónde conviene empezar sin perder el control.</p></header>
+<section><div class="prose"><p>Un martes a las 4:00 de la madrugada, la luz que llega a la ONT de Carmen Díaz baja de −21,4 a −23,1 dBm. Nadie lo nota: Carmen duerme, su Internet funciona y la ONT está lejos del límite. Al día siguiente baja a −24,0, y a la semana, a −25,2. Si sigue así, en unos días cruzará los −27 dBm, el límite de una ONT GPON de clase B+, y Carmen llamará diciendo que su Internet se corta a ratos.</p><p>En un operador tradicional, esa historia termina con una llamada, un ticket y una visita. En uno que avanzó hacia la <b>red autónoma</b>, termina distinto: un sistema ve la tendencia, la compara con otras ONT de la misma caja, concluye que el problema es un conector sucio en la casa y agenda una visita preventiva en una franja que Carmen acepta con un mensaje. Jorge limpia el conector un jueves, la luz vuelve a −21,5 y Carmen nunca tuvo un corte.</p><p>Lo que cambió no es un sistema mágico, sino que las piezas de los capítulos anteriores (el inventario, la gestión de servicio, la orden, la fuerza de campo, la activación) se conectaron en un <b>lazo cerrado</b> (<i>closed loop</i>): detectar, decidir y actuar sin esperar a que alguien llame. Este último capítulo muestra cómo se arma un OSS que lo permite, cómo mide la industria cuánta autonomía tiene una red y dónde están los límites.</p></div></section>
+<section><h2>La arquitectura de un OSS moderno: componentes, APIs y eventos</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en la cocina de un restaurante grande. En una cocina vieja, el jefe le grita a cada cocinero lo que tiene que hacer y cada uno le grita al siguiente cuando termina. Funciona con cinco platos, no con quinientos. En una cocina moderna, cada estación tiene un trabajo preciso (fríos, parrilla, postres) y una forma fija de recibir pedidos: una comanda con un formato que todos entienden. Y hay una pantalla común donde cada estación anuncia «plato listo» para que el que lo necesite lo tome. Nadie tiene que conocer los detalles de las otras estaciones; solo la comanda y la pantalla.</p></div><div class="prose"><p>Un OSS moderno se arma igual. En lugar de un solo programa enorme, que en la industria se llama <b>monolito</b> (<i>monolith</i>), se arma con <b>componentes</b> (<i>components</i>), cada uno con un trabajo preciso: el catálogo de servicios, el inventario, el gestor de órdenes, el orquestador, la activación, la fuerza de campo y la gestión de servicio, las piezas que este curso recorrió una por una. Cada componente se puede cambiar o crecer sin tocar a los demás, siempre que respete dos contratos.</p><p><b>El primer contrato son las APIs</b> (<i>Application Programming Interfaces</i>, interfaces de programación de aplicaciones), la comanda de la analogía: la forma fija en que un componente le pide algo a otro. Las del TM Forum que aparecieron en el curso (la TMF641 de órdenes de servicio, la TMF638 del inventario de servicios, la TMF642 de alarmas, la TMF646 de citas) son exactamente eso. Delante de ellas suele haber una <b>puerta de enlace de APIs</b> (<i>API gateway</i>), un punto único de entrada que controla quién puede llamar a qué.</p><p><b>El segundo contrato son los eventos</b> (<i>events</i>), la pantalla común: avisos cortos de que algo pasó («la orden <code>OS-77120</code> está completa», «la tarjeta 5 cayó», «la ONT de Carmen bajó de −24 dBm»), publicados en un <b>bus de eventos</b> (<i>event bus</i>), un sistema que reparte cada aviso a todos los que se suscribieron a él. Apache Kafka es un ejemplo de código abierto muy usado para esto. Con eventos, el componente que avisa no necesita saber quién escucha: la gestión de servicio publica una falla masiva y atención, el BSS y el tablero del NOC la reciben, cada uno por su cuenta.</p><p>El TM Forum ordena esta idea en su <b>ODA</b> (<i>Open Digital Architecture</i>, arquitectura digital abierta), que describe los componentes de un operador y las APIs que cada uno debe exponer y consumir. El mapa completo de todos los sistemas del operador, del BSS a la red, con sus buses y sus contratos, es tema del curso <a href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/temario.html" target="_blank" rel="noopener">Arquitectura de sistemas de un telco</a>.</p></div><figure class="fig fig-arquitectura" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:680px" role="img" aria-label="Arquitectura de un OSS moderno en tres pisos. Arriba, los que piden: BSS, app del cliente, atención y NOC, que entran por una puerta de enlace de APIs. En el medio, los componentes del OSS: catálogo de servicios, inventario, gestor de órdenes, orquestador, fuerza de campo, gestión de servicio y motor de lazo cerrado. Debajo corre el bus de eventos, donde todos publican y escuchan. Abajo, la red: la activación habla con la OLT, el RADIUS y el ACS, y el NMS sube alarmas y mediciones al bus. Flechas llenas: llamadas a APIs; punteadas: eventos.">
+<style>.o12a-s{font-size:12px}</style><defs><marker id="o12a-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">LOS QUE PIDEN</text>
+<rect x="20" y="34" width="200" height="40" rx="8" class="d-sis"/><text x="120" y="59" text-anchor="middle" class="t t-b o12a-s">BSS</text>
+<line x1="120" y1="74" x2="120" y2="96" class="ln" style="stroke-width:1.8" marker-end="url(#o12a-fl)"/>
+<rect x="250" y="34" width="200" height="40" rx="8" class="d-sis"/><text x="350" y="59" text-anchor="middle" class="t t-b o12a-s">App del cliente</text>
+<line x1="350" y1="74" x2="350" y2="96" class="ln" style="stroke-width:1.8" marker-end="url(#o12a-fl)"/>
+<rect x="480" y="34" width="200" height="40" rx="8" class="d-sis"/><text x="580" y="59" text-anchor="middle" class="t t-b o12a-s">Atención</text>
+<line x1="580" y1="74" x2="580" y2="96" class="ln" style="stroke-width:1.8" marker-end="url(#o12a-fl)"/>
+<rect x="710" y="34" width="200" height="40" rx="8" class="d-sis"/><text x="810" y="59" text-anchor="middle" class="t t-b o12a-s">NOC</text>
+<line x1="810" y1="74" x2="810" y2="96" class="ln" style="stroke-width:1.8" marker-end="url(#o12a-fl)"/>
+<rect x="20" y="100" width="890" height="34" rx="8" class="caja"/><text x="465" y="122" text-anchor="middle" class="t t-b o12a-s">Puerta de enlace de APIs (TMF641, TMF638, TMF646…): quién puede llamar a qué</text>
+<rect x="10" y="144" width="910" height="186" rx="12" class="c-tra" style="opacity:.3"/><text x="20" y="162" class="t t-xs t-b k-tra">OSS: COMPONENTES</text>
+<rect x="22" y="172" width="118" height="56" rx="8" class="c-tra"/>
+<text x="81" y="196" text-anchor="middle" class="t t-b o12a-s">Catálogo de</text>
+<text x="81" y="212" text-anchor="middle" class="t t-b o12a-s">servicios</text>
+<line x1="81" y1="228" x2="81" y2="282" class="ln ln-d" style="stroke-width:1.6"/>
+<rect x="150" y="172" width="118" height="56" rx="8" class="c-tra"/>
+<text x="209" y="204" text-anchor="middle" class="t t-b o12a-s">Inventario</text>
+<line x1="209" y1="228" x2="209" y2="282" class="ln ln-d" style="stroke-width:1.6"/>
+<rect x="278" y="172" width="118" height="56" rx="8" class="c-tra"/>
+<text x="337" y="196" text-anchor="middle" class="t t-b o12a-s">Gestor de</text>
+<text x="337" y="212" text-anchor="middle" class="t t-b o12a-s">órdenes</text>
+<line x1="337" y1="228" x2="337" y2="282" class="ln ln-d" style="stroke-width:1.6"/>
+<rect x="406" y="172" width="118" height="56" rx="8" class="c-tra"/>
+<text x="465" y="204" text-anchor="middle" class="t t-b o12a-s">Orquestador</text>
+<line x1="465" y1="228" x2="465" y2="282" class="ln ln-d" style="stroke-width:1.6"/>
+<rect x="534" y="172" width="118" height="56" rx="8" class="c-tra"/>
+<text x="593" y="196" text-anchor="middle" class="t t-b o12a-s">Fuerza</text>
+<text x="593" y="212" text-anchor="middle" class="t t-b o12a-s">de campo</text>
+<line x1="593" y1="228" x2="593" y2="282" class="ln ln-d" style="stroke-width:1.6"/>
+<rect x="662" y="172" width="118" height="56" rx="8" class="c-tra"/>
+<text x="721" y="196" text-anchor="middle" class="t t-b o12a-s">Gestión de</text>
+<text x="721" y="212" text-anchor="middle" class="t t-b o12a-s">servicio</text>
+<line x1="721" y1="228" x2="721" y2="282" class="ln ln-d" style="stroke-width:1.6"/>
+<rect x="790" y="172" width="118" height="56" rx="8" class="c-tra" style="stroke-width:3"/>
+<text x="849" y="196" text-anchor="middle" class="t t-b o12a-s">Motor de</text>
+<text x="849" y="212" text-anchor="middle" class="t t-b o12a-s">lazo cerrado</text>
+<line x1="849" y1="228" x2="849" y2="282" class="ln ln-d" style="stroke-width:1.6"/>
+<text x="908" y="244" text-anchor="end" class="t t-m o12a-s">nuevo</text>
+<rect x="20" y="284" width="890" height="34" rx="17" class="c-enl"/><text x="465" y="306" text-anchor="middle" class="t t-b o12a-s">Bus de eventos (por ejemplo, Apache Kafka): «orden completa», «tarjeta 5 caída», «ONT bajo −24 dBm»</text>
+<text x="20" y="366" class="t t-xs t-b t-m">LA RED</text>
+<rect x="20" y="376" width="200" height="40" rx="8" class="c-tra"/><text x="120" y="401" text-anchor="middle" class="t t-b o12a-s">Activación</text>
+<path d="M465 228V266H120V372" class="ln" style="stroke-width:1.8" fill="none" marker-end="url(#o12a-fl)"/><text x="130" y="262" class="t t-m o12a-s">el orquestador llama</text>
+<rect x="260" y="376" width="100" height="40" rx="8" class="d-oper"/><text x="310" y="401" text-anchor="middle" class="t t-b o12a-s">OLT</text>
+<rect x="380" y="376" width="100" height="40" rx="8" class="d-oper"/><text x="430" y="401" text-anchor="middle" class="t t-b o12a-s">RADIUS</text>
+<rect x="500" y="376" width="100" height="40" rx="8" class="d-oper"/><text x="550" y="401" text-anchor="middle" class="t t-b o12a-s">ACS</text>
+<line x1="220" y1="396" x2="256" y2="396" class="ln" style="stroke-width:1.8" marker-end="url(#o12a-fl)"/>
+<rect x="700" y="376" width="210" height="40" rx="8" class="c-enl"/><text x="805" y="401" text-anchor="middle" class="t t-b o12a-s">NMS: alarmas y medidas</text>
+<line x1="805" y1="376" x2="805" y2="322" class="ln ln-d" style="stroke-width:1.8" marker-end="url(#o12a-fl)"/>
+<line x1="20" y1="450" x2="60" y2="450" class="ln" style="stroke-width:1.8" marker-end="url(#o12a-fl)"/><text x="70" y="454" class="t o12a-s">llamada a una API: pedido y respuesta</text>
+<line x1="380" y1="450" x2="420" y2="450" class="ln ln-d" style="stroke-width:1.8"/><text x="430" y="454" class="t o12a-s">evento: aviso que escucha quien se suscribió</text>
+</svg></div><figcaption><b>La arquitectura de un OSS moderno.</b> Tres pisos. Arriba, los que piden: el BSS, la app del cliente, atención y el NOC, que entran por una puerta de enlace de APIs. En el medio, los componentes del OSS en violeta, cada uno en su caja: catálogo de servicios, inventario, gestor de órdenes, orquestador, fuerza de campo, gestión de servicio y, nuevo, el motor de lazo cerrado. Debajo de ellos corre el bus de eventos, una banda horizontal donde todos publican y escuchan. Abajo, la red: la activación habla con la OLT, el RADIUS y el ACS, y el NMS sube las alarmas y las mediciones al bus. Las flechas llenas son llamadas a APIs (pedido y respuesta); las punteadas, eventos (aviso sin respuesta).</figcaption></figure><div class="prose"><p>Esta arquitectura es la condición para todo lo que sigue. Un lazo cerrado necesita enterarse de lo que pasa (eventos), consultar el contexto (APIs del inventario y del servicio) y actuar (APIs de órdenes y de activación). Si alguno de esos pasos exige que una persona copie datos de una pantalla a otra, el lazo no cierra.</p></div></section>
+<section><h2>El lazo cerrado: detectar, decidir y actuar</h2><div class="prose"><p>Un <b>lazo cerrado</b> es un ciclo que se repite: <b>observar</b> la red, <b>analizar</b> lo observado, <b>decidir</b> qué hacer, <b>actuar</b> y volver a observar para <b>verificar</b> que funcionó. Se llama cerrado porque el resultado de la acción vuelve a entrar como observación, como el termostato de una casa: mide la temperatura, prende la calefacción, vuelve a medir y la apaga cuando llega.</p><p>La idea viene de la computación autonómica, que la describió con la sigla <b>MAPE-K</b> (<i>Monitor, Analyze, Plan, Execute, Knowledge</i>: vigilar, analizar, planificar, ejecutar, sobre una base de conocimiento). La organización europea de normas de telecomunicaciones, <b>ETSI</b>, la lleva a las redes en su marco <b>ZSM</b> (<i>Zero-touch network and Service Management</i>, gestión de red y de servicios sin intervención).</p><p>En un operador, cada etapa tiene su dueño. <b>Detectar</b> es del NMS: recibir alarmas y mediciones, y avisar cuando algo cruza un umbral. El curso <a href="https://aaramirez.github.io/nms/temario.html" target="_blank" rel="noopener">NMS: la gestión de red</a> explica cómo se recogen y se filtran. <b>Analizar</b> y <b>decidir</b> es donde entra el OSS, porque necesitan contexto: qué servicio está en juego (inventario de servicios), qué cliente es (capítulo 10) y qué se puede hacer (catálogo). <b>Actuar</b> también es del OSS: una orden de servicio, una orden de trabajo de campo o un cambio en la red, por los mismos caminos de los capítulos 6 a 9. Y <b>verificar</b> vuelve al NMS.</p></div><figure class="fig fig-flujo" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 1000 590" style="min-width:680px" role="img" aria-label="Flujo del lazo cerrado de la luz de Carmen entre seis participantes: ONT, NMS, motor de lazo cerrado, inventario de servicios, fuerza de campo y Carmen. Uno, la ONT informa su potencia cada 15 minutos; dos, el NMS avisa que bajó de menos 24 dBm tres veces seguidas; tres, el motor pregunta al inventario quién más cuelga de NAP-ACA-14; cuatro, el inventario responde que las otras ONT están bien; cinco, el motor aplica la regla: problema en la casa, visita preventiva; seis, pide la visita a la fuerza de campo; siete, la fuerza de campo ofrece franjas a Carmen; ocho, Carmen elige el jueves. Nueve, después de la visita la ONT informa menos 21,5 dBm; diez, el NMS avisa que está normal y el motor cierra el caso.">
+<style>.o12b-s{font-size:12px}</style><defs>
+<marker id="o12b-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+<marker id="o12b-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+<marker id="o12b-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-oper)"/></marker>
+<marker id="o12b-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+<marker id="o12b-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-casa)"/></marker>
+</defs>
+<rect x="10" y="14" width="120" height="50" rx="9" class="d-casa"/>
+<text x="70" y="44" text-anchor="middle" class="t t-b">ONT</text>
+<rect x="155" y="14" width="120" height="50" rx="9" class="c-enl"/>
+<text x="215" y="44" text-anchor="middle" class="t t-b">NMS</text>
+<rect x="300" y="14" width="120" height="50" rx="9" class="c-tra"/>
+<text x="360" y="35" text-anchor="middle" class="t t-b">Motor de</text><text x="360" y="53" text-anchor="middle" class="t t-b">lazo cerrado</text>
+<rect x="445" y="14" width="120" height="50" rx="9" class="c-tra"/>
+<text x="505" y="35" text-anchor="middle" class="t t-b">Inventario</text><text x="505" y="53" text-anchor="middle" class="t t-b">de servicios</text>
+<rect x="590" y="14" width="120" height="50" rx="9" class="c-tra"/>
+<text x="650" y="35" text-anchor="middle" class="t t-b">Fuerza</text><text x="650" y="53" text-anchor="middle" class="t t-b">de campo</text>
+<rect x="735" y="14" width="120" height="50" rx="9" class="d-casa"/>
+<text x="795" y="44" text-anchor="middle" class="t t-b">Carmen</text>
+<g class="vida"><line x1="70" y1="64" x2="70" y2="550"/><line x1="215" y1="64" x2="215" y2="550"/><line x1="360" y1="64" x2="360" y2="550"/><line x1="505" y1="64" x2="505" y2="550"/><line x1="650" y1="64" x2="650" y2="550"/><line x1="795" y1="64" x2="795" y2="550"/></g>
+<text x="78" y="90" class="t o12b-s">① potencia</text><text x="78" y="104" class="t t-m o12b-s">cada 15 minutos</text>
+<line x1="70" y1="112" x2="211" y2="112" class="ln" style="stroke:var(--d-casa);stroke-width:2.4" marker-end="url(#o12b-casa)"/>
+<text x="223" y="138" class="t o12b-s">② bajó de −24 dBm</text><text x="223" y="152" class="t t-m o12b-s">3 veces seguidas</text>
+<line x1="215" y1="160" x2="356" y2="160" class="ln" style="stroke:var(--c-enl);stroke-width:2.4" marker-end="url(#o12b-enl)"/>
+<text x="368" y="186" class="t o12b-s">③ ¿quién más cuelga</text><text x="368" y="200" class="t t-m o12b-s">de NAP-ACA-14?</text>
+<line x1="360" y1="208" x2="501" y2="208" class="ln" style="stroke:var(--c-tra);stroke-width:2.4" marker-end="url(#o12b-tra)"/>
+<text x="368" y="234" class="t o12b-s">④ las otras ONT</text><text x="368" y="248" class="t t-m o12b-s">están bien</text>
+<line x1="505" y1="256" x2="364" y2="256" class="ln ln-d" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#o12b-tra)"/>
+<rect x="290" y="280" width="140" height="38" rx="6" class="c-tra"/>
+<text x="360" y="296" text-anchor="middle" class="t o12b-s">⑤ regla: problema en</text>
+<text x="360" y="311" text-anchor="middle" class="t o12b-s">la casa → preventiva</text>
+<text x="368" y="344" class="t o12b-s">⑥ pedir visita preventiva</text>
+<line x1="360" y1="352" x2="646" y2="352" class="ln" style="stroke:var(--c-tra);stroke-width:2.4" marker-end="url(#o12b-tra)"/>
+<text x="658" y="388" class="t o12b-s">⑦ franjas: jue 9–12…</text>
+<line x1="650" y1="396" x2="791" y2="396" class="ln" style="stroke:var(--c-tra);stroke-width:2.4" marker-end="url(#o12b-tra)"/>
+<text x="658" y="432" class="t o12b-s">⑧ elige el jueves</text>
+<line x1="795" y1="440" x2="654" y2="440" class="ln ln-d" style="stroke:var(--d-casa);stroke-width:2" marker-end="url(#o12b-casa)"/>
+<text x="78" y="470" class="t o12b-s">⑨ después de la visita:</text><text x="78" y="484" class="t t-m o12b-s">−21,5 dBm</text>
+<line x1="70" y1="492" x2="211" y2="492" class="ln" style="stroke:var(--d-casa);stroke-width:2.4" marker-end="url(#o12b-casa)"/>
+<text x="223" y="528" class="t o12b-s">⑩ normal: cierra el caso</text>
+<line x1="215" y1="536" x2="356" y2="536" class="ln ln-d" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#o12b-enl)"/>
+<g class="t t-xs t-b">
+<path d="M880 88V170" class="ln" style="stroke:var(--c-enl);stroke-width:3"/>
+<text x="892" y="125.0" style="fill:var(--c-enl)">DETECCIÓN</text>
+<text x="892" y="141.0" class="t-m o12b-s" style="font-weight:500;letter-spacing:0">minutos</text>
+<path d="M880 186V320" class="ln" style="stroke:var(--c-tra);stroke-width:3"/>
+<text x="892" y="249.0" style="fill:var(--c-tra)">ANALIZAR Y</text><text x="892" y="261.0" style="fill:var(--c-tra)">DECIDIR</text>
+<text x="892" y="278" class="t-m o12b-s" style="font-weight:500;letter-spacing:0">segundos</text>
+<path d="M880 334V448" class="ln" style="stroke:var(--c-tra);stroke-width:3"/>
+<text x="892" y="387.0" style="fill:var(--c-tra)">ACCIÓN</text>
+<text x="892" y="403.0" class="t-m o12b-s" style="font-weight:500;letter-spacing:0">días, con la</text>
+<text x="892" y="417.0" class="t-m o12b-s" style="font-weight:500;letter-spacing:0">cita del cliente</text>
+<path d="M880 466V544" class="ln" style="stroke:var(--c-enl);stroke-width:3"/>
+<text x="892" y="501.0" style="fill:var(--c-enl)">VERIFICACIÓN</text>
+<text x="892" y="517.0" class="t-m o12b-s" style="font-weight:500;letter-spacing:0">al día siguiente</text>
+</g>
+<text x="500.0" y="572" text-anchor="middle" class="t t-m o12b-s">La regla del paso ⑤ está escrita y se puede revisar: el lazo no decide por intuición.</text>
+</svg></div><figcaption><b>El lazo cerrado de la luz de Carmen.</b> Seis participantes: la ONT, el NMS, el motor de lazo cerrado, el inventario de servicios, la fuerza de campo y Carmen. En la detección (① y ②) la ONT informa su potencia cada quince minutos y el NMS avisa que bajó de −24 dBm tres veces seguidas. En el análisis (③ y ④) el motor pregunta al inventario quién más cuelga de la caja <code>NAP-ACA-14</code> y recibe que las otras ONT están bien: el problema está en la casa. En la decisión (⑤) aplica una regla: degradación en una sola casa, cliente sin falla todavía, crear una visita preventiva. En la acción (⑥ a ⑧) pide la visita, la fuerza de campo ofrece franjas y Carmen elige una. En la verificación (⑨ y ⑩), después de la visita, la ONT vuelve a informar −21,5 dBm y el motor cierra el caso. A la derecha, cuánto tarda cada fase: la detección y el análisis, minutos; la acción, días.</figcaption></figure><div class="prose"><p>El ejemplo muestra lo más importante de un lazo cerrado: <b>la decisión es una regla escrita</b>, no una intuición. «Si la potencia baja de −24 dBm tres mediciones seguidas en una sola casa de la caja, y el cliente no tiene un ticket abierto, crear una visita preventiva.» Una regla así se puede revisar, probar y corregir. Y tiene números que alguien tiene que elegir: el umbral y la cantidad de mediciones. Si el umbral es muy sensible, el lazo manda técnicos a casas que estaban bien; si es muy laxo, llega tarde. Pruébalo.</p></div><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Lazo cerrado</h3></div><p class="hint">Treinta días de la potencia que reciben doce ONT de Las Acacias. Algunas se degradan de verdad (un conector sucio, una fibra doblada) y otras tienen bajones pasajeros. Mueve el umbral y cuántas mediciones seguidas tiene que cruzarlo para disparar una visita preventiva. Mira cuántas degradaciones atrapa a tiempo, cuántas visitas manda sin necesidad y cuántas se le escapan. Después decide si la visita sale sola o con la aprobación de una persona.</p><style>
+[id="12-lab-2"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="12-lab-2"] .o12b-l{fill:none;stroke:var(--line);stroke-width:1.6}
+[id="12-lab-2"] .o12b-l.ok{stroke:var(--good);stroke-width:2.2}
+[id="12-lab-2"] .o12b-l.tarde{stroke:var(--c-fis);stroke-width:2.2}
+[id="12-lab-2"] .o12b-l.falsa{stroke:var(--warm);stroke-width:2.2;stroke-dasharray:5 3}
+[id="12-lab-2"] .o12b-l.perdida{stroke:var(--ink);stroke-width:2.2}
+[id="12-lab-2"] .o12b-u{stroke:var(--accent);stroke-width:2;stroke-dasharray:7 4}
+[id="12-lab-2"] .o12b-lim{stroke:var(--warm);stroke-width:1.5}
+[id="12-lab-2"] .o12b-eje{stroke:var(--grid);stroke-width:1}
+[id="12-lab-2"] .o12b-tm{fill:var(--muted);font-size:12px;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+[id="12-lab-2"] .o12b-d{fill:var(--accent)}
+</style>
+<div class="ctls">
+  <label class="ctl">Umbral <output id="o12b-uv">−24,0 dBm</output><input type="range" id="o12b-u" min="-26.5" max="-22" step="0.5" value="-24" aria-label="Umbral de potencia en dBm"></label>
+  <label class="ctl">Mediciones seguidas bajo el umbral <output id="o12b-kv">3</output><input type="range" id="o12b-k" min="1" max="6" step="1" value="3" aria-label="Cantidad de mediciones seguidas bajo el umbral"></label>
+</div>
+<div class="opciones"><label>Qué pasa cuando se dispara
+  <select id="o12b-m"><option value="auto">La visita sale sola</option><option value="apr">Una persona aprueba (tarda un día y descarta los bajones evidentes)</option></select></label></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o12b-svg" viewBox="0 0 640 280" role="img" aria-label="Potencia diaria de doce ONT durante treinta días, con el umbral, el límite de −27 dBm y los disparos del lazo"></svg></div>
+<div class="legend"><span><i style="background:var(--good)"></i>atrapada a tiempo</span><span><i style="background:var(--c-fis)"></i>atrapada tarde</span><span><i style="background:var(--warm)"></i>visita innecesaria</span><span><i style="background:var(--ink)"></i>degradación que se escapó</span><span><i style="background:var(--accent)"></i>disparo</span></div>
+<div class="readout texto" id="o12b-out" aria-live="polite"></div>
+<p class="hint">Datos simulados: una medición por día (el promedio del día) de doce ONT de Las Acacias. Cuatro se degradan de verdad; tres tienen bajones pasajeros (una lluvia que moja una caja mal sellada, un equipo reiniciado). Una degradación se atrapa «a tiempo» si la visita sale antes de que la luz cruce −27 dBm.</p></div></section>
+<section><h2>Los niveles de red autónoma, del 0 al 5</h2><div class="prose"><p>«Red autónoma» no es un interruptor que se prende: es una escala. El TM Forum, junto con otros organismos de la industria, propone medirla en <b>seis niveles de red autónoma</b> (<i>autonomous network levels</i>), parecidos a los niveles de conducción autónoma de los autos. Cada nivel dice qué parte del trabajo hace la persona y qué parte el sistema, en cada etapa del lazo:</p><div class="tbl"><table><thead><tr><th>Nivel</th><th>Nombre</th><th>Qué cambia</th></tr></thead><tbody><tr><td>0</td><td>Operación manual</td><td>Las personas hacen todo; los sistemas solo muestran datos</td></tr><tr><td>1</td><td>Asistida</td><td>El sistema ejecuta tareas repetitivas que una persona prepara, como un script</td></tr><tr><td>2</td><td>Parcial</td><td>El sistema ejecuta solo, y vigila y analiza con ayuda de personas en escenarios elegidos</td></tr><tr><td>3</td><td>Condicional</td><td>El sistema vigila solo y propone decisiones; la persona las aprueba</td></tr><tr><td>4</td><td>Alta</td><td>El sistema analiza y decide solo en escenarios elegidos; la persona fija los objetivos</td></tr><tr><td>5</td><td>Completa</td><td>El sistema hace todo, en todos los escenarios, a partir de la intención</td></tr></tbody></table></div></div><figure class="fig fig-comparacion" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 420" style="min-width:680px" role="img" aria-label="Tabla de quién hace qué en cada nivel de autonomía. Nivel 0, manual: la persona hace todo. Nivel 1, asistida: ejecutar y vigilar los comparten persona y sistema. Nivel 2, parcial: el sistema ejecuta; vigilar y analizar se comparten. Nivel 3, condicional: el sistema ejecuta y vigila; analizar y decidir se comparten. Nivel 4, alta: el sistema ejecuta, vigila, analiza y decide; la intención se comparte. Nivel 5, completa: el sistema hace todo. La mayoría de los operadores está hoy entre los niveles 2 y 3.">
+<style>.o12c-s{font-size:12px}</style><defs><pattern id="o12c-mix" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="10" style="fill:var(--d-sis-s)"/><rect x="5" width="5" height="10" style="fill:var(--c-tra-s)"/></pattern></defs>
+<text x="285" y="30" text-anchor="middle" class="t t-b">Ejecutar</text>
+<text x="405" y="30" text-anchor="middle" class="t t-b">Vigilar</text>
+<text x="525" y="30" text-anchor="middle" class="t t-b">Analizar</text>
+<text x="645" y="30" text-anchor="middle" class="t t-b">Decidir</text>
+<text x="765" y="30" text-anchor="middle" class="t t-b">Intención</text>
+<text x="20" y="75" class="t t-b">Nivel 0</text><text x="90" y="75" class="t t-m o12c-s">Manual</text>
+<rect x="230" y="50" width="110" height="40" rx="6" class="d-sis"/><text x="285" y="75" text-anchor="middle" class="t o12c-s">persona</text>
+<rect x="350" y="50" width="110" height="40" rx="6" class="d-sis"/><text x="405" y="75" text-anchor="middle" class="t o12c-s">persona</text>
+<rect x="470" y="50" width="110" height="40" rx="6" class="d-sis"/><text x="525" y="75" text-anchor="middle" class="t o12c-s">persona</text>
+<rect x="590" y="50" width="110" height="40" rx="6" class="d-sis"/><text x="645" y="75" text-anchor="middle" class="t o12c-s">persona</text>
+<rect x="710" y="50" width="110" height="40" rx="6" class="d-sis"/><text x="765" y="75" text-anchor="middle" class="t o12c-s">persona</text>
+<text x="20" y="127" class="t t-b">Nivel 1</text><text x="90" y="127" class="t t-m o12c-s">Asistida</text>
+<rect x="230" y="102" width="110" height="40" rx="6" style="fill:url(#o12c-mix);stroke:var(--line)"/><text x="285" y="127" text-anchor="middle" class="t t-b o12c-s">los dos</text>
+<rect x="350" y="102" width="110" height="40" rx="6" style="fill:url(#o12c-mix);stroke:var(--line)"/><text x="405" y="127" text-anchor="middle" class="t t-b o12c-s">los dos</text>
+<rect x="470" y="102" width="110" height="40" rx="6" class="d-sis"/><text x="525" y="127" text-anchor="middle" class="t o12c-s">persona</text>
+<rect x="590" y="102" width="110" height="40" rx="6" class="d-sis"/><text x="645" y="127" text-anchor="middle" class="t o12c-s">persona</text>
+<rect x="710" y="102" width="110" height="40" rx="6" class="d-sis"/><text x="765" y="127" text-anchor="middle" class="t o12c-s">persona</text>
+<text x="20" y="179" class="t t-b">Nivel 2</text><text x="90" y="179" class="t t-m o12c-s">Parcial</text>
+<rect x="230" y="154" width="110" height="40" rx="6" class="c-tra"/><text x="285" y="179" text-anchor="middle" class="t o12c-s">sistema</text>
+<rect x="350" y="154" width="110" height="40" rx="6" style="fill:url(#o12c-mix);stroke:var(--line)"/><text x="405" y="179" text-anchor="middle" class="t t-b o12c-s">los dos</text>
+<rect x="470" y="154" width="110" height="40" rx="6" style="fill:url(#o12c-mix);stroke:var(--line)"/><text x="525" y="179" text-anchor="middle" class="t t-b o12c-s">los dos</text>
+<rect x="590" y="154" width="110" height="40" rx="6" class="d-sis"/><text x="645" y="179" text-anchor="middle" class="t o12c-s">persona</text>
+<rect x="710" y="154" width="110" height="40" rx="6" class="d-sis"/><text x="765" y="179" text-anchor="middle" class="t o12c-s">persona</text>
+<text x="20" y="231" class="t t-b">Nivel 3</text><text x="90" y="231" class="t t-m o12c-s">Condicional</text>
+<rect x="230" y="206" width="110" height="40" rx="6" class="c-tra"/><text x="285" y="231" text-anchor="middle" class="t o12c-s">sistema</text>
+<rect x="350" y="206" width="110" height="40" rx="6" class="c-tra"/><text x="405" y="231" text-anchor="middle" class="t o12c-s">sistema</text>
+<rect x="470" y="206" width="110" height="40" rx="6" style="fill:url(#o12c-mix);stroke:var(--line)"/><text x="525" y="231" text-anchor="middle" class="t t-b o12c-s">los dos</text>
+<rect x="590" y="206" width="110" height="40" rx="6" style="fill:url(#o12c-mix);stroke:var(--line)"/><text x="645" y="231" text-anchor="middle" class="t t-b o12c-s">los dos</text>
+<rect x="710" y="206" width="110" height="40" rx="6" class="d-sis"/><text x="765" y="231" text-anchor="middle" class="t o12c-s">persona</text>
+<text x="20" y="283" class="t t-b">Nivel 4</text><text x="90" y="283" class="t t-m o12c-s">Alta</text>
+<rect x="230" y="258" width="110" height="40" rx="6" class="c-tra"/><text x="285" y="283" text-anchor="middle" class="t o12c-s">sistema</text>
+<rect x="350" y="258" width="110" height="40" rx="6" class="c-tra"/><text x="405" y="283" text-anchor="middle" class="t o12c-s">sistema</text>
+<rect x="470" y="258" width="110" height="40" rx="6" class="c-tra"/><text x="525" y="283" text-anchor="middle" class="t o12c-s">sistema</text>
+<rect x="590" y="258" width="110" height="40" rx="6" class="c-tra"/><text x="645" y="283" text-anchor="middle" class="t o12c-s">sistema</text>
+<rect x="710" y="258" width="110" height="40" rx="6" style="fill:url(#o12c-mix);stroke:var(--line)"/><text x="765" y="283" text-anchor="middle" class="t t-b o12c-s">los dos</text>
+<text x="20" y="335" class="t t-b">Nivel 5</text><text x="90" y="335" class="t t-m o12c-s">Completa</text>
+<rect x="230" y="310" width="110" height="40" rx="6" class="c-tra"/><text x="285" y="335" text-anchor="middle" class="t o12c-s">sistema</text>
+<rect x="350" y="310" width="110" height="40" rx="6" class="c-tra"/><text x="405" y="335" text-anchor="middle" class="t o12c-s">sistema</text>
+<rect x="470" y="310" width="110" height="40" rx="6" class="c-tra"/><text x="525" y="335" text-anchor="middle" class="t o12c-s">sistema</text>
+<rect x="590" y="310" width="110" height="40" rx="6" class="c-tra"/><text x="645" y="335" text-anchor="middle" class="t o12c-s">sistema</text>
+<rect x="710" y="310" width="110" height="40" rx="6" class="c-tra"/><text x="765" y="335" text-anchor="middle" class="t o12c-s">sistema</text>
+<path d="M14 148H822M14 252H822" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:6 4"/><text x="828" y="196" class="t t-b o12c-s" style="fill:var(--warm)">hoy, la</text><text x="828" y="212" class="t t-b o12c-s" style="fill:var(--warm)">mayoría</text>
+<text x="20" y="400" class="t t-m o12c-s">Simplificado del marco de redes autónomas del TM Forum, que además distingue en cuántos escenarios aplica cada nivel.</text>
+</svg></div><figcaption><b>Quién hace qué en cada nivel de autonomía.</b> Una tabla con seis filas, del nivel 0 al 5, y cinco columnas, las etapas del trabajo: ejecutar, vigilar, analizar, decidir y fijar la intención. Cada celda está pintada según quién la hace: naranja, la persona; violeta, el sistema; y mitad y mitad, los dos. Al bajar por la tabla, el violeta avanza de izquierda a derecha: lo primero que se automatiza es ejecutar, y lo último, decidir y fijar la intención. Una línea marca dónde están hoy la mayoría de los operadores: entre los niveles 2 y 3. La tabla simplifica el marco del TM Forum, que también distingue en cuántos escenarios aplica cada nivel.</figcaption></figure><div class="prose"><p>Dos detalles de la escala importan más que el número. El primero: <b>el nivel se mide por escenario</b>, no por operador. Fibra Ejemplo puede estar en nivel 4 para el cambio de plan (que el cliente pide en la app y se activa solo, con verificación y vuelta atrás) y en nivel 1 para la migración a XGS-PON (que un equipo planifica y un script ejecuta por lotes). El segundo: subir de nivel no es reemplazar personas, sino <b>mover a las personas hacia arriba en el lazo</b>, de ejecutar comandos a revisar decisiones, y de revisar decisiones a fijar objetivos.</p></div><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Niveles de autonomía</h3></div><p class="hint">Mueve el nivel del 0 al 5 y sigue un mismo caso, la luz que se degrada en una casa de Las Acacias. En cada etapa (vigilar, analizar, decidir, ejecutar y fijar el objetivo) mira quién hace el trabajo, cuánto tarda el caso de punta a punta y qué puede hacer una persona para frenarlo.</p><style>
+[id="12-lab-1"] .o12a-t{display:grid;gap:6px}
+[id="12-lab-1"] .o12a-f{display:grid;grid-template-columns:7.5rem 6.2rem 1fr;gap:8px;align-items:start;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:.86rem}
+[id="12-lab-1"] .o12a-f b{font:700 .84rem var(--f-display)}
+[id="12-lab-1"] .o12a-q{display:inline-block;text-align:center;padding:2px 6px;border-radius:9px;font:700 .76rem var(--f-display)}
+[id="12-lab-1"] .o12a-q.P{background:var(--d-sis-s);color:var(--d-sis)}
+[id="12-lab-1"] .o12a-q.S{background:var(--c-tra-s);color:var(--c-tra)}
+[id="12-lab-1"] .o12a-q.PS{background:linear-gradient(90deg,var(--d-sis-s) 50%,var(--c-tra-s) 50%);color:var(--ink)}
+@media (max-width:520px){[id="12-lab-1"] .o12a-f{grid-template-columns:1fr auto}[id="12-lab-1"] .o12a-f span:last-child{grid-column:1/-1}}
+</style>
+<div class="ctls">
+  <label class="ctl">Nivel de autonomía <output id="o12a-nv">2 · Parcial</output><input type="range" id="o12a-n" min="0" max="5" step="1" value="2" aria-label="Nivel de autonomía de 0 a 5"></label>
+</div>
+<div class="o12a-t" id="o12a-t" aria-live="polite"></div>
+<div class="readout texto" id="o12a-out" aria-live="polite"></div>
+<p class="hint">El caso: la luz que llega a una ONT de Las Acacias baja día a día por un conector sucio. Tiempos de ejemplo; la tabla simplifica el marco del TM Forum.</p></div></section>
+<section><h2>Redes basadas en intención</h2><div class="prose"><p>El nivel 5 de la escala habla de <b>intención</b> (<i>intent</i>). La idea es cambiar la forma de pedirle cosas a la red: en lugar de dar instrucciones («configura este perfil en este puerto»), declarar un objetivo («ningún puerto PON de Las Acacias debe pasar del 70 % de uso en la hora pico») y dejar que el sistema decida cómo cumplirlo y lo vigile en el tiempo.</p><p>La <a href="https://www.rfc-editor.org/rfc/rfc9315" target="_blank" rel="noopener">RFC 9315</a>, publicada en 2022 por el grupo de investigación en gestión de redes del <b>IRTF</b> (<i>Internet Research Task Force</i>, el brazo de investigación del IETF, <i>Internet Engineering Task Force</i>, que escribe las normas de Internet), define la intención como un conjunto de objetivos operativos y resultados que la red debe cumplir, expresados de forma <b>declarativa</b> (<i>declarative</i>): qué se quiere, sin decir cómo lograrlo. A una red que funciona así se le llama <b>red basada en intención</b> (<i>Intent-Based Networking</i>, <b>IBN</b>). El TM Forum tiene una API para eso, la <b>TMF921</b> (<i>Intent Management</i>, gestión de intenciones), con la que un sistema le entrega una intención a otro y recibe informes de si se está cumpliendo.</p><p>La diferencia con una orden es fina pero importante. Una orden se cumple y se cierra: «cambiar <code>PLAN-200</code> por <code>PLAN-500</code> en la sesión de Elena» termina cuando el BNG contesta. Una intención no se cierra: «Elena tiene 500 megas» se sigue vigilando todos los días, y si un cambio en la red la rompe, el sistema la vuelve a cumplir. El capítulo 7 mostró la misma idea en la orquestación: declarar el estado deseado y dejar que el sistema llegue.</p></div><figure class="fig fig-esquema" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:680px" role="img" aria-label="De la intención a las acciones. Arriba, la intención: ningún puerto PON de Las Acacias por encima del 70 por ciento de uso en la hora pico. El sistema la traduce en qué vigilar, el uso de cada puerto en la hora pico que da el NMS; cómo decidir, si un puerto se acerca al 70 por ciento, mover clientes de 1.000 megas a XGS-PON o dividir el puerto; y qué acciones puede usar, órdenes de migración, órdenes de campo y cambios de perfil. Abajo, los ocho puertos de la red, uno al 68 por ciento en ámbar. Una flecha de vuelta informa cada día si la intención se cumple.">
+<style>.o12d-s{font-size:12px}</style><defs><marker id="o12d-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="120" y="14" width="660" height="56" rx="12" class="d-sis"/><text x="450" y="36" text-anchor="middle" class="t t-xs t-b">INTENCIÓN (QUÉ, NO CÓMO)</text><text x="450" y="58" text-anchor="middle" class="t t-b">«Ningún puerto PON de Las Acacias por encima del 70 % en la hora pico»</text>
+<line x1="450" y1="70" x2="155" y2="106" class="ln s-tra" style="stroke-width:2" marker-end="url(#o12d-fl)"/>
+<rect x="30" y="110" width="250" height="92" rx="10" class="c-tra"/><text x="155" y="134" text-anchor="middle" class="t t-b">Qué vigilar</text>
+<text x="155" y="156" text-anchor="middle" class="t o12d-s">uso de cada puerto</text>
+<text x="155" y="172" text-anchor="middle" class="t o12d-s">en la hora pico (NMS)</text>
+<line x1="155" y1="202" x2="155" y2="252" class="ln s-tra" style="stroke-width:2" marker-end="url(#o12d-fl)"/>
+<line x1="450" y1="70" x2="425" y2="106" class="ln s-tra" style="stroke-width:2" marker-end="url(#o12d-fl)"/>
+<rect x="300" y="110" width="250" height="92" rx="10" class="c-tra"/><text x="425" y="134" text-anchor="middle" class="t t-b">Cómo decidir</text>
+<text x="425" y="156" text-anchor="middle" class="t o12d-s">si se acerca al 70 %: mover</text>
+<text x="425" y="172" text-anchor="middle" class="t o12d-s">clientes de 1.000 a XGS-PON</text>
+<text x="425" y="188" text-anchor="middle" class="t o12d-s">o dividir el puerto</text>
+<line x1="425" y1="202" x2="425" y2="252" class="ln s-tra" style="stroke-width:2" marker-end="url(#o12d-fl)"/>
+<line x1="450" y1="70" x2="695" y2="106" class="ln s-tra" style="stroke-width:2" marker-end="url(#o12d-fl)"/>
+<rect x="570" y="110" width="250" height="92" rx="10" class="c-tra"/><text x="695" y="134" text-anchor="middle" class="t t-b">Qué acciones puede usar</text>
+<text x="695" y="156" text-anchor="middle" class="t o12d-s">órdenes de migración,</text>
+<text x="695" y="172" text-anchor="middle" class="t o12d-s">órdenes de campo,</text>
+<text x="695" y="188" text-anchor="middle" class="t o12d-s">cambios de perfil</text>
+<line x1="695" y1="202" x2="695" y2="252" class="ln s-tra" style="stroke-width:2" marker-end="url(#o12d-fl)"/>
+<text x="40" y="276" class="t t-xs t-b t-m">LA RED: LOS 8 PUERTOS PON DE LAS ACACIAS (USO EN LA HORA PICO)</text>
+<rect x="40" y="348.0" width="70" height="42.0" rx="4" class="d-oper"/><text x="75" y="382" text-anchor="middle" class="t t-b o12d-s">42 %</text><text x="75" y="408" text-anchor="middle" class="t t-mono o12d-s">0/5/0</text>
+<rect x="136" y="335.0" width="70" height="55.0" rx="4" class="d-oper"/><text x="171" y="382" text-anchor="middle" class="t t-b o12d-s">55 %</text><text x="171" y="408" text-anchor="middle" class="t t-mono o12d-s">0/5/1</text>
+<rect x="232" y="329.0" width="70" height="61.0" rx="4" class="d-oper"/><text x="267" y="382" text-anchor="middle" class="t t-b o12d-s">61 %</text><text x="267" y="408" text-anchor="middle" class="t t-mono o12d-s">0/5/2</text>
+<rect x="328" y="322.0" width="70" height="68.0" rx="4" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2"/><text x="363" y="382" text-anchor="middle" class="t t-b o12d-s">68 %</text><text x="363" y="408" text-anchor="middle" class="t t-mono o12d-s">0/5/3</text>
+<rect x="424" y="352.0" width="70" height="38.0" rx="4" class="d-oper"/><text x="459" y="382" text-anchor="middle" class="t t-b o12d-s">38 %</text><text x="459" y="408" text-anchor="middle" class="t t-mono o12d-s">0/5/4</text>
+<rect x="520" y="343.0" width="70" height="47.0" rx="4" class="d-oper"/><text x="555" y="382" text-anchor="middle" class="t t-b o12d-s">47 %</text><text x="555" y="408" text-anchor="middle" class="t t-mono o12d-s">0/5/5</text>
+<rect x="616" y="338.0" width="70" height="52.0" rx="4" class="d-oper"/><text x="651" y="382" text-anchor="middle" class="t t-b o12d-s">52 %</text><text x="651" y="408" text-anchor="middle" class="t t-mono o12d-s">0/5/6</text>
+<rect x="712" y="346.0" width="70" height="44.0" rx="4" class="d-oper"/><text x="747" y="382" text-anchor="middle" class="t t-b o12d-s">44 %</text><text x="747" y="408" text-anchor="middle" class="t t-mono o12d-s">0/5/7</text>
+<line x1="30" y1="320" x2="790" y2="320" style="stroke:var(--warm);stroke-width:1.5;stroke-dasharray:6 4"/><text x="794" y="324" class="t t-b o12d-s" style="fill:var(--warm)">70 %</text>
+<path d="M860 360V42H784" class="ln s-tra ln-d" style="stroke-width:2" fill="none" marker-end="url(#o12d-fl)"/><text x="852" y="240" text-anchor="end" class="t t-m o12d-s">cada día:</text><text x="852" y="256" text-anchor="end" class="t t-m o12d-s">¿se cumple?</text>
+</svg></div><figcaption><b>De la intención a las acciones.</b> Arriba, la intención en lenguaje de negocio: «ningún puerto PON de Las Acacias por encima del 70 % de uso en la hora pico». Debajo, el sistema la traduce en tres partes: qué vigilar (el uso de cada puerto en la hora pico, del NMS), cómo decidir (si un puerto se acerca al 70 %, mover clientes de 1.000 megas a XGS-PON o dividir el puerto) y qué acciones puede usar (órdenes de migración, órdenes de campo, cambios de perfil). Abajo, la red con sus ocho puertos, uno de ellos en ámbar al 68 %. Una flecha de vuelta, del estado de la red a la intención, cierra el lazo: el sistema informa cada día si la intención se cumple.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Lee cómo define la industria la intención</h3></div><p>La <a href="https://www.rfc-editor.org/rfc/rfc9315" target="_blank" rel="noopener">RFC 9315</a> es un documento público y gratuito. Vas a descargarla y leer sus definiciones de intención, de política y de servicio, que el texto de este capítulo resume. Solo descargas un archivo de texto.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -sL -o rfc9315.txt https://www.rfc-editor.org/rfc/rfc9315.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Select-String -Path rfc9315.txt -Pattern "^   Intent:" -Context 0,4</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Select-String -Path rfc9315.txt -Pattern "^   Policy:" -Context 0,2</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Select-String -Path rfc9315.txt -Pattern "intent").Count</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -sL -o rfc9315.txt https://www.rfc-editor.org/rfc/rfc9315.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -A 4 "^   Intent:" rfc9315.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -A 2 "^   Policy:" rfc9315.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -ci "intent" rfc9315.txt</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Lee la definición de <i>Intent</i> y subraya las dos palabras que la distinguen de una orden: <i>goals</i> (objetivos) y <i>declarative</i> (declarativa).</span></li><li><span>Compárala con la de <i>Policy</i> (política): «un conjunto de reglas que gobierna las elecciones del sistema». Piensa en cuál de las dos es la regla del lazo cerrado de la luz de Carmen.</span></li><li><span>Mira cuántas líneas mencionan <i>intent</i>: son más de doscientas, en un documento que trata solo de eso. Borra el archivo cuando termines.</span></li></ol><p><b>Qué observar:</b> la regla «si baja de −24 dBm tres veces, visita preventiva» es una política: dice cómo elegir. La intención estaría un piso más arriba: «que ningún cliente residencial tenga más de un corte al mes». Una red basada en intención es la que, con esa sola frase, elige por su cuenta qué políticas aplicar. Esa distancia entre las dos definiciones es la que separa el nivel 3 del 5.</p></div></section>
+<section><h2>SDN y NFV en una línea: la red como software</h2><div class="prose"><p>Dos ideas de la última década hacen posible buena parte de esto, y se presentan en el capítulo 49 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/49-hacia-donde-va.html" target="_blank" rel="noopener">Hacia dónde va</a>. <b>SDN</b> (<i>Software-Defined Networking</i>, redes definidas por software) separa la parte que decide por dónde va el tráfico de los equipos que lo mueven, y la pone en un programa central que se maneja por APIs. <b>NFV</b> (<i>Network Functions Virtualization</i>, virtualización de funciones de red) convierte funciones que antes eran equipos dedicados, como un BNG o un cortafuegos, en programas que corren en servidores comunes. Para el OSS, las dos significan lo mismo: más partes de la red que se pueden crear, cambiar y verificar por software, y por lo tanto más lugares donde un lazo cerrado puede actuar.</p></div></section>
+<section><h2>Comprar o construir el OSS, y por dónde empezar</h2><div class="prose"><p>Llegado aquí, cualquier operador se pregunta qué hacer con su propio OSS. Hay tres caminos, y casi todos terminan combinándolos.</p><p><b>Comprar una suite.</b> Los grandes proveedores del mercado (Netcracker, Amdocs, Ericsson y Nokia son ejemplos públicos) venden suites completas que cubren catálogo, inventario, órdenes y orquestación. Traen modelos probados y APIs del TM Forum, a cambio de un costo alto, proyectos largos y la dependencia de un proveedor. Para operadores pequeños hay plataformas más simples que juntan BSS, inventario y activación en una sola herramienta.</p><p><b>Usar código abierto.</b> Hay proyectos maduros para varias piezas: NetBox para el inventario y las direcciones IP (capítulo 4), <b>ONAP</b> (<i>Open Network Automation Platform</i>, plataforma abierta de automatización de red) de la Linux Foundation y OSM de ETSI para orquestación, y motores de flujo genéricos como Camunda o Temporal (capítulo 7). Son gratis de usar, pero no de operar: necesitan un equipo que los integre y los mantenga.</p><p><b>Construir.</b> Tiene sentido para lo que es propio del operador y no existe en el mercado: los adaptadores hacia sus equipos, las reglas de su negocio, la app de sus técnicos. Construir todo desde cero, en cambio, casi nunca conviene.</p><p>Más importante que el camino es <b>el orden</b>. La experiencia de la industria, y la de este curso, sugiere empezar por lo que hace posible todo lo demás:</p><ol class="steps"><li><span><b>Un inventario que coincida con la red</b> (capítulos 3 y 4). Sin él, cualquier automatización actúa sobre datos falsos.</span></li><li><span><b>Órdenes con estados visibles</b> (capítulo 6), para saber dónde se traba cada cliente.</span></li><li><span><b>La activación automática de los tres destinos de un alta</b> (capítulo 8), con verificación.</span></li><li><span><b>Los datos de campo bien capturados</b> (capítulo 9), porque son el inventario de mañana.</span></li><li><span><b>Recién entonces, los primeros lazos cerrados</b>: tareas repetitivas, de bajo riesgo y fáciles de deshacer, como reiniciar a distancia un equipo que dejó de responder o reintentar una activación caída por un problema pasajero. Las decisiones de alto impacto, como migrar un puerto entero, quedan con una persona que aprueba.</span></li></ol><p>Y en todos los niveles, una regla que no se negocia: <b>toda automatización tiene un freno</b>. Un botón para detenerla, un límite de cuántas acciones puede tomar por hora y un registro de cada decisión con su motivo. El capítulo 30 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/30-automatizacion-de-red.html" target="_blank" rel="noopener">Automatización de red</a>, cuenta por qué: un error automatizado se multiplica a la velocidad de la máquina.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región quiso empezar su automatización por el final: un sistema que, ante cualquier alarma de pérdida de señal, reiniciaba la ONT a distancia y, si no volvía, mandaba una cuadrilla. En la primera semana, un corte de fibra troncal produjo cientos de alarmas a la vez y el sistema creó cientos de órdenes de campo para casas que no tenían ningún problema propio. El lazo no sabía correlacionar ni consultaba el inventario para ver que todas colgaban del mismo cable. Lo apagaron, ordenaron primero el inventario y la correlación, y volvieron a encenderlo con dos frenos: no actuar cuando más de cinco ONT de la misma caja fallan juntas y no crear más de un número fijo de órdenes por hora sin aprobación.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en el NOC o en la red, anota las tareas que repites todas las semanas con el mismo procedimiento: son las candidatas al primer lazo cerrado. Si trabajas en sistemas, antes de automatizar una decisión, escríbela como una regla con sus umbrales y pruébala contra datos del pasado: cuántas veces habría acertado y cuántas se habría equivocado. Si trabajas en atención o en ventas, pide que los lazos cerrados avisen al cliente lo que hacen: una visita preventiva que llega sin explicación parece un error. Y si te toca decidir, pregunta siempre dónde está el freno.</p></div><div class="prose"><p>Lo que te llevas de este capítulo, y del curso, cabe en una frase: <b>se automatiza primero lo repetitivo y de bajo riesgo, y siempre con una persona que pueda frenar.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son los dos contratos que permiten armar un OSS con componentes separados?</summary><p>Las APIs, la forma fija en que un componente le pide algo a otro, y los eventos, los avisos que cada componente publica en un bus para que otros los reciban sin conocerse.</p></details><details><summary>¿Qué etapas tiene un lazo cerrado y cuál es del NMS?</summary><p>Observar o detectar, analizar, decidir, actuar y verificar. Detectar (y verificar) son del NMS; analizar, decidir y actuar necesitan el contexto del OSS.</p></details><details><summary>¿Por qué la regla del lazo cerrado de la luz de Carmen pide tres mediciones seguidas y no una?</summary><p>Para no confundir un bajón pasajero con una degradación real: una sola medición mala dispararía visitas innecesarias.</p></details><details><summary>¿Qué distingue al nivel 3 de autonomía del nivel 4?</summary><p>En el nivel 3 el sistema vigila y propone decisiones que una persona aprueba; en el 4, el sistema analiza y decide solo en los escenarios elegidos, y la persona fija los objetivos.</p></details><details><summary>¿Qué diferencia hay entre una orden y una intención?</summary><p>La orden dice qué hacer y se cierra cuando se cumple; la intención declara un objetivo y se sigue vigilando: si algo la rompe, el sistema vuelve a cumplirla.</p></details><details><summary>¿Por qué conviene ordenar el inventario antes de automatizar decisiones?</summary><p>Porque el lazo cerrado decide con los datos del inventario: si el inventario no coincide con la red, la automatización actúa sobre datos falsos y multiplica el error.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué son los niveles de conducción autónoma de la SAE y en qué se parecen a los de red autónoma?<small>Pista: busca «SAE J3016 niveles de automatización».</small></li><li>¿Cómo funciona Apache Kafka por dentro: qué son los temas, las particiones y los grupos de consumidores?<small>Pista: busca «Kafka topics partitions consumer groups».</small></li><li>¿Qué es la detección de anomalías con aprendizaje automático y por qué puede reemplazar a un umbral fijo?<small>Pista: busca «anomaly detection time series network telemetry».</small></li><li>¿Qué es un «gemelo digital» de la red (<i>network digital twin</i>) y para qué sirve antes de un cambio?<small>Pista: busca «network digital twin IRTF».</small></li><li>¿Qué son los microservicios y qué problemas nuevos traen frente a un monolito?<small>Pista: busca «microservices vs monolith trade-offs».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/49-hacia-donde-va.html" target="_blank" rel="noopener">Hacia dónde va: redes programables, nuevas fibras, datos e IA, capítulo 49 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc9315" target="_blank" rel="noopener">RFC 9315: Intent-Based Networking, conceptos y definiciones (inglés) <small>norma</small></a><a class="vid" href="https://www.etsi.org/technologies/zero-touch-network-service-management" target="_blank" rel="noopener">ETSI ZSM: Zero-touch network and Service Management (inglés) <small>norma</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Autonomic_computing" target="_blank" rel="noopener">Autonomic computing y el lazo MAPE-K (Wikipedia, inglés) <small>lectura</small></a><a class="vid" href="https://docs.onap.org/" target="_blank" rel="noopener">Documentación de ONAP (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  let sem=7;const rnd=()=>{sem=(sem*16807)%2147483647;return (sem-1)/2147483646;};
+  const D=30, ONT=[];
+  for(let i=0;i<12;i++){const base=-20.6-rnd()*1.8;const v=[];for(let d=0;d<D;d++)v.push(base+(rnd()-0.5)*0.6);ONT.push({v,tipo:'sana'});}
+  // degradaciones reales: inicio y pendiente (dB por día)
+  [[0,6,0.45],[3,10,0.6],[6,4,0.3],[9,15,0.9]].forEach(([i,d0,r])=>{ONT[i].tipo='real';for(let d=d0;d<D;d++)ONT[i].v[d]-=r*(d-d0);});
+  // bajones pasajeros
+  [[1,12,2,3.6],[4,20,1,4.2],[7,8,3,3.0]].forEach(([i,d0,len,a])=>{ONT[i].tipo='bajon';for(let d=d0;d<d0+len;d++)ONT[i].v[d]-=a;});
+  ONT.forEach(o=>{o.falla=o.v.findIndex(x=>x<-27);});
+  const f=(x,d)=>x.toLocaleString('es',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+  function calc(){
+    const U=+$('#o12b-u').value,K=+$('#o12b-k').value,apr=$('#o12b-m').value==='apr';
+    $('#o12b-uv').textContent=f(U,1).replace('-','−')+' dBm';$('#o12b-kv').textContent=K;
+    let ok=0,tarde=0,falsa=0,perd=0,desc=0;
+    ONT.forEach(o=>{let c=0,t=-1;for(let d=0;d<D;d++){c=o.v[d]<U?c+1:0;if(c>=K){t=d;break;}}
+      o.disp=t;o.res='';
+      if(t>=0&&apr){t+=1;o.disp=t;}
+      if(o.tipo==='real'){if(t<0||t>=D)o.res='perdida';else if(o.falla<0||t<o.falla)o.res='ok';else o.res='tarde';}
+      else if(t>=0){if(apr&&o.tipo==='bajon'&&o.v.slice(Math.min(t,D-1)).some(x=>x>U)){o.res='';o.disp=-1;desc++;}else o.res='falsa';}
+      if(o.res==='ok')ok++;if(o.res==='tarde')tarde++;if(o.res==='falsa')falsa++;if(o.res==='perdida')perd++;});
+    const X=d=>50+d/(D-1)*570;
+    const Yv=v=>20+((-19)-v)/12*220;
+    let h='';
+    for(let v=-19;v>=-31;v-=2)h+='<line x1="50" y1="'+Yv(v)+'" x2="620" y2="'+Yv(v)+'" class="o12b-eje"/><text x="44" y="'+(Yv(v)+4)+'" text-anchor="end" class="o12b-tm">'+String(v).replace('-','−')+'</text>';
+    for(let d=0;d<D;d+=5)h+='<text x="'+X(d)+'" y="262" text-anchor="middle" class="o12b-tm">día '+(d+1)+'</text>';
+    h+='<line x1="50" y1="'+Yv(-27)+'" x2="620" y2="'+Yv(-27)+'" class="o12b-lim"/><text x="618" y="'+(Yv(-27)+16)+'" text-anchor="end" class="o12b-tm" style="fill:var(--warm)">−27 dBm: límite B+, empiezan los cortes</text>';
+    h+='<line x1="50" y1="'+Yv(U)+'" x2="620" y2="'+Yv(U)+'" class="o12b-u"/><text x="618" y="'+(Yv(U)-6)+'" text-anchor="end" class="o12b-tm" style="fill:var(--accent)">umbral</text>';
+    const orden=ONT.slice().sort((a,b)=>(a.res?1:0)-(b.res?1:0));
+    orden.forEach(o=>{h+='<path d="'+o.v.map((v,d)=>(d?'L':'M')+X(d).toFixed(1)+' '+Yv(Math.max(v,-31)).toFixed(1)).join('')+'" class="o12b-l '+o.res+'"/>';});
+    ONT.forEach(o=>{if(o.disp>=0&&o.disp<D&&o.res)h+='<circle cx="'+X(o.disp)+'" cy="'+Yv(Math.max(o.v[o.disp],-31))+'" r="5" class="o12b-d"/>';});
+    h+='<text x="50" y="14" class="o12b-tm">dBm en la ONT</text>';
+    $('#o12b-svg').innerHTML=h;
+    let r='<span class="big">'+ok+' de 4 degradaciones atrapadas a tiempo</span>';
+    r+='<span>'+(tarde?tarde+' atrapada'+(tarde>1?'s':'')+' tarde, cuando la clienta ya tenía cortes. ':'')+(perd?perd+' se escap'+(perd>1?'aron':'ó')+': el lazo no las vio. ':'')+(falsa?'<b>'+falsa+' visita'+(falsa>1?'s':'')+' innecesaria'+(falsa>1?'s':'')+'</b> por bajones pasajeros.':'Ninguna visita innecesaria.')+'</span>';
+    if(apr)r+='<span>Con aprobación: la persona descartó '+desc+(desc===1?' bajón':' bajones')+' evidente'+(desc===1?'':'s')+', a cambio de un día más de demora en todas las visitas.</span>';
+    r+='<span>'+(U>-23.5&&K<=2?'Umbral sensible y poca persistencia: el lazo ve todo, también lo que no es.':U<-25.5?'Umbral laxo: cuando dispara, queda poco margen antes de los −27 dBm.':K>=5?'Mucha persistencia: filtra los bajones, pero llega tarde a las degradaciones rápidas.':'Prueba subir y bajar el umbral y la persistencia: no hay un punto que atrape todo sin falsas alarmas.')+'</span>';
+    $('#o12b-out').innerHTML=r;
+  }
+  ['#o12b-u','#o12b-k'].forEach(s=>$(s).addEventListener('input',calc));$('#o12b-m').addEventListener('change',calc);
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const NOM=['Manual','Asistida','Parcial','Condicional','Alta','Completa'];
+  const M=[['P','P','P','P','P'],['PS','PS','P','P','P'],['S','PS','PS','P','P'],['S','S','PS','PS','P'],['S','S','S','S','PS'],['S','S','S','S','S']];
+  const ET=['Fijar el objetivo','Vigilar','Analizar','Decidir','Ejecutar'];
+  const IX=[4,1,2,3,0]; // columna de M para cada etapa mostrada
+  const TXT=[
+    ['El objetivo no está escrito: «que los clientes no se quejen».','Nadie mira la luz de cada ONT: se entera cuando la clienta llama.','Un agente y luego un técnico buscan la causa por teléfono y en la casa.','El supervisor decide mandar una visita.','El técnico va, limpia el conector y cierra a mano.'],
+    ['El objetivo lo fija una persona: «cortes al mínimo».','Un tablero muestra la luz de las ONT; alguien lo revisa cuando puede.','Una persona compara con las ONT de la misma caja.','Una persona decide la visita preventiva.','Un script crea la orden de trabajo con los datos ya cargados.'],
+    ['Lo fija una persona.','El NMS avisa cuando la luz cruza un umbral; una persona confirma.','El sistema compara con la caja y sugiere «problema en la casa»; una persona revisa.','Una persona decide.','El sistema crea la orden, agenda y avisa a la clienta.'],
+    ['Lo fija una persona.','El sistema vigila solo, todo el tiempo.','El sistema analiza; una persona revisa los casos dudosos.','El sistema propone la visita preventiva; una persona la aprueba con un clic.','El sistema ejecuta todo lo aprobado.'],
+    ['La persona fija la meta («menos de un corte por cliente al mes») y el sistema la traduce a reglas.','El sistema vigila solo.','El sistema analiza solo.','El sistema decide solo en este escenario, dentro de límites.','El sistema ejecuta y verifica.'],
+    ['El sistema recibe la intención del negocio y elige sus propias políticas.','El sistema vigila solo.','El sistema analiza solo.','El sistema decide solo, en todos los escenarios.','El sistema ejecuta y verifica.']
+  ];
+  const TIEMPO=['unos 3 días, y la clienta ya tuvo cortes','unos 2 días, si alguien miró el tablero a tiempo','alrededor de 1 día','unas horas: lo que tarda la persona en aprobar','minutos para decidir; la visita, cuando la clienta elija','minutos, en todos los casos parecidos'];
+  const FRENO=['no hay nada que frenar: todo lo hace una persona','la persona no corre el script','la persona no confirma la alarma o no decide la visita','la persona rechaza la propuesta','un botón de parada, un límite de órdenes por hora y el registro de cada decisión','el mismo freno, más la persona que cambia la intención'];
+  const Q={P:'persona',S:'sistema',PS:'los dos'};
+  function pinta(){
+    const n=+$('#o12a-n').value;$('#o12a-nv').textContent=n+' · '+NOM[n];
+    $('#o12a-t').innerHTML=ET.map((e,i)=>{const q=M[n][IX[i]];return '<div class="o12a-f"><b>'+e+'</b><span class="o12a-q '+q+'">'+Q[q]+'</span><span>'+TXT[n][i]+'</span></div>';}).join('');
+    const sis=M[n].filter(q=>q==='S').length, mix=M[n].filter(q=>q==='PS').length;
+    $('#o12a-out').innerHTML='<span class="big">Nivel '+n+': el sistema hace '+sis+' de 5 etapas solo'+(mix?' y comparte '+mix:'')+'</span><span>Tiempo de punta a punta: '+TIEMPO[n]+'.</span><span>Cómo se frena: '+FRENO[n]+'.</span>'+(n>=4?'<span class="warn">Para llegar aquí hace falta un inventario confiable y reglas probadas: si no, el sistema decide rápido y mal.</span>':'');
+  }
+  $('#o12a-n').addEventListener('input',pinta);pinta();
+})();
+</script>
+</body>
+</html>

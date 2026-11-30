@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qué es el OSS · OSS: los sistemas que operan la red · OSS: los sistemas que operan la red</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador convierte una venta en un servicio funcionando y lo mantiene vivo: producto, servicio y recurso, inventario físico y lógico, factibilidad y asignación de recursos, la orden de servicio, la orquestación, la activación, la fuerza de campo, la gestión de servicio y el camino hacia la red autónoma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="que-es-el-oss">
+<header class="topbar"><a class="brand" href="index.html"><b>OSS</b>: los sistemas que operan la red</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 12</span><h1>Del pedido al servicio funcionando: qué es el OSS</h1><p class="lede">Entre el botón «Contratar» y la luz verde de la ONT trabajan una docena de sistemas que nadie ve. Este capítulo los presenta uno por uno, separa lo que es del OSS de lo que es del BSS y del NMS, y sigue un alta de punta a punta.</p></header>
+<section><div class="prose"><p>Un martes a las ocho de la noche, Carmen Díaz entra a la página de Fibra Ejemplo desde el sofá de su casa, escribe su dirección, elige el plan «Hogar 500 + Voz» y aprieta «Contratar». La página le contesta en dos segundos: «¡Listo! Te visitaremos el jueves entre las 9 y las 12». El jueves a las 10:40 un técnico conecta una cajita blanca en la sala, la luz se pone verde y, a las 11:05, Carmen ya navega a 500 megas y tiene tono en el teléfono.</p><p>Para Carmen pasaron dos cosas: un clic y una visita. Para Fibra Ejemplo pasaron decenas. Alguien tuvo que saber si en esa cuadra había una caja con un puerto libre, guardar ese puerto para que nadie más lo vendiera, decidir qué cuadrilla iba y a qué hora, configurar tres equipos de la red en el orden correcto, comprobar que el servicio funcionaba y avisarle al área que cobra que ya podía empezar a facturar. Ninguna de esas tareas la hizo una persona con una planilla: la hicieron sistemas que conversan entre sí.</p><p>Esos sistemas se llaman <b>OSS</b> (<i>Operations Support Systems</i>, sistemas de soporte a la operación): los programas que saben qué hay en la red, la configuran y mandan a las personas que trabajan en la calle. Este curso los recorre uno por uno siguiendo el pedido de Carmen, y este primer capítulo dibuja el mapa: qué hace el OSS, qué no hace, con quién se reparte el trabajo y por dónde pasa un alta de punta a punta.</p></div></section>
+<section><h2>La analogía de la mudanza</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en una empresa de mudanzas. Antes de aceptar un trabajo, alguien mira qué camiones y cuántas cajas hay disponibles ese día, y si el camión grande entra por la calle del destino. Al aceptar, se aparta un camión y un equipo de cargadores para esa fecha, para no prometérselos a otro cliente. El día de la mudanza, cada persona recibe su lista de tareas en orden: primero embalar, después cargar, al final armar los muebles. Y si un mueble se rompe en el camino, alguien tiene que enterarse rápido, decidir qué hacer y anotar lo que pasó.</p></div><div class="prose"><p>Cada pieza de la analogía tiene su sistema en un operador:</p><ul><li><b>Saber qué camiones y cajas hay</b> es el <b>inventario</b> (<i>inventory</i>): el registro de cada equipo, puerto, fibra, <b>dirección IP</b> (<i>Internet Protocol address</i>, la dirección que identifica a un equipo en la red) y número de teléfono de la red, y de qué cliente usa cada cosa.</li><li><b>Ver si el camión entra en la calle</b> es la <b>factibilidad</b> (<i>feasibility</i>): responder, para una dirección concreta, si se puede instalar el servicio.</li><li><b>Apartar el camión para una fecha</b> es la <b>reserva de recursos</b> (<i>resource reservation</i>): sacar un puerto de los disponibles para que dos vendedores no se lo prometan a dos clientes.</li><li><b>La lista de tareas en orden</b> es la <b>orden de servicio</b> (<i>service order</i>) y su <b>orquestación</b> (<i>orchestration</i>): partir el pedido en pasos, ejecutarlos en la secuencia correcta y deshacerlos si uno falla.</li><li><b>El equipo de cargadores</b> es la <b>fuerza de trabajo en campo</b> (<i>field workforce</i>): las cuadrillas de técnicos, con su agenda y sus rutas.</li><li><b>Enterarse de lo que se rompe y anotarlo</b> es la <b>gestión de servicio</b> (<i>service management</i>): saber qué clientes quedan afectados cuando algo falla y si se cumple lo prometido.</li></ul><p>La analogía tiene un límite que conviene decir desde ya. En una mudanza, el camión vuelve vacío y se olvida del cliente. En un operador, el servicio queda funcionando durante años, y el OSS tiene que <b>recordar cómo quedó</b>: qué puerto, qué equipo, qué configuración. Esa memoria es lo que permite, meses después, cambiar el plan, atender una falla o desconectar al cliente cuando se va.</p></div></section>
+<section><h2>El mapa en una página</h2><div class="prose"><p>Si leíste la parte «Los sistemas del negocio» de «Cómo funciona un telco», ya tienes el mapa. El <a href="https://aaramirez.github.io/telco/33-oss-y-bss.html" target="_blank" rel="noopener">capítulo 33</a> separa las dos familias de sistemas: los del negocio, que se ocupan del cliente y del dinero, y los de operación, que se ocupan de la red. El <a href="https://aaramirez.github.io/telco/36-oss.html" target="_blank" rel="noopener">capítulo 36</a> recorre el OSS en el orden en que actúa sobre un cliente nuevo; el <a href="https://aaramirez.github.io/telco/37-la-planta-en-el-mapa.html" target="_blank" rel="noopener">37</a> muestra cómo se dibuja la planta de fibra en un mapa, y el <a href="https://aaramirez.github.io/telco/38-el-orquestador.html" target="_blank" rel="noopener">38</a> presenta al orquestador, el traductor entre lo que se vendió y lo que la red tiene que hacer. Allí cada pieza ocupa unas páginas; aquí ocupa un capítulo entero.</p><p>Este curso parte de ese mapa y lo abre en cuatro partes. La primera, en la que estás, pone el marco: qué es el OSS y las tres capas que ordenan todo (producto, servicio y recurso). La segunda trata de <b>saber qué hay</b>: el inventario físico, el inventario lógico y la factibilidad. La tercera, de <b>hacerlo funcionar</b>: la orden de servicio, la orquestación, la activación de los equipos y la cuadrilla en la casa. La cuarta, de <b>mantenerlo vivo</b>: ver la red con los ojos del cliente, acompañar los cambios del servicio y el camino hacia una red que se corrige sola.</p></div><figure class="fig fig-arquitectura" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 450" style="min-width:720px" role="img" aria-label="Dónde estamos: arriba el BSS con el canal de venta, el CRM, el catálogo de productos y la facturación; en el medio el OSS, tema del curso, con el gestor de órdenes, el catálogo de servicios, el inventario, el orquestador, la activación y la fuerza de campo; a su derecha el NMS con alarmas y rendimiento; abajo la red con la OLT, el BNG y el RADIUS, el ACS y la ONT en la casa unida por fibra. El pedido baja del BSS al OSS, la orden completa sube, el OSS manda órdenes a los equipos y la red manda alarmas y medidas al NMS">
+  <defs>
+    <marker id="o11-fl-oss" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="o11-fl-nms" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+  </defs>
+
+  
+  <rect x="10" y="10" width="880" height="96" rx="12" class="d-sis"/>
+  <text x="26" y="32" class="t t-b k-sis" style="font-size:12px;letter-spacing:.06em">BSS · EL CLIENTE Y EL DINERO</text>
+  <rect x="30" y="44" width="190" height="48" rx="9" class="caja"/><text x="125" y="64" text-anchor="middle" class="t t-b">Canal de venta</text><text x="125" y="82" text-anchor="middle" class="t t-m" style="font-size:12px">web, app, tiendas</text>
+  <rect x="250" y="44" width="190" height="48" rx="9" class="caja"/><text x="345" y="64" text-anchor="middle" class="t t-b">CRM</text><text x="345" y="82" text-anchor="middle" class="t t-m" style="font-size:12px">la ficha del cliente</text>
+  <rect x="470" y="44" width="190" height="48" rx="9" class="caja"/><text x="565" y="64" text-anchor="middle" class="t t-b">Catálogo de productos</text><text x="565" y="82" text-anchor="middle" class="t t-m" style="font-size:12px">planes y precios</text>
+  <rect x="690" y="44" width="180" height="48" rx="9" class="caja"/><text x="780" y="64" text-anchor="middle" class="t t-b">Facturación</text><text x="780" y="82" text-anchor="middle" class="t t-m" style="font-size:12px">y cobranza</text>
+
+  
+  <rect x="10" y="136" width="650" height="184" rx="12" class="c-tra" style="stroke-width:2.4"/>
+  <text x="644" y="158" text-anchor="end" class="t t-b k-tra" style="font-size:12px;letter-spacing:.06em">OSS · LO QUE ESTUDIA ESTE CURSO</text>
+  <rect x="26" y="168" width="196" height="50" rx="9" class="caja"/><text x="124" y="189" text-anchor="middle" class="t t-b">Gestor de órdenes</text><text x="124" y="207" text-anchor="middle" class="t t-m" style="font-size:12px">parte y sigue el pedido</text>
+  <rect x="230" y="168" width="196" height="50" rx="9" class="caja"/><text x="328" y="189" text-anchor="middle" class="t t-b">Catálogo de servicios</text><text x="328" y="207" text-anchor="middle" class="t t-m" style="font-size:12px">las recetas técnicas</text>
+  <rect x="434" y="168" width="196" height="50" rx="9" class="caja"/><text x="532" y="189" text-anchor="middle" class="t t-b">Inventario</text><text x="532" y="207" text-anchor="middle" class="t t-m" style="font-size:12px">qué hay y quién lo usa</text>
+  <rect x="26" y="236" width="196" height="50" rx="9" class="caja"/><text x="124" y="257" text-anchor="middle" class="t t-b">Orquestador</text><text x="124" y="275" text-anchor="middle" class="t t-m" style="font-size:12px">ejecuta en orden</text>
+  <rect x="230" y="236" width="196" height="50" rx="9" class="caja"/><text x="328" y="257" text-anchor="middle" class="t t-b">Activación</text><text x="328" y="275" text-anchor="middle" class="t t-m" style="font-size:12px">le habla a los equipos</text>
+  <rect x="434" y="236" width="196" height="50" rx="9" class="caja"/><text x="532" y="257" text-anchor="middle" class="t t-b">Fuerza de campo</text><text x="532" y="275" text-anchor="middle" class="t t-m" style="font-size:12px">cuadrillas y agenda</text>
+
+  
+  <rect x="676" y="136" width="214" height="184" rx="12" class="c-enl"/>
+  <text x="692" y="158" class="t t-b k-enl" style="font-size:12px;letter-spacing:.06em">NMS · SALUD DE LA RED</text>
+  <rect x="692" y="168" width="182" height="50" rx="9" class="caja"/><text x="783" y="189" text-anchor="middle" class="t t-b">Alarmas</text><text x="783" y="207" text-anchor="middle" class="t t-m" style="font-size:12px">fallas de equipos</text>
+  <rect x="692" y="236" width="182" height="50" rx="9" class="caja"/><text x="783" y="257" text-anchor="middle" class="t t-b">Rendimiento</text><text x="783" y="275" text-anchor="middle" class="t t-m" style="font-size:12px">tráfico, luz, errores</text>
+
+  
+  <rect x="10" y="340" width="880" height="96" rx="12" class="d-oper"/>
+  <text x="26" y="361" class="t t-b k-oper" style="font-size:12px;letter-spacing:.06em">RED</text>
+  <rect x="30" y="368" width="170" height="48" rx="9" class="caja"/><text x="115" y="389" text-anchor="middle" class="t t-b">OLT</text><text x="115" y="406" text-anchor="middle" class="t t-m" style="font-size:12px">central Norte</text>
+  <rect x="230" y="368" width="190" height="48" rx="9" class="caja"/><text x="325" y="389" text-anchor="middle" class="t t-b">BNG y RADIUS</text><text x="325" y="406" text-anchor="middle" class="t t-m" style="font-size:12px">la sesión del cliente</text>
+  <rect x="450" y="368" width="170" height="48" rx="9" class="caja"/><text x="535" y="389" text-anchor="middle" class="t t-b">ACS</text><text x="535" y="406" text-anchor="middle" class="t t-m" style="font-size:12px">equipo de la casa</text>
+  <rect x="690" y="368" width="180" height="48" rx="9" class="d-casa"/><text x="780" y="389" text-anchor="middle" class="t t-b">ONT en la casa</text><text x="780" y="406" text-anchor="middle" class="t t-m" style="font-size:12px">de Carmen</text>
+  <path d="M115 416V428H780V416" class="ln s-fis" style="stroke-width:3"/>
+  <text x="655" y="396" text-anchor="middle" class="t t-b k-fis" style="font-size:12px">fibra</text>
+
+  
+  <line x1="70" y1="92" x2="70" y2="164" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o11-fl-oss)"/>
+  <text x="78" y="126" class="t k-tra" style="font-size:12px">pedido de servicio</text>
+  <line x1="190" y1="168" x2="190" y2="96" class="ln s-tra ln-d" style="stroke-width:2.4" marker-end="url(#o11-fl-oss)"/>
+  <text x="198" y="126" class="t k-tra" style="font-size:12px">orden completa</text>
+  <path d="M300 286C300 330 115 324 115 364" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o11-fl-oss)"/>
+  <path d="M328 286V364" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o11-fl-oss)"/>
+  <path d="M356 286C356 330 535 324 535 364" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o11-fl-oss)"/>
+  <text x="440" y="334" class="t k-tra" style="font-size:12px">órdenes a los equipos</text>
+  <line x1="800" y1="368" x2="800" y2="290" class="ln s-enl ln-d" style="stroke-width:2.2" marker-end="url(#o11-fl-nms)"/>
+  <text x="792" y="334" text-anchor="end" class="t k-enl" style="font-size:12px">alarmas y medidas</text>
+  <line x1="692" y1="198" x2="634" y2="198" class="ln s-enl ln-d" style="stroke-width:2.2" marker-end="url(#o11-fl-nms)"/>
+  <text x="661" y="188" text-anchor="middle" class="t k-enl" style="font-size:12px">fallas</text>
+</svg></div><figcaption><b>Dónde estamos.</b> Cuatro franjas, de arriba hacia abajo. Arriba, el BSS (naranja), con el canal de venta, el CRM, el catálogo de productos y la facturación. En el medio, el OSS (violeta), el tema de este curso, con sus seis piezas: catálogo de servicios, inventario, gestor de órdenes, orquestador, activación y fuerza de campo. A la derecha del OSS, el NMS (verde), que vigila alarmas y rendimiento. Abajo, la red (azul): los equipos que el OSS configura en un alta, que este capítulo presenta más adelante (la OLT, el BNG con su RADIUS, el ACS y la ONT en la casa, unida por fibra). Las flechas violetas son las que este curso explica: el pedido que baja del BSS, las órdenes que el OSS manda a la red y la confirmación que sube.</figcaption></figure></section>
+<section><h2>BSS, OSS y NMS</h2><div class="prose"><p>En casi cualquier operador conviven tres familias de sistemas. Saber cuál hace qué ahorra muchas discusiones, porque el mismo dato aparece en las tres y cada una lo mira desde otro lado.</p><p><b>El BSS</b> (<i>Business Support Systems</i>, sistemas de soporte al negocio) se ocupa del <b>cliente y del dinero</b>. Ahí viven el <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente), la ficha de Carmen con su teléfono y su historia; el <b>catálogo de productos</b> (<i>product catalog</i>), los planes con sus precios y promociones; el <b>pedido comercial</b> (<i>product order</i>), lo que Carmen compró; la <b>facturación</b> (<i>billing</i>) y la <b>cobranza</b> (<i>collections</i>). El BSS sabe que Carmen compró «Hogar 500 + Voz» a tal precio, pero no sabe en qué puerto de qué equipo está conectada. Todo eso se estudia a fondo en el curso <a href="https://aaramirez.github.io/bss/temario.html" target="_blank" rel="noopener">BSS: los sistemas del negocio del operador</a>.</p><p><b>El OSS</b> se ocupa del <b>servicio y de los recursos de la red</b> que lo hacen posible. Sabe que el Internet de Carmen sale por el puerto 3 de la tarjeta 5 de una <b>OLT</b> (<i>Optical Line Terminal</i>, terminal de línea óptica), el equipo de la central que atiende a todas las casas de una zona; que ese es un puerto <b>PON</b> (<i>Passive Optical Network</i>, red óptica pasiva), del que cuelgan por fibra decenas de casas; que la <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica) de Carmen, el equipo donde termina la fibra en su casa, tiene tal número de serie; que su tráfico va por la <b>VLAN</b> (<i>Virtual LAN</i>, red local virtual) 100, un carril separado dentro de la red, y que su teléfono tiene tal número. Convierte el pedido comercial en trabajo técnico, lo ejecuta y guarda cómo quedó. Es el tema de este curso.</p><p><b>El NMS</b> (<i>Network Management System</i>, sistema de gestión de red) se ocupa de la <b>salud de los equipos</b>: recibe sus <b>alarmas</b> (<i>alarms</i>), los avisos de que algo anda mal, y mide su <b>rendimiento</b> (<i>performance</i>), cuánto tráfico pasa, cuánta luz llega, cuántos errores hay. El NMS sabe que un puerto PON perdió la señal a las 3:12, pero no sabe, por sí solo, que de ese puerto cuelgan Carmen y unos veinticinco vecinos más. Lo estudia a fondo el curso <a href="https://aaramirez.github.io/nms/temario.html" target="_blank" rel="noopener">NMS: la gestión de red</a>.</p><p>Una forma rápida de distinguirlos es mirar de qué habla cada uno:</p><div class="tbl"><table><thead><tr><th>Pregunta</th><th>Quién la responde</th><th>Por qué</th></tr></thead><tbody><tr><td>¿Cuánto paga Carmen y cuándo vence su factura?</td><td>BSS</td><td>Es dinero y contrato</td></tr><tr><td>¿Hay un puerto libre cerca de su casa?</td><td>OSS</td><td>Es un recurso de la red</td></tr><tr><td>¿Qué técnico va el jueves y a qué hora?</td><td>OSS</td><td>Es trabajo de campo dentro de la orden</td></tr><tr><td>¿En qué puerto, con qué VLAN y con qué IP quedó?</td><td>OSS</td><td>Es el inventario del servicio</td></tr><tr><td>¿Por qué el puerto PON de Carmen da alarma de pérdida de señal?</td><td>NMS</td><td>Es la salud de un equipo</td></tr><tr><td>¿A qué clientes empresa afecta esa alarma y qué se les prometió?</td><td>OSS, con datos del NMS</td><td>Es el servicio visto por el cliente</td></tr><tr><td>¿Puede Carmen subir su plan a 1.000 megas?</td><td>BSS pregunta, OSS responde</td><td>El producto es del BSS; si la red puede darlo, lo dice el OSS</td></tr></tbody></table></div><p>Las fronteras no siempre son nítidas, y cada operador las dibuja un poco distinto. Muchos productos del mercado mezclan funciones: hay plataformas para proveedores de Internet pequeños que juntan en una sola pantalla el CRM, la facturación, un inventario sencillo y la activación. Lo que no cambia es la regla de fondo: <b>cada dato tiene un solo dueño</b>, al que los demás le preguntan. El precio es del BSS; el puerto, del OSS; la alarma, del NMS. A ese dueño se le llama <b>fuente de verdad</b> (<i>source of truth</i>), y el capítulo 4 vuelve sobre él.</p><p>Pruébalo con veinte tareas reales de un operador. Algunas son fáciles; otras tienen un pie en dos sistemas, y la explicación dice por qué quedan de un lado.</p></div><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿OSS, BSS o NMS?</h3></div><p class="hint">Lee cada tarea y elige qué sistema la hace. Después de cada respuesta verás por qué, y qué le pide ese sistema a los otros dos. Al final, mira cuántas tareas cayeron en cada familia: el OSS es el que más tiene, porque es el que hace el trabajo intermedio.</p><style>
+[id="01-lab-2"] svg{min-width:480px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="01-lab-2"] .o1b-tarea{border:1.5px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:.6rem 0;background:var(--paper)}
+[id="01-lab-2"] .o1b-tarea b{display:block;font-size:1.05rem;color:var(--ink)}
+[id="01-lab-2"] .o1b-tarea small{color:var(--muted)}
+[id="01-lab-2"] .o1b-col{stroke-width:1.5}
+[id="01-lab-2"] .o1b-col.bss{fill:var(--d-sis-s);stroke:var(--d-sis)}
+[id="01-lab-2"] .o1b-col.oss{fill:var(--c-tra-s);stroke:var(--c-tra)}
+[id="01-lab-2"] .o1b-col.nms{fill:var(--c-enl-s);stroke:var(--c-enl)}
+[id="01-lab-2"] .o1b-tt{fill:var(--ink);font-size:14px;font-weight:700}
+[id="01-lab-2"] .o1b-ts{fill:var(--muted);font-size:12px}
+[id="01-lab-2"] .o1b-ok{fill:var(--good)}
+[id="01-lab-2"] .o1b-mal{fill:var(--warm)}
+[id="01-lab-2"] .o1b-num{fill:var(--card);font:700 12px var(--f-mono)}
+[id="01-lab-2"] .o1b-fila{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0}
+</style>
+<p class="hint" id="o1b-prog">Tarea 1 de 20</p>
+<div class="o1b-tarea" id="o1b-tarea" aria-live="polite"></div>
+<div class="btns" role="group" aria-label="¿Qué sistema hace esta tarea?">
+  <button type="button" data-r="BSS">BSS · cliente y dinero</button>
+  <button type="button" data-r="OSS">OSS · servicio y recursos</button>
+  <button type="button" data-r="NMS">NMS · salud de los equipos</button>
+</div>
+<div class="o1b-fila">
+  <button type="button" id="o1b-sig" class="primary" disabled>Siguiente tarea ▶</button>
+  <button type="button" id="o1b-ini">Empezar de nuevo</button>
+</div>
+<div class="readout texto" id="o1b-out" aria-live="polite"></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o1b-svg" viewBox="0 0 600 300" role="img" aria-label="Tres columnas, BSS, OSS y NMS, que se llenan con las tareas ya clasificadas: un cuadro verde si acertaste y naranja si no"></svg></div></div></section>
+<section><h2>Cumplimiento y aseguramiento</h2><div class="prose"><p>El trabajo del OSS se divide en dos grandes momentos, con nombres que vienen del mapa de procesos de la industria.</p><p><b>Cumplimiento</b> (<i>fulfillment</i>) es todo lo que pasa desde que el cliente compra hasta que el servicio funciona: factibilidad, reserva, orden, instalación, activación y confirmación. Es el camino del pedido de Carmen, del martes a las ocho de la noche al jueves a las 11:05. También es cumplimiento cada cambio posterior: subir de plan, mudarse, agregar una línea, darse de baja. Toda vez que el servicio tiene que quedar distinto de como estaba, hay una orden de cumplimiento.</p><p><b>Aseguramiento</b> (<i>assurance</i>) es todo lo que pasa después, para que el servicio siga funcionando y cumpla lo prometido: detectar que algo falló, saber a qué clientes afecta, avisar, reparar y medir la calidad. Aquí el OSS trabaja de la mano del NMS. El NMS ve al equipo («el puerto 0/5/3 perdió la señal»); el OSS traduce eso al lenguaje del cliente («se cayó el Internet de 25 clientes residenciales y de una farmacia con un acuerdo de atención en cuatro horas»).</p><p>El tercer momento de la operación diaria, la <b>facturación</b> (<i>billing</i>), es del BSS. Pero depende de los otros dos: se empieza a cobrar cuando el cumplimiento confirma que el servicio está activo, y se descuenta o se compensa cuando el aseguramiento registra que estuvo caído.</p></div><figure class="fig fig-esquema" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 310" style="min-width:720px" role="img" aria-label="Cumplimiento y aseguramiento en la vida de un servicio: a la izquierda, el cumplimiento en horas o días con seis pasos, factibilidad, reserva, orden, visita, activación y confirmación; en el medio, una bandera marca el servicio activo, cuando el BSS empieza a cobrar; a la derecha, el aseguramiento durante años, un lazo de detectar, ubicar el impacto, reparar y verificar; arriba, nuevas órdenes de cumplimiento durante la vida del servicio: cambio de plan, mudanza y baja">
+  <defs>
+    <marker id="o13-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+    <marker id="o13-fl-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="o13-fl-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+
+  
+  <rect x="14" y="60" width="320" height="190" rx="12" class="c-tra"/>
+  <text x="30" y="84" class="t t-b k-tra" style="font-size:12px;letter-spacing:.06em">CUMPLIMIENTO</text>
+  <text x="30" y="102" class="t t-m" style="font-size:12px">horas o días</text>
+  <g style="font-size:12px">
+    <rect x="28" y="118" width="96" height="34" rx="7" class="caja"/><text x="76" y="140" text-anchor="middle" class="t" style="font-size:12px">1 factibilidad</text>
+    <rect x="128" y="118" width="96" height="34" rx="7" class="caja"/><text x="176" y="140" text-anchor="middle" class="t" style="font-size:12px">2 reserva</text>
+    <rect x="228" y="118" width="96" height="34" rx="7" class="caja"/><text x="276" y="140" text-anchor="middle" class="t" style="font-size:12px">3 orden</text>
+    <rect x="28" y="170" width="96" height="34" rx="7" class="caja"/><text x="76" y="192" text-anchor="middle" class="t" style="font-size:12px">4 visita</text>
+    <rect x="128" y="170" width="96" height="34" rx="7" class="caja"/><text x="176" y="192" text-anchor="middle" class="t" style="font-size:12px">5 activación</text>
+    <rect x="228" y="170" width="96" height="34" rx="7" class="caja"/><text x="276" y="192" text-anchor="middle" class="t" style="font-size:12px">6 confirmación</text>
+  </g>
+  <text x="30" y="234" class="t t-m" style="font-size:12px">también: cada cambio del servicio</text>
+
+  
+  <line x1="362" y1="52" x2="362" y2="270" class="ln s-enl" style="stroke-width:2.6"/>
+  <path d="M362 52h70l-10 12 10 12h-70z" class="c-enl"/>
+  <text x="368" y="69" class="t t-b k-enl" style="font-size:12px">ACTIVO</text>
+  <text x="362" y="292" text-anchor="middle" class="t t-b" style="font-size:12px">el BSS empieza a cobrar</text>
+
+  
+  <rect x="446" y="60" width="440" height="190" rx="12" class="c-enl"/>
+  <text x="462" y="84" class="t t-b k-enl" style="font-size:12px;letter-spacing:.06em">ASEGURAMIENTO</text>
+  <text x="462" y="102" class="t t-m" style="font-size:12px">años</text>
+  <rect x="606" y="108" width="120" height="30" rx="7" class="caja"/><text x="666" y="128" text-anchor="middle" class="t" style="font-size:12px">detectar</text>
+  <rect x="752" y="150" width="124" height="30" rx="7" class="caja"/><text x="814" y="170" text-anchor="middle" class="t" style="font-size:12px">ubicar el impacto</text>
+  <rect x="606" y="206" width="120" height="30" rx="7" class="caja"/><text x="666" y="226" text-anchor="middle" class="t" style="font-size:12px">reparar</text>
+  <rect x="462" y="150" width="120" height="30" rx="7" class="caja"/><text x="522" y="170" text-anchor="middle" class="t" style="font-size:12px">verificar</text>
+  <path d="M726 123Q808 123 812 146" class="ln s-enl" style="stroke-width:2" marker-end="url(#o13-fl)"/>
+  <path d="M812 180Q808 221 730 221" class="ln s-enl" style="stroke-width:2" marker-end="url(#o13-fl)"/>
+  <path d="M606 221Q528 221 524 184" class="ln s-enl" style="stroke-width:2" marker-end="url(#o13-fl)"/>
+  <path d="M524 150Q528 123 602 123" class="ln s-enl" style="stroke-width:2" marker-end="url(#o13-fl)"/>
+
+  
+  <rect x="470" y="12" width="124" height="30" rx="7" class="c-tra"/><text x="532" y="32" text-anchor="middle" class="t" style="font-size:12px">cambio de plan</text>
+  <rect x="640" y="12" width="100" height="30" rx="7" class="c-tra"/><text x="690" y="32" text-anchor="middle" class="t" style="font-size:12px">mudanza</text>
+  <rect x="790" y="12" width="80" height="30" rx="7" class="c-tra"/><text x="830" y="32" text-anchor="middle" class="t" style="font-size:12px">baja</text>
+
+  
+  <line x1="14" y1="270" x2="884" y2="270" class="ln" style="stroke-width:1.6" marker-end="url(#o13-fl-m)"/>
+  <text x="884" y="292" text-anchor="end" class="t t-m" style="font-size:12px">tiempo</text>
+  <text x="14" y="292" class="t t-m" style="font-size:12px">el cliente compra</text>
+</svg></div><figcaption><b>Cumplimiento y aseguramiento en la vida de un servicio.</b> La línea de tiempo corre de izquierda a derecha. A la izquierda, en violeta, el cumplimiento: del pedido a la activación, en horas o días, con sus pasos en orden. En el medio, una bandera verde marca el momento en que el servicio queda activo y el BSS empieza a cobrar. A la derecha, el aseguramiento, que dura años: un lazo que se repite de detectar, ubicar el impacto, reparar y verificar. Encima del aseguramiento, más órdenes de cumplimiento que aparecen de vez en cuando (cambio de plan, mudanza, baja), porque el servicio cambia durante su vida.</figcaption></figure><div class="prose"><p>Cada momento tiene sus números, y las áreas los miran con atención. En el cumplimiento importan el <b>tiempo de instalación</b> (cuántos días pasan entre la venta y el servicio activo), el porcentaje de <b>instalaciones al primer intento</b> (<i>first-time right</i>) y cuántas órdenes se traban por el camino y necesitan que una persona las rescate. En el aseguramiento importan cuántas fallas hay, cuánto tarda en volver el servicio y cuántas veces se cumplió lo prometido a los clientes empresa. Los capítulos 6, 9 y 10 vuelven sobre cada uno.</p></div></section>
+<section><h2>Las piezas del OSS</h2><div class="prose"><p>Dentro del OSS hay varias piezas, cada una con un trabajo preciso. En un operador grande cada pieza puede ser un producto distinto; en uno pequeño, varias viven en el mismo sistema. Conviene conocerlas por separado porque, aunque se junten, el trabajo es el mismo.</p><p><b>El catálogo de servicios</b> (<i>service catalog</i>) es el recetario técnico. Para cada producto que vende el BSS dice qué servicios hacen falta y qué recursos usa cada servicio: «Hogar 500 + Voz» necesita un servicio de Internet y uno de telefonía; el de Internet necesita un acceso óptico, un perfil de velocidad y una sesión de banda ancha. El capítulo 2 lo abre completo.</p><p><b>El inventario</b> (<i>inventory</i>) es la memoria. Tiene tres partes: el <b>inventario físico</b> (<i>physical inventory</i>), lo que se puede tocar, como centrales, racks, equipos, tarjetas, puertos, cajas y equipos de cliente (capítulo 3); el <b>inventario lógico</b> (<i>logical inventory</i>), lo que se configura, como VLAN, direcciones IP, perfiles y números de teléfono (capítulo 4), y el <b>inventario de servicios</b> (<i>service inventory</i>), que amarra cada servicio de cada cliente con los recursos que usa.</p><p><b>El gestor de órdenes</b> (<i>service order management</i>) recibe el pedido del BSS, lo parte en tareas con dependencias («no se puede activar la ONT antes de instalarla»), sigue en qué paso está cada una y avisa al BSS de cada <b>hito</b> (<i>milestone</i>), como «agendado», «instalado» o «activo». Cuando una orden se traba, la manda a una bandeja para que una persona la resuelva. Lo trata el capítulo 6.</p><p><b>El orquestador</b> (<i>orchestrator</i>) es el director que ejecuta el plan: llama a cada sistema en orden, reintenta lo que falla por un problema pasajero y, si un paso falla de verdad, deshace los anteriores para no dejar el servicio a medias. El capítulo 7 lo estudia a fondo.</p><p><b>La activación</b> (<i>activation</i>) es la pieza que finalmente le habla a los equipos. Recibe una orden genérica («dar de alta la ONT con tal serie en tal puerto, con el perfil de 500 megas») y la traduce a los comandos de cada fabricante. Sus destinos en un alta de fibra son tres: la OLT, donde se da de alta la ONT; el <b>RADIUS</b> (<i>Remote Authentication Dial-In User Service</i>, servicio de autenticación remota de usuarios), que autoriza la conexión del cliente ante el <b>BNG</b> (<i>Broadband Network Gateway</i>, puerta de enlace de banda ancha); y el <b>ACS</b> (<i>Auto Configuration Server</i>, servidor de autoconfiguración), que configura a distancia el equipo de la casa. El capítulo 8 la abre.</p><p><b>La fuerza de trabajo en campo</b> (<i>workforce management</i>) agenda la visita con el cliente, elige la cuadrilla, arma las rutas y recibe de vuelta lo que el técnico hizo: el número de serie del equipo instalado, la luz medida, el puerto usado y las fotos. Es el capítulo 9.</p><p>Y una pieza más, que trabaja después del alta: <b>la gestión de servicio</b> (<i>service management</i>), que une las alarmas del NMS con el inventario de servicios para responder a quién afecta una falla y si se cumple lo prometido (capítulo 10).</p></div><figure class="fig fig-arquitectura" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 940 516" style="min-width:740px" role="img" aria-label="Las piezas del OSS: el gestor de órdenes recibe el pedido del BSS y le devuelve los hitos; consulta la receta en el catálogo de servicios y reserva y registra en el inventario; pasa el plan de tareas al orquestador, que manda configurar a la activación, la cual envía los comandos de cada marca a la OLT, el RADIUS y el ACS, y manda la visita a la fuerza de campo, que agenda a la cuadrilla en la casa; a la derecha, la gestión de servicio recibe las alarmas del NMS y pregunta al inventario a quién afectan">
+  <defs>
+    <marker id="o14-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="o14-fl-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+    <marker id="o14-fl-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+  </defs>
+
+  <rect x="360" y="14" width="220" height="46" rx="9" class="d-sis"/><text x="470" y="42" text-anchor="middle" class="t t-b">BSS · pedido comercial</text>
+
+  <rect x="30" y="120" width="220" height="56" rx="10" class="caja"/><text x="140" y="143" text-anchor="middle" class="t t-b">Catálogo de servicios</text><text x="140" y="162" text-anchor="middle" class="t t-m" style="font-size:12px">las recetas · cap. 2</text>
+  <rect x="360" y="120" width="220" height="56" rx="10" class="c-tra" style="stroke-width:2.4"/><text x="470" y="143" text-anchor="middle" class="t t-b">Gestor de órdenes</text><text x="470" y="162" text-anchor="middle" class="t" style="font-size:12px">parte y sigue · cap. 6</text>
+  <rect x="690" y="120" width="220" height="56" rx="10" class="caja"/><text x="800" y="143" text-anchor="middle" class="t t-b">Inventario</text><text x="800" y="162" text-anchor="middle" class="t t-m" style="font-size:12px">físico, lógico, servicios · 3 a 5</text>
+
+  <rect x="360" y="240" width="220" height="56" rx="10" class="caja"/><text x="470" y="263" text-anchor="middle" class="t t-b">Orquestador</text><text x="470" y="282" text-anchor="middle" class="t t-m" style="font-size:12px">ejecuta y deshace · cap. 7</text>
+  <rect x="690" y="240" width="220" height="56" rx="10" class="caja"/><text x="800" y="263" text-anchor="middle" class="t t-b">Gestión de servicio</text><text x="800" y="282" text-anchor="middle" class="t t-m" style="font-size:12px">impacto y acuerdos · cap. 10</text>
+
+  <rect x="180" y="360" width="220" height="56" rx="10" class="caja"/><text x="290" y="383" text-anchor="middle" class="t t-b">Activación</text><text x="290" y="402" text-anchor="middle" class="t t-m" style="font-size:12px">adaptadores · cap. 8</text>
+  <rect x="520" y="360" width="220" height="56" rx="10" class="caja"/><text x="630" y="383" text-anchor="middle" class="t t-b">Fuerza de campo</text><text x="630" y="402" text-anchor="middle" class="t t-m" style="font-size:12px">agenda y rutas · cap. 9</text>
+  <rect x="780" y="360" width="130" height="56" rx="10" class="c-enl"/><text x="845" y="383" text-anchor="middle" class="t t-b">NMS</text><text x="845" y="402" text-anchor="middle" class="t" style="font-size:12px">alarmas</text>
+
+  <rect x="180" y="454" width="220" height="50" rx="10" class="d-oper"/><text x="290" y="484" text-anchor="middle" class="t t-b">OLT · RADIUS · ACS</text>
+  <rect x="520" y="454" width="220" height="50" rx="10" class="d-casa"/><text x="630" y="484" text-anchor="middle" class="t t-b">Cuadrilla en la casa</text>
+
+  
+  <line x1="440" y1="60" x2="440" y2="116" class="ln" style="stroke-width:2.2;stroke:var(--d-sis)" marker-end="url(#o14-fl-b)"/>
+  <text x="432" y="94" text-anchor="end" class="t" style="font-size:12px">pedido de servicio</text>
+  <line x1="500" y1="120" x2="500" y2="64" class="ln ln-d" style="stroke-width:2.2;stroke:var(--d-sis)" marker-end="url(#o14-fl-b)"/>
+  <text x="508" y="94" class="t" style="font-size:12px">hitos y cierre</text>
+
+  
+  <line x1="256" y1="148" x2="354" y2="148" class="ln s-tra" style="stroke-width:2" marker-start="url(#o14-fl)" marker-end="url(#o14-fl)"/>
+  <text x="305" y="138" text-anchor="middle" class="t" style="font-size:12px">receta</text>
+  <line x1="586" y1="148" x2="684" y2="148" class="ln s-tra" style="stroke-width:2" marker-start="url(#o14-fl)" marker-end="url(#o14-fl)"/>
+  <text x="635" y="138" text-anchor="middle" class="t" style="font-size:12px">reservar</text>
+  <text x="635" y="168" text-anchor="middle" class="t" style="font-size:12px">registrar</text>
+
+  
+  <line x1="470" y1="176" x2="470" y2="236" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o14-fl)"/>
+  <text x="478" y="212" class="t" style="font-size:12px">plan de tareas</text>
+  <path d="M420 296C420 330 290 324 290 356" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o14-fl)"/>
+  <text x="340" y="326" text-anchor="end" class="t" style="font-size:12px">configurar</text>
+  <path d="M520 296C520 330 630 324 630 356" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o14-fl)"/>
+  <text x="588" y="326" class="t" style="font-size:12px">visita</text>
+
+  <line x1="290" y1="416" x2="290" y2="450" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o14-fl)"/>
+  <text x="298" y="438" class="t" style="font-size:12px">comandos de cada marca</text>
+  <line x1="630" y1="416" x2="630" y2="450" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o14-fl)"/>
+  <text x="638" y="438" class="t" style="font-size:12px">agenda y ruta</text>
+
+  
+  <line x1="845" y1="360" x2="845" y2="300" class="ln s-enl ln-d" style="stroke-width:2.2" marker-end="url(#o14-fl-n)"/>
+  <text x="853" y="336" class="t k-enl" style="font-size:12px">fallas</text>
+  <line x1="760" y1="240" x2="760" y2="180" class="ln s-tra" style="stroke-width:2" marker-start="url(#o14-fl)" marker-end="url(#o14-fl)"/>
+  <text x="768" y="214" class="t" style="font-size:12px">¿a quién afecta?</text>
+</svg></div><figcaption><b>Las piezas del OSS y cómo se hablan.</b> En el centro, el gestor de órdenes, que recibe el pedido del BSS (arriba). A su izquierda, el catálogo de servicios, que le dice cómo descomponer el pedido; a su derecha, el inventario, que le dice qué hay libre y guarda cómo quedó. Debajo, el orquestador ejecuta el plan con dos brazos: la activación, que baja a los equipos de la red (OLT, RADIUS y ACS), y la fuerza de campo, que manda a la cuadrilla a la casa. A la derecha, la gestión de servicio cruza las alarmas que llegan del NMS con el inventario. Cada flecha lleva lo que viaja por ella.</figcaption></figure><div class="prose"><p>Con las piezas a la vista, el alta de Carmen se puede contar en diez mensajes. En la figura, el tiempo corre hacia abajo.</p></div><figure class="fig fig-flujo" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 1000 610" style="min-width:820px" role="img" aria-label="Flujo del alta de Carmen en diez mensajes entre seis participantes: el BSS manda la orden de servicio al gestor de órdenes, que la acepta; el gestor pide al inventario un puerto y lo recibe apartado; el gestor pide la visita a la fuerza de campo, que devuelve la serie de la ONT y la luz medida; la activación configura la OLT, el RADIUS y el ACS, y la red confirma que el servicio funciona; el gestor registra en el inventario cómo quedó y avisa al BSS que la orden está completa">
+  <defs>
+    <marker id="o12-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="o12-fl-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-oper)"/></marker>
+    <marker id="o12-fl-bss" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+  </defs>
+
+  
+  <rect x="12" y="14" width="126" height="50" rx="9" class="d-sis"/><text x="75" y="44" text-anchor="middle" class="t t-b">BSS</text>
+  <rect x="157" y="14" width="126" height="50" rx="9" class="c-tra"/><text x="220" y="36" text-anchor="middle" class="t t-b">Gestor</text><text x="220" y="54" text-anchor="middle" class="t t-b">de órdenes</text>
+  <rect x="302" y="14" width="126" height="50" rx="9" class="c-tra"/><text x="365" y="44" text-anchor="middle" class="t t-b">Inventario</text>
+  <rect x="447" y="14" width="126" height="50" rx="9" class="c-tra"/><text x="510" y="36" text-anchor="middle" class="t t-b">Fuerza</text><text x="510" y="54" text-anchor="middle" class="t t-b">de campo</text>
+  <rect x="592" y="14" width="126" height="50" rx="9" class="c-tra"/><text x="655" y="44" text-anchor="middle" class="t t-b">Activación</text>
+  <rect x="737" y="14" width="126" height="50" rx="9" class="d-oper"/><text x="800" y="36" text-anchor="middle" class="t t-b">Red</text><text x="800" y="54" text-anchor="middle" class="t t-m" style="font-size:12px">OLT, RADIUS, ACS</text>
+  <g class="vida"><line x1="75" y1="64" x2="75" y2="590"/><line x1="220" y1="64" x2="220" y2="590"/><line x1="365" y1="64" x2="365" y2="590"/><line x1="510" y1="64" x2="510" y2="590"/><line x1="655" y1="64" x2="655" y2="590"/><line x1="800" y1="64" x2="800" y2="590"/></g>
+
+  
+  <line x1="75" y1="118" x2="216" y2="118" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o12-fl)"/>
+  <text x="84" y="110" class="t" style="font-size:12px">① orden de servicio</text>
+  <line x1="220" y1="156" x2="79" y2="156" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o12-fl)"/>
+  <text x="84" y="148" class="t" style="font-size:12px">② «recibida»</text>
+
+  
+  <line x1="220" y1="212" x2="361" y2="212" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o12-fl)"/>
+  <text x="229" y="204" class="t" style="font-size:12px">③ ¿puerto libre?</text>
+  <line x1="365" y1="252" x2="224" y2="252" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o12-fl)"/>
+  <text x="229" y="244" class="t" style="font-size:12px">④ NAP-ACA-14, puerto 6</text>
+
+  
+  <line x1="220" y1="308" x2="506" y2="308" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o12-fl)"/>
+  <text x="229" y="300" class="t" style="font-size:12px">⑤ visita: jueves de 9 a 12</text>
+  <line x1="510" y1="348" x2="224" y2="348" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o12-fl)"/>
+  <text x="229" y="340" class="t" style="font-size:12px">⑥ serie de la ONT y luz medida</text>
+
+  
+  <line x1="220" y1="398" x2="651" y2="398" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#o12-fl)"/>
+  <text x="229" y="390" class="t t-m" style="font-size:12px">el orquestador da la orden</text>
+  <line x1="655" y1="432" x2="796" y2="432" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o12-fl)"/>
+  <text x="664" y="424" class="t" style="font-size:12px">⑦ alta en los tres</text>
+  <line x1="800" y1="468" x2="659" y2="468" class="ln ln-d" style="stroke-width:2;stroke:var(--d-oper)" marker-end="url(#o12-fl-red)"/>
+  <text x="664" y="460" class="t" style="font-size:12px">⑧ en línea y navega</text>
+
+  
+  <line x1="220" y1="520" x2="361" y2="520" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o12-fl)"/>
+  <text x="229" y="512" class="t" style="font-size:12px">⑨ así quedó</text>
+  <line x1="220" y1="560" x2="79" y2="560" class="ln ln-d" style="stroke-width:2.4;stroke:var(--d-sis)" marker-end="url(#o12-fl-bss)"/>
+  <text x="84" y="552" class="t" style="font-size:12px">⑩ «completa»</text>
+
+  
+  <g>
+    <path d="M884 100v70" class="ln s-tra" style="stroke-width:3"/><text x="894" y="126" class="t t-b k-tra" style="font-size:12px">PEDIDO</text><text x="894" y="144" class="t t-m" style="font-size:12px">segundos</text>
+    <path d="M884 194v70" class="ln s-tra" style="stroke-width:3"/><text x="894" y="220" class="t t-b k-tra" style="font-size:12px">RESERVA</text><text x="894" y="238" class="t t-m" style="font-size:12px">segundos</text>
+    <path d="M884 290v70" class="ln s-tra" style="stroke-width:3"/><text x="894" y="316" class="t t-b k-tra" style="font-size:12px">VISITA</text><text x="894" y="334" class="t t-m" style="font-size:12px">uno a tres días</text>
+    <path d="M884 384v96" class="ln s-tra" style="stroke-width:3"/><text x="894" y="422" class="t t-b k-tra" style="font-size:12px">ACTIVACIÓN</text><text x="894" y="440" class="t t-m" style="font-size:12px">un minuto</text>
+    <path d="M884 504v70" class="ln s-tra" style="stroke-width:3"/><text x="894" y="530" class="t t-b k-tra" style="font-size:12px">CIERRE</text><text x="894" y="548" class="t t-m" style="font-size:12px">segundos</text>
+  </g>
+</svg></div><figcaption><b>El alta de Carmen, mensaje por mensaje.</b> Seis participantes: el BSS, el gestor de órdenes, el inventario, la fuerza de campo, la activación y la red. En la fase de pedido (① y ②), el BSS manda la orden de servicio y el gestor la acepta. En la de reserva (③ y ④), el gestor pide al inventario un puerto y lo recibe apartado. En la de visita (⑤ y ⑥), la fuerza de campo agenda al técnico y, al cerrar en la casa, devuelve la serie de la ONT y la luz medida. En la de activación (⑦ y ⑧), la activación configura la OLT, el RADIUS y el ACS, y la red confirma que el servicio funciona. En la de cierre (⑨ y ⑩), el inventario registra cómo quedó y el gestor avisa al BSS que la orden está completa. A la derecha, cuánto suele tardar cada fase: segundos, salvo la visita, que se mide en días.</figcaption></figure><div class="prose"><p>En la práctica hay más pasos, y algunos ocurren en paralelo, pero el orden de fondo es este: <b>primero se reserva, después se instala, después se activa, al final se confirma y se registra.</b> Síguelo tú, sistema por sistema.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Sigue el pedido</h3></div><p class="hint">Avanza el alta de Carmen mensaje por mensaje y mira qué sistema habla con cuál, qué dato viaja y en qué estado queda la orden. Después elige otro escenario, «El puerto reservado está ocupado» o «La ONT no aparece en la OLT», y mira dónde se traba el pedido y quién tiene que rescatarlo.</p><style>
+[id="01-lab-1"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="01-lab-1"] .o1a-n rect{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+[id="01-lab-1"] .o1a-n text{fill:var(--ink);font-size:13px;font-weight:600}
+[id="01-lab-1"] .o1a-n .sub{fill:var(--muted);font-size:12px;font-weight:500}
+[id="01-lab-1"] .o1a-n.bss rect{fill:var(--d-sis-s);stroke:var(--d-sis)}
+[id="01-lab-1"] .o1a-n.oss rect{fill:var(--c-tra-s);stroke:var(--c-tra)}
+[id="01-lab-1"] .o1a-n.red rect{fill:var(--d-oper-s);stroke:var(--d-oper)}
+[id="01-lab-1"] .o1a-n.casa rect{fill:var(--d-casa-s);stroke:var(--d-casa)}
+[id="01-lab-1"] .o1a-n.vis rect{stroke-width:2.2}
+[id="01-lab-1"] .o1a-n.act rect{stroke:var(--accent);stroke-width:3.5}
+[id="01-lab-1"] .o1a-n.err rect{stroke:var(--warm);stroke-width:3.5}
+[id="01-lab-1"] .o1a-fl{stroke:var(--accent);stroke-width:3;fill:none}
+[id="01-lab-1"] .o1a-fl.err{stroke:var(--warm)}
+[id="01-lab-1"] .o1a-pt{fill:var(--accent)}
+[id="01-lab-1"] .o1a-pt.err{fill:var(--warm)}
+[id="01-lab-1"] .o1a-lb{fill:var(--ink);font:700 12px var(--f-display);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+[id="01-lab-1"] .o1a-barra{height:10px;border-radius:5px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+[id="01-lab-1"] .o1a-barra i{display:block;height:100%;background:var(--accent);transition:width .3s ease}
+[id="01-lab-1"] .o1a-estado{display:inline-block;font:700 .78rem var(--f-mono);padding:2px 8px;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
+[id="01-lab-1"] .o1a-estado.err{background:var(--warm-soft);color:var(--warm)}
+[id="01-lab-1"] .o1a-estado.ok{background:var(--good-soft);color:var(--good)}
+@media (prefers-reduced-motion: reduce){[id="01-lab-1"] .o1a-barra i{transition:none}}
+</style>
+<div class="opciones">
+  <label>Escenario
+    <select id="o1a-esc">
+      <option value="ok">Todo sale bien</option>
+      <option value="ocupado">El puerto reservado está ocupado en la calle</option>
+      <option value="noont">La ONT no aparece en la OLT</option>
+    </select></label>
+</div>
+<div class="btns">
+  <button type="button" id="o1a-ant">◀ Anterior</button>
+  <button type="button" id="o1a-sig" class="primary">Siguiente mensaje ▶</button>
+  <button type="button" id="o1a-ini">Volver al principio</button>
+</div>
+<div class="o1a-barra" aria-hidden="true"><i id="o1a-bar"></i></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o1a-svg" viewBox="0 0 640 430" role="img" aria-label="Mapa de los sistemas que participan en el alta, con el mensaje actual marcado como una flecha entre dos de ellos"></svg></div>
+<div class="readout texto" id="o1a-out" aria-live="polite"></div></div></section>
+<section><h2>TM Forum en una línea y las APIs del OSS</h2><div class="prose"><p>Como todos los operadores del mundo resuelven problemas parecidos, la industria se organizó para escribir mapas y contratos comunes. Lo hace el <b>TM Forum</b>, una asociación internacional de operadores y proveedores que publica un mapa de procesos (<b>eTOM</b>, <i>enhanced Telecom Operations Map</i>), un modelo de datos (<b>SID</b>, <i>Shared Information/Data model</i>) y un catálogo de <b>APIs abiertas</b> (<i>Open APIs</i>). El marco completo se estudia en el curso <a href="https://aaramirez.github.io/bss/temario.html" target="_blank" rel="noopener">BSS</a>; aquí basta con lo que el OSS usa todos los días: sus APIs.</p><p>Una <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación de aplicaciones) es la puerta por la que un programa le pide algo a otro, con reglas fijas sobre qué se pide y qué se contesta. Las del TM Forum funcionan sobre <b>HTTP</b> (<i>Hypertext Transfer Protocol</i>, protocolo de transferencia de hipertexto), el mismo de la web, y llevan los datos en <b>JSON</b> (<i>JavaScript Object Notation</i>, notación de objetos de JavaScript), un formato de texto con campos con nombre. Cada una tiene un número que la identifica, y un proveedor que dice «cumplo la TMF641» promete que su sistema recibe pedidos con esa forma exacta. Estas son las que importan en este curso:</p><div class="tbl"><table><thead><tr><th>API</th><th>Nombre en inglés</th><th>Qué hace</th><th>Quién la llama</th></tr></thead><tbody><tr><td>TMF645</td><td>Service Qualification</td><td>Pregunta si un servicio se puede dar en una dirección</td><td>El BSS, antes de vender</td></tr><tr><td>TMF641</td><td>Service Ordering</td><td>Pide crear, cambiar o dar de baja un servicio</td><td>El BSS al OSS</td></tr><tr><td>TMF633</td><td>Service Catalog</td><td>Publica las recetas de los servicios</td><td>El gestor de órdenes</td></tr><tr><td>TMF638</td><td>Service Inventory</td><td>Consulta qué servicios tiene cada cliente</td><td>Atención, el BSS, la gestión de servicio</td></tr><tr><td>TMF652</td><td>Resource Ordering</td><td>Pide reservar o asignar un recurso</td><td>El gestor de órdenes al inventario</td></tr><tr><td>TMF639</td><td>Resource Inventory</td><td>Consulta qué recursos hay y quién los usa</td><td>Casi todos</td></tr><tr><td>TMF640 y TMF702</td><td>Service Activation, Resource Activation</td><td>Ordenan configurar un servicio o un recurso en la red</td><td>El orquestador a la activación</td></tr><tr><td>TMF646 y TMF697</td><td>Appointment, Work Order</td><td>Agendan la cita y piden el trabajo de campo</td><td>El gestor de órdenes a la fuerza de campo</td></tr></tbody></table></div><p>Así se ve, resumido, el pedido que el BSS de Fibra Ejemplo manda al OSS para Carmen. No hace falta leerlo entero: fíjate en que pide <b>servicios</b>, no productos ni puertos, y en la acción <code>add</code> (agregar) de cada uno.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">POST /serviceOrdering/v4/serviceOrder</span>
+<span class="ln">{</span>
+<span class="ln">  "externalId": "PC-48213",</span>
+<span class="ln">  "requestedCompletionDate": "2026-12-03T12:00:00-04:00",</span>
+<span class="ln">  "serviceOrderItem": [</span>
+<span class="ln">    {</span>
+<span class="ln">      "id": "1",</span>
+<span class="ln">      "action": "add",</span>
+<span class="ln">      "service": {</span>
+<span class="ln">        "serviceSpecification": { "id": "CFS-INTERNET-RES", "version": "3" },</span>
+<span class="ln">        "serviceCharacteristic": [</span>
+<span class="ln">          { "name": "velocidadBajada", "value": "500 Mbps" },</span>
+<span class="ln">          { "name": "velocidadSubida", "value": "250 Mbps" }</span>
+<span class="ln">        ],</span>
+<span class="ln">        "place": [ { "role": "instalacion", "id": "DIR-ACA-14-214" } ]</span>
+<span class="ln">      }</span>
+<span class="ln">    },</span>
+<span class="ln">    {</span>
+<span class="ln">      "id": "2",</span>
+<span class="ln">      "action": "add",</span>
+<span class="ln">      "service": { "serviceSpecification": { "id": "CFS-VOZ-RES", "version": "2" } }</span>
+<span class="ln">    }</span>
+<span class="ln">  ]</span>
+<span class="ln">}</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 24 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El OSS contesta con la misma orden y un campo <code>state</code> (estado) en <code>acknowledged</code> («recibida»). A partir de ahí, cada vez que la orden cambia de estado (<code>inProgress</code>, en curso; <code>completed</code>, completa; <code>failed</code>, fallida), el OSS se lo avisa al BSS con un <b>evento</b> (<i>event</i>), un mensaje corto que dice «esto cambió». Así la página de Carmen puede mostrar «Tu instalación está agendada» sin que nadie lo escriba a mano.</p></div><figure class="fig fig-esquema" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:720px" role="img" aria-label="Las APIs del OSS en tres pisos: del BSS al OSS cruzan la API de factibilidad TMF645 y la de órdenes de servicio TMF641; el BSS también consulta los inventarios con TMF638 y TMF639; dentro del OSS, el gestor de órdenes usa el catálogo de servicios TMF633, las órdenes de recursos TMF652 hacia el inventario y las citas y trabajos de campo TMF646 y TMF697; hacia la red, el orquestador usa las APIs de activación TMF640 y TMF702; debajo, cada equipo habla su propio idioma">
+  <defs>
+    <marker id="o15-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+  </defs>
+
+  <rect x="10" y="10" width="880" height="62" rx="12" class="d-sis"/>
+  <text x="26" y="34" class="t t-b k-sis" style="font-size:12px;letter-spacing:.06em">BSS</text>
+  <text x="26" y="54" class="t t-m" style="font-size:12px">venta, pedido comercial, atención</text>
+
+  <rect x="10" y="112" width="880" height="190" rx="12" class="c-tra"/>
+  <text x="874" y="134" text-anchor="end" class="t t-b k-tra" style="font-size:12px;letter-spacing:.06em">OSS</text>
+  <rect x="110" y="142" width="170" height="44" rx="9" class="caja"/><text x="195" y="169" text-anchor="middle" class="t t-b">Factibilidad</text>
+  <rect x="340" y="142" width="180" height="44" rx="9" class="caja"/><text x="430" y="169" text-anchor="middle" class="t t-b">Gestor de órdenes</text>
+  <rect x="640" y="142" width="230" height="44" rx="9" class="caja"/><text x="755" y="169" text-anchor="middle" class="t t-b">Inventarios</text>
+  <rect x="30" y="236" width="190" height="44" rx="9" class="caja"/><text x="125" y="263" text-anchor="middle" class="t t-b">Catálogo de servicios</text>
+  <rect x="340" y="236" width="180" height="44" rx="9" class="caja"/><text x="430" y="263" text-anchor="middle" class="t t-b">Orquestador</text>
+  <rect x="640" y="236" width="230" height="44" rx="9" class="caja"/><text x="755" y="263" text-anchor="middle" class="t t-b">Fuerza de campo</text>
+
+  <rect x="10" y="342" width="880" height="78" rx="12" class="d-oper"/>
+  <text x="26" y="364" class="t t-b k-oper" style="font-size:12px;letter-spacing:.06em">RED</text>
+  <rect x="200" y="370" width="110" height="38" rx="8" class="caja"/><text x="255" y="394" text-anchor="middle" class="t t-b">OLT</text>
+  <rect x="340" y="370" width="110" height="38" rx="8" class="caja"/><text x="395" y="394" text-anchor="middle" class="t t-b">RADIUS</text>
+  <rect x="480" y="370" width="110" height="38" rx="8" class="caja"/><text x="535" y="394" text-anchor="middle" class="t t-b">ACS</text>
+  <text x="620" y="388" class="t t-m" style="font-size:12px">cada equipo habla</text>
+  <text x="620" y="404" class="t t-m" style="font-size:12px">su propio idioma (cap. 8)</text>
+
+  
+  <line x1="195" y1="72" x2="195" y2="138" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o15-fl)"/>
+  <rect x="203" y="80" width="64" height="22" rx="11" class="caja"/><text x="235" y="96" text-anchor="middle" class="t t-mono t-b" style="font-size:12px">TMF645</text>
+  <line x1="430" y1="72" x2="430" y2="138" class="ln s-tra" style="stroke-width:2.6" marker-end="url(#o15-fl)"/>
+  <rect x="438" y="80" width="64" height="22" rx="11" class="caja"/><text x="470" y="96" text-anchor="middle" class="t t-mono t-b" style="font-size:12px">TMF641</text>
+  <line x1="755" y1="72" x2="755" y2="138" class="ln s-tra ln-d" style="stroke-width:2" marker-start="url(#o15-fl)" marker-end="url(#o15-fl)"/>
+  <rect x="763" y="80" width="120" height="22" rx="11" class="caja"/><text x="823" y="96" text-anchor="middle" class="t t-mono t-b" style="font-size:12px">TMF638 · 639</text>
+
+  
+  <path d="M360 186C360 214 160 206 160 232" class="ln s-tra" style="stroke-width:2" marker-end="url(#o15-fl)"/>
+  <rect x="214" y="196" width="64" height="22" rx="11" class="caja"/><text x="246" y="212" text-anchor="middle" class="t t-mono t-b" style="font-size:12px">TMF633</text>
+  <line x1="520" y1="164" x2="636" y2="164" class="ln s-tra" style="stroke-width:2" marker-end="url(#o15-fl)"/>
+  <rect x="546" y="132" width="64" height="22" rx="11" class="caja"/><text x="578" y="148" text-anchor="middle" class="t t-mono t-b" style="font-size:12px">TMF652</text>
+  <path d="M500 186C500 214 700 206 700 232" class="ln s-tra" style="stroke-width:2" marker-end="url(#o15-fl)"/>
+  <rect x="560" y="196" width="120" height="22" rx="11" class="caja"/><text x="620" y="212" text-anchor="middle" class="t t-mono t-b" style="font-size:12px">TMF646 · 697</text>
+  <line x1="430" y1="186" x2="430" y2="232" class="ln s-tra" style="stroke-width:2" marker-end="url(#o15-fl)"/>
+
+  
+  <line x1="430" y1="280" x2="430" y2="366" class="ln s-tra" style="stroke-width:2.6" marker-end="url(#o15-fl)"/>
+  <rect x="438" y="312" width="120" height="22" rx="11" class="caja"/><text x="498" y="328" text-anchor="middle" class="t t-mono t-b" style="font-size:12px">TMF640 · 702</text>
+</svg></div><figcaption><b>Las APIs del OSS en el mapa.</b> Tres pisos: el BSS arriba, el OSS en el medio y la red abajo. Entre el BSS y el OSS cruzan dos APIs: la de factibilidad (TMF645), que pregunta antes de vender, y la de órdenes de servicio (TMF641), que pide el alta. Dentro del OSS, el gestor de órdenes usa la del catálogo de servicios (TMF633), la de órdenes de recursos (TMF652) y la de citas y trabajos de campo (TMF646 y TMF697). Hacia abajo, el orquestador usa las de activación (TMF640 y TMF702), y al costado, cualquiera consulta los inventarios de servicios y de recursos (TMF638 y TMF639). Las APIs del TM Forum llegan hasta el borde de la red; de ahí para abajo, cada equipo habla su propio idioma (capítulo 8).</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mira por dentro el contrato de una orden de servicio</h3></div><p>El TM Forum publica en GitHub las especificaciones de sus APIs abiertas, gratis y sin registro. Vas a descargar la de órdenes de servicio, TMF641, y leer qué estados puede tener una orden y qué acciones admite. Solo descargas un archivo de texto a tu carpeta actual; no te conectas a ningún sistema de un operador.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -sL -o tmf641.json https://raw.githubusercontent.com/tmforum-apis/TMF641_ServiceOrder/main/TMF641-ServiceOrdering-v4.2.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d = Get-Content tmf641.json -Raw | ConvertFrom-Json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.definitions.ServiceOrderStateType.enum</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.definitions.ServiceOrderItemActionType.enum</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.paths.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -sL -o tmf641.json https://raw.githubusercontent.com/tmforum-apis/TMF641_ServiceOrder/main/TMF641-ServiceOrdering-v4.2.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -A 16 '"ServiceOrderStateType": {' tmf641.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -A 10 '"ServiceOrderItemActionType": {' tmf641.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -o '"/[a-zA-Z]*Order[a-zA-Z/{}]*"' tmf641.json</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Lee la lista de estados de una orden y ubica los que aparecen en este capítulo: <code>acknowledged</code>, <code>inProgress</code>, <code>completed</code> y <code>failed</code>.</span></li><li><span>Busca los que no aparecen: <code>held</code>, <code>pending</code>, <code>partial</code> y los dos de cancelación. Piensa qué le pasa a una orden para quedar en cada uno.</span></li><li><span>Mira las acciones posibles de cada línea de la orden y las direcciones de la API (las que empiezan con <code>/serviceOrder</code> y <code>/cancelServiceOrder</code>). Borra el archivo cuando termines.</span></li></ol><p><b>Qué observar:</b> la especificación es un contrato: dice exactamente qué estados existen y qué acciones se pueden pedir. <code>add</code>, <code>modify</code> y <code>delete</code> son el alta, el cambio y la baja que recorren todo el curso. Que existan <code>partial</code> (parcial) y <code>held</code> (retenida) dice algo importante: una orden puede quedar a medias o esperando, y el OSS tiene que saber manejar esos casos. Si tu terminal muestra otros nombres, puede que el TM Forum haya publicado una versión nueva; el archivo de la versión 4.2.0 sigue en el mismo repositorio.</p></div></section>
+<section><h2>El operador ficticio y el pedido que recorren el curso</h2><div class="prose"><p>Para que las ideas no queden en el aire, todo el curso sigue a un mismo operador inventado, <b>Fibra Ejemplo</b>, y a un mismo pedido. Fibra Ejemplo es el operador de <a href="https://aaramirez.github.io/gestion-remota-de-equipos/temario.html" target="_blank" rel="noopener">Gestión remota de equipos</a>, visto ahora desde sus sistemas de operación. Sus datos son ficticios y están elegidos para que las cuentas sean fáciles:</p><ul><li><b>Cien mil clientes</b> de <b>FTTH</b> (<i>Fiber To The Home</i>, fibra hasta el hogar) en tres ciudades, atendidos desde ocho centrales.</li><li><b>OLT de dos fabricantes</b>, que llamaremos marca A y marca B, y ONT de las marcas A, B y C.</li><li><b>Un BSS</b> que vende planes de 200, 500 y 1.000 megas, con telefonía opcional; <b>un NMS</b> que recibe las alarmas de toda la red, y <b>un OSS</b> con las piezas de este capítulo.</li></ul><p>Y el pedido:</p><ul><li><b>La clienta</b>: Carmen Díaz, casa 214 del barrio Las Acacias (manzana 14), en la ciudad Norte.</li><li><b>El producto</b>: «Hogar 500 + Voz», Internet de 500 megabits por segundo de bajada y 250 de subida, más una línea de teléfono fija. Pedido comercial <code>PC-48213</code>, que en el OSS se vuelve la orden de servicio <code>OS-77120</code>.</li><li><b>Lo que le tocó en la red</b>: el puerto 6 de la caja <b>NAP</b> (<i>Network Access Point</i>, punto de acceso a la red, la caja de la manzana donde se conecta el cable de cada casa) <code>NAP-ACA-14</code>; el splitter del armario <code>ARM-ACA-01</code>, en la entrada del barrio; el puerto PON <code>0/5/3</code> (marco 0, tarjeta 5, puerto 3) de la <code>OLT-NORTE-1</code>, en la central Norte, donde su ONT es la número 5 (<code>0/5/3/5</code>); 4,1 km de fibra y −21,4 dBm de luz en la casa; una ONT de la marca A con número de serie <code>EJMP0002D214</code>; la VLAN 100 para Internet y la 30 para la voz; una sesión en el <code>BNG-NORTE-1</code>, y el número <code>(02) 555-0148</code>.</li></ul><p>A lo largo del curso, ese pedido avanza. En la parte 2 vemos cómo el OSS supo que había un puerto libre para Carmen y cómo lo apartó. En la parte 3, cómo se partió en tareas, cómo se configuraron la OLT, el RADIUS y el ACS, y qué hizo el técnico en su casa. En la parte 4, qué pasa cuando se cae la tarjeta de la que cuelga, cuando Carmen se muda al otro lado de la ciudad un año después y cuando, al final, se da de baja y el OSS tiene que liberar todo lo que le había dado.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región creció rápido con un BSS bien armado y casi nada de OSS: las ventas entraban por sistema, pero el puerto lo anotaba el técnico en una planilla y la activación la hacía una persona copiando comandos en la consola de la OLT. Mientras eran pocos miles de clientes, funcionó. Con decenas de miles aparecieron los síntomas clásicos: instalaciones en cajas que estaban llenas, clientes que navegaban a la velocidad de otro plan, servicios activos que nadie facturaba y cortes en los que nadie sabía a quién avisar. La solución no fue comprar un sistema enorme, sino ordenar primero lo básico: un inventario confiable, una orden de servicio con estados visibles para el BSS y la activación automática de los tres equipos de un alta. Las demás piezas llegaron después.</p></div><div class="ml"><b>En la práctica</b><p>Cuando un cliente pregunta «¿por qué tardan tanto en instalarme?», la respuesta casi siempre está en el OSS: en qué paso está la orden, si se trabó y por qué. Si trabajas en ventas o en atención, pide que tu pantalla muestre los hitos de la orden, no solo «en proceso». Si trabajas en finanzas, el punto más delicado es el último mensaje del alta: si el OSS no le avisa al BSS que el servicio quedó activo, el cliente navega sin que nadie le cobre. Y si trabajas en la red, recuerda que cada cambio que haces a mano en un equipo sin pasar por el OSS deja al inventario diciendo algo que ya no es cierto.</p></div><div class="prose"><p>Lo que te llevas de este capítulo cabe en una frase: <b>el OSS traduce lo que se vendió en lo que la red tiene que hacer, y guarda la memoria de cómo quedó.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué distingue al OSS del BSS y del NMS?</summary><p>El BSS se ocupa del cliente y del dinero (CRM, productos, pedidos, facturación); el OSS, del servicio y de los recursos de la red que lo sostienen (inventario, órdenes, activación, campo); el NMS, de la salud de los equipos (alarmas y rendimiento).</p></details><details><summary>¿Qué es el cumplimiento y qué es el aseguramiento?</summary><p>El cumplimiento lleva un pedido hasta el servicio funcionando (y también cada cambio posterior); el aseguramiento mantiene el servicio funcionando y cumpliendo lo prometido durante su vida.</p></details><details><summary>Nombra las seis piezas del OSS que trabajan en un alta.</summary><p>El catálogo de servicios, el inventario, el gestor de órdenes, el orquestador, la activación y la fuerza de trabajo en campo.</p></details><details><summary>¿Qué tres equipos o sistemas de la red configura la activación en un alta de fibra?</summary><p>La OLT (alta de la ONT y su perfil), el RADIUS (que autoriza al cliente ante el BNG) y el ACS (que configura el equipo de la casa).</p></details><details><summary>¿Qué pide el BSS en una orden TMF641: productos, servicios o recursos?</summary><p>Servicios, con sus características (por ejemplo, la velocidad) y una acción por cada uno: agregar, modificar o dar de baja. Los recursos los decide el OSS.</p></details><details><summary>¿Por qué es tan importante el último mensaje del alta, el que avisa al BSS que la orden está completa?</summary><p>Porque con él el BSS empieza a facturar y le confirma al cliente. Si se pierde, el cliente navega sin que se le cobre, o queda esperando una confirmación que no llega.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es FCAPS y cómo reparte la gestión de una red en cinco áreas?<small>Pista: busca «FCAPS ISO network management model».</small></li><li>¿Qué es OpenAPI (antes llamado Swagger) y por qué las especificaciones de las APIs se publican en archivos JSON o YAML?<small>Pista: busca «OpenAPI Specification».</small></li><li>¿Para qué sirven las direcciones <code>/hub</code> y <code>/listener</code> que aparecen en la especificación TMF641?<small>Pista: busca «TM Forum Open API notification hub listener».</small></li><li>¿Qué es la ODA (<i>Open Digital Architecture</i>) del TM Forum y qué llama «componentes»?<small>Pista: busca «TM Forum ODA components».</small></li><li>¿Por qué un operador separa en VLAN distintas el tráfico de Internet y el de la voz?<small>Pista: busca «VLAN por servicio en FTTH».</small></li><li>¿Qué mide un dBm y por qué −21,4 dBm es más luz que −25 dBm?<small>Pista: busca «dBm potencia óptica escala logarítmica».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/36-oss.html" target="_blank" rel="noopener">OSS: del pedido al servicio funcionando, capítulo 36 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/telco/33-oss-y-bss.html" target="_blank" rel="noopener">OSS y BSS: el mapa de los sistemas de un telco, capítulo 33 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Operations_support_system" target="_blank" rel="noopener">Operations support system (Wikipedia, inglés) <small>lectura</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF641_ServiceOrder" target="_blank" rel="noopener">TMF641 Service Ordering: especificación en GitHub (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Enhanced_Telecom_Operations_Map" target="_blank" rel="noopener">Enhanced Telecom Operations Map, eTOM (Wikipedia, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const T=[
+    ['Emitir la factura mensual de Carmen','BSS','Es dinero y contrato. Para cobrar desde el día correcto, el BSS necesita que el OSS le avise cuándo quedó activo el servicio.'],
+    ['Decir si hay un puerto libre en la caja de la manzana 14','OSS','Es un recurso de la red y vive en el inventario. El BSS hace la pregunta antes de vender; el OSS la contesta.'],
+    ['Recibir la alarma de pérdida de señal del puerto PON 0/5/3','NMS','Es la salud de un equipo. El NMS la recibe; para saber a quién afecta, le pregunta al inventario del OSS.'],
+    ['Guardar el precio y la promoción del plan «Hogar 500 + Voz»','BSS','El producto, con su precio, es del catálogo de productos del BSS. La receta técnica del plan, en cambio, está en el catálogo de servicios del OSS.'],
+    ['Apartar el puerto 6 de la NAP-ACA-14 mientras se agenda la visita','OSS','Es una reserva de recursos. Si no se aparta, otro vendedor podría prometer el mismo puerto.'],
+    ['Medir cada cinco minutos el tráfico del puerto PON en la hora pico','NMS','Es rendimiento. Con esas tendencias el OSS decide después dónde ampliar, pero la medición es del NMS.'],
+    ['Agendar al técnico el jueves de 9 a 12','OSS','Es trabajo de campo dentro de la orden: la fuerza de campo es una pieza del OSS. Al BSS solo le llega el hito «agendado».'],
+    ['Registrar en la ficha de Carmen que llamó a reclamar','BSS','Es la relación con el cliente: vive en el CRM. El agente puede mirar el estado del servicio en el OSS, pero el reclamo se anota en el BSS.'],
+    ['Dar de alta la ONT EJMP0002D214 en la OLT-NORTE-1','OSS','Es activación: la pieza del OSS que traduce la orden a los comandos de cada fabricante.'],
+    ['Calcular la comisión del vendedor que hizo la venta','BSS','Es dinero, y no toca la red. El OSS ni se entera.'],
+    ['Decir a qué clientes afecta la caída de la tarjeta 5 de la OLT','OSS','Lo responde el inventario de servicios, que sabe qué servicio usa qué tarjeta. Usa la alarma del NMS como punto de partida.'],
+    ['Decidir que un cliente con tres facturas vencidas se suspende','BSS','La regla de mora es comercial. El BSS decide; después le pide al OSS que lo ejecute en la red.'],
+    ['Cambiar en la red el perfil del cliente suspendido para que solo vea la página de pago','OSS','Es una orden de cumplimiento: el servicio tiene que quedar distinto de como estaba. La pidió el BSS; la hace el OSS.'],
+    ['Ver la temperatura de la tarjeta 5 de la OLT','NMS','Es la salud del equipo. A ningún cliente le importa la temperatura, hasta que la tarjeta se apaga.'],
+    ['Anotar que la ONT de Carmen pasó de «en bodega» a «instalada»','OSS','Es el ciclo de vida de un equipo en el inventario físico (capítulo 3). Lo dispara el cierre del técnico en campo.'],
+    ['Mandar un mensaje de cobro por SMS','BSS','Es cobranza. El OSS no sabe cuánto debe nadie.'],
+    ['Agrupar cuarenta alarmas de un mismo corte en un solo incidente','NMS','Es la correlación de alarmas, una tarea del NMS. Para hacerla bien usa el inventario del OSS, que dice qué cuelga de qué.'],
+    ['Asignar la VLAN 100 y una dirección IP al servicio de Internet','OSS','Son recursos lógicos (capítulo 4). Si dos servicios recibieran la misma IP, ninguno funcionaría bien.'],
+    ['Partir el pedido en un servicio de Internet y uno de voz según la receta','OSS','Es la descomposición del gestor de órdenes, con la receta del catálogo de servicios (capítulo 2).'],
+    ['Notar que la luz que llega a una ONT baja un poco cada mes','NMS','Es rendimiento: una tendencia en las mediciones. El OSS entra cuando hay que mandar a alguien a revisar la fibra.']
+  ];
+  const COL={BSS:{x:20,c:'bss',n:'BSS'},OSS:{x:215,c:'oss',n:'OSS'},NMS:{x:410,c:'nms',n:'NMS'}};
+  let i=0,res=[];
+  function svg(){
+    let h='';
+    Object.keys(COL).forEach(k=>{const c=COL[k];
+      h+='<rect class="o1b-col '+c.c+'" x="'+c.x+'" y="10" width="170" height="280" rx="10"/>'+
+         '<text class="o1b-tt" x="'+(c.x+85)+'" y="34" text-anchor="middle">'+c.n+'</text>';
+      const mios=res.filter(r=>r.ok===k);
+      h+='<text class="o1b-ts" x="'+(c.x+85)+'" y="52" text-anchor="middle">'+mios.length+' tareas de este sistema</text>';
+      mios.forEach((r,j)=>{const x=c.x+14+(j%4)*38,y=66+Math.floor(j/4)*40;
+        h+='<rect class="'+(r.bien?'o1b-ok':'o1b-mal')+'" x="'+x+'" y="'+y+'" width="32" height="32" rx="6"><title>'+T[r.i][0]+'</title></rect>'+
+           '<text class="o1b-num" x="'+(x+16)+'" y="'+(y+21)+'" text-anchor="middle">'+(r.i+1)+'</text>';});
+    });
+    $('#o1b-svg').innerHTML=h;
+  }
+  function tarea(){
+    $('#o1b-prog').textContent=i<T.length?'Tarea '+(i+1)+' de '+T.length:'Terminaste las 20 tareas';
+    $('#o1b-tarea').innerHTML=i<T.length?'<b>'+T[i][0]+'</b><small>¿Qué sistema la hace?</small>':'<b>Clasificaste las 20 tareas.</b><small>Mira cuántas cayeron en cada columna.</small>';
+    document.querySelectorAll('[id="01-lab-2"] [data-r]').forEach(b=>{b.disabled=i>=T.length;b.setAttribute('aria-pressed','false');});
+    $('#o1b-sig').disabled=true;
+  }
+  function responder(r){
+    if(i>=T.length||res.some(x=>x.i===i))return;
+    const t=T[i],bien=r===t[1];
+    res.push({i:i,ok:t[1],bien:bien});
+    document.querySelectorAll('[id="01-lab-2"] [data-r]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.r===r?'true':'false');b.disabled=true;});
+    const aciertos=res.filter(x=>x.bien).length;
+    let fin='';
+    if(res.length===T.length){
+      const n=k=>res.filter(x=>x.ok===k).length;
+      fin='<span class="big">Resultado: '+aciertos+' de 20. BSS '+n('BSS')+', OSS '+n('OSS')+', NMS '+n('NMS')+'.</span><span>El OSS se lleva la mayor parte porque hace el trabajo de en medio: recibe lo que vende el BSS, lo convierte en cambios en la red y usa lo que ve el NMS para saber a quién afecta una falla.</span>';
+    }
+    $('#o1b-out').innerHTML='<span class="'+(bien?'ok':'warn')+'">'+(bien?'Correcto: ':'No: ')+'la hace el '+t[1]+'.</span><span>'+t[2]+'</span><span>Llevas '+aciertos+' de '+res.length+'.</span>'+fin;
+    $('#o1b-sig').disabled=res.length===T.length;
+    svg();
+  }
+  document.querySelectorAll('[id="01-lab-2"] [data-r]').forEach(b=>b.addEventListener('click',()=>responder(b.dataset.r)));
+  $('#o1b-sig').addEventListener('click',()=>{i++;tarea();if(i>=T.length)$('#o1b-sig').disabled=true;});
+  $('#o1b-ini').addEventListener('click',()=>{i=0;res=[];$('#o1b-out').innerHTML='<span>Elige un sistema para la primera tarea.</span>';tarea();svg();});
+  $('#o1b-out').innerHTML='<span>Elige un sistema para la primera tarea.</span>';
+  tarea();svg();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const N={
+    bss:{x:20,y:20,t:'BSS',s:'venta y facturación',c:'bss'},
+    gest:{x:235,y:20,t:'Gestor de órdenes',s:'OSS',c:'oss'},
+    cat:{x:450,y:20,t:'Catálogo de servicios',s:'OSS',c:'oss'},
+    inv:{x:20,y:150,t:'Inventario',s:'OSS',c:'oss'},
+    orq:{x:235,y:150,t:'Orquestador',s:'y activación',c:'oss'},
+    campo:{x:450,y:150,t:'Fuerza de campo',s:'OSS',c:'oss'},
+    olt:{x:20,y:280,t:'OLT-NORTE-1',s:'central Norte',c:'red'},
+    rad:{x:235,y:280,t:'RADIUS y BNG',s:'BNG-NORTE-1',c:'red'},
+    acs:{x:450,y:280,t:'ACS',s:'equipo de la casa',c:'red'},
+    casa:{x:340,y:370,t:'Casa de Carmen',s:'Las Acacias, casa 214',c:'casa'}
+  };
+  const W=170,H=46;
+  const base=[
+    {d:'bss',a:'gest',m:'Orden de servicio',e:'El BSS manda al OSS la orden TMF641 de Carmen con dos servicios: Internet de 500/250 megas y una línea de voz. Pide servicios, no puertos: eso lo decide el OSS.',st:'acknowledged',h:'Pedido recibido'},
+    {d:'gest',a:'cat',m:'¿Cómo se arma?',e:'El gestor de órdenes busca en el catálogo de servicios la receta de cada servicio pedido.',st:'inProgress',h:'Pedido recibido'},
+    {d:'cat',a:'gest',m:'Receta: 2 servicios',e:'La receta dice que el Internet necesita un acceso óptico, un perfil de velocidad y una sesión de banda ancha, y que la voz necesita un número y un registro en la plataforma de voz. El capítulo 2 la abre completa.',st:'inProgress',h:'Pedido recibido'},
+    {d:'gest',a:'inv',m:'Reservar recursos',e:'El gestor pide al inventario la caja más cercana con un puerto libre, lugar en su puerto PON y un número de teléfono.',st:'inProgress',h:'Revisando cobertura'},
+    {d:'inv',a:'gest',m:'NAP-ACA-14, puerto 6',e:'Reservado: el puerto 6 de la caja NAP-ACA-14 (manzana 14), el puerto PON 0/5/3 de la OLT-NORTE-1 y el número (02) 555-0148. La orden de servicio OS-77120 queda amarrada a esa reserva. Nadie más puede venderlos mientras dure la reserva.',st:'inProgress',h:'Revisando cobertura'},
+    {d:'gest',a:'campo',m:'Pedir la visita',e:'Hace falta una persona: alguien tiene que llevar la fibra hasta la sala. La fuerza de campo agenda con Carmen el jueves de 9 a 12 y le asigna la visita a la cuadrilla 4.',st:'inProgress',h:'Instalación agendada: jueves de 9 a 12'},
+    {d:'campo',a:'casa',m:'Cuadrilla 4 instala',ins:true,e:'El técnico conecta la acometida al puerto 6 de la caja, instala la ONT y mide la luz: −21,4 dBm, después de 4,1 km de fibra, dentro del rango de −8 a −27 dBm que acepta una ONT GPON clase B+.',st:'inProgress',h:'El técnico está en tu casa'},
+    {d:'campo',a:'inv',m:'Serie y luz medida',ins2:true,e:'La app del técnico devuelve el número de serie de la ONT (EJMP0002D214), la luz medida y el puerto usado. En el inventario, esa ONT pasa de «en bodega» a «instalada».',st:'inProgress',h:'El técnico está en tu casa'},
+    {d:'gest',a:'orq',m:'Activar',e:'Con la ONT instalada, el gestor le pasa al orquestador el plan de activación. El orden importa: primero la OLT; después, a la vez, el RADIUS y el ACS; al final, la verificación.',st:'inProgress',h:'Activando tu servicio'},
+    {d:'orq',a:'olt',m:'Alta de la ONT',olt:true,e:'La activación le ordena a la OLT dar de alta la ONT EJMP0002D214 en el puerto PON 0/5/3, con el número 5 en ese puerto (0/5/3/5), las VLAN 100 de Internet y 30 de voz, y el perfil de 500/250.',st:'inProgress',h:'Activando tu servicio'},
+    {d:'orq',a:'rad',m:'Suscriptor 500/250',e:'El RADIUS recibe al nuevo suscriptor con su perfil: cuando la ONT pida conexión, el BNG-NORTE-1 le dará 500 megas de bajada y 250 de subida.',st:'inProgress',h:'Activando tu servicio'},
+    {d:'orq',a:'acs',m:'Wi-Fi y voz',e:'El ACS prepara la configuración del equipo de la casa: nombre y clave del Wi-Fi y la cuenta de la línea de voz. Se la entrega cuando la ONT lo llame.',st:'inProgress',h:'Activando tu servicio'},
+    {d:'rad',a:'orq',m:'Verificado: navega',e:'La verificación lee la red: la ONT está en línea, la sesión se abrió con la dirección 100.64.12.142 y la línea de voz se registró. Sin esta lectura, la orden no se cierra.',st:'inProgress',h:'Activando tu servicio'},
+    {d:'orq',a:'inv',m:'Así quedó',e:'El inventario de servicios guarda el servicio de Carmen con todos sus recursos. Las reservas pasan a «asignadas».',st:'inProgress',h:'Activando tu servicio'},
+    {d:'gest',a:'bss',m:'Orden completa',fin:true,e:'El gestor avisa al BSS: orden completa. El BSS empieza a facturar desde hoy y le confirma a Carmen que ya puede navegar.',st:'completed',h:'¡Listo! Ya navegas'}
+  ];
+  function armar(esc){
+    let P=base.map(p=>Object.assign({},p));
+    if(esc==='ocupado'){
+      const i=P.findIndex(p=>p.ins);
+      P.splice(i,1,
+        {d:'campo',a:'casa',m:'¡Puerto 6 ocupado!',err:true,e:'El técnico abre la caja NAP-ACA-14 y el puerto 6 ya tiene una acometida conectada. Según el inventario estaba libre: alguien conectó a otro cliente sin registrarlo.',st:'held',h:'El técnico está en tu casa'},
+        {d:'campo',a:'gest',m:'Orden retenida',err:true,e:'El técnico no puede seguir con el recurso reservado. La orden queda retenida (held) hasta que el inventario dé otro puerto.',st:'held',h:'El técnico está en tu casa'},
+        {d:'gest',a:'inv',m:'Otro puerto',e:'El gestor pide otro puerto en la misma caja. El inventario libera la reserva del 6, marca ese puerto «para revisar» y aparta el 7.',st:'inProgress',h:'El técnico está en tu casa'},
+        {d:'campo',a:'casa',m:'Instala en el puerto 7',e:'El técnico conecta en el puerto 7 y mide −21,5 dBm. Todo dentro del rango. Perdió veinte minutos, pero no tuvo que volver otro día.',st:'inProgress',h:'El técnico está en tu casa'}
+      );
+      const j=P.findIndex(p=>p.ins2);
+      P[j].e='La app devuelve la serie de la ONT, la luz medida y el puerto realmente usado, el 7. Si el técnico no lo anotara, el inventario seguiría diciendo «puerto 6». Queda pendiente averiguar quién usa el 6: es deuda de inventario (capítulo 3).';
+    }
+    if(esc==='noont'){
+      const i=P.findIndex(p=>p.olt);
+      P.splice(i,1,
+        {d:'orq',a:'olt',m:'Alta de EJMP0002D241',e:'La activación le pide a la OLT dar de alta la ONT con la serie que cargó el técnico: EJMP0002D241. Los dos últimos caracteres están invertidos.',st:'inProgress',h:'Activando tu servicio'},
+        {d:'olt',a:'orq',m:'No veo esa ONT',err:true,e:'La OLT contesta que en el puerto 0/5/3 no hay ninguna ONT con esa serie. Como el paso falló, el orquestador no toca el RADIUS ni el ACS: no deja el servicio a medias.',st:'held',h:'Estamos terminando tu instalación'},
+        {d:'orq',a:'gest',m:'A la bandeja manual',err:true,e:'La orden cae a una bandeja donde la revisa una persona (el capítulo 6 la llama bandeja de fallout). Ve que en ese puerto hay una ONT nueva sin configurar con una serie casi igual.',st:'held',h:'Estamos terminando tu instalación'},
+        {d:'gest',a:'campo',m:'Confirmar la serie',e:'La persona de la bandeja le pide al técnico, que sigue en la casa, que lea la etiqueta: la serie correcta es EJMP0002D214. Corrige el dato en la orden y en el inventario.',st:'inProgress',h:'Estamos terminando tu instalación'},
+        {d:'orq',a:'olt',m:'Alta de EJMP0002D214',e:'Reintento con la serie correcta: la OLT da de alta la ONT en el puerto 0/5/3 con el número 5 y el perfil de 500/250. Ahora sí sigue el resto del plan.',st:'inProgress',h:'Activando tu servicio'}
+      );
+    }
+    return P;
+  }
+  let P=[],paso=0;
+  function borde(n,tx,ty){const cx=n.x+W/2,cy=n.y+H/2,dx=tx-cx,dy=ty-cy;if(!dx&&!dy)return[cx,cy];const k=Math.min(Math.abs((W/2+4)/(dx||1e-9)),Math.abs((H/2+4)/(dy||1e-9)));return[cx+dx*k,cy+dy*k];}
+  function dibujar(){
+    const p=P[paso],vis=new Set();for(let i=0;i<=paso;i++){vis.add(P[i].d);vis.add(P[i].a);}
+    let h='';
+    Object.keys(N).forEach(k=>{const n=N[k];let c='o1a-n '+n.c+(vis.has(k)?' vis':'');if(k===p.d||k===p.a)c+=(p.err&&k===p.a?' err':' act');
+      h+='<g class="'+c+'"><rect x="'+n.x+'" y="'+n.y+'" width="'+W+'" height="'+H+'" rx="9"/><text x="'+(n.x+W/2)+'" y="'+(n.y+20)+'" text-anchor="middle">'+n.t+'</text><text class="sub" x="'+(n.x+W/2)+'" y="'+(n.y+37)+'" text-anchor="middle">'+n.s+'</text></g>';});
+    const A=N[p.d],B=N[p.a],ac=[A.x+W/2,A.y+H/2],bc=[B.x+W/2,B.y+H/2];
+    const s=borde(A,bc[0],bc[1]),e=borde(B,ac[0],ac[1]);
+    const ang=Math.atan2(e[1]-s[1],e[0]-s[0]),L=12;
+    const ex=e[0]-Math.cos(ang)*L,ey=e[1]-Math.sin(ang)*L;
+    const cl=p.err?' err':'';
+    h+='<line class="o1a-fl'+cl+'" x1="'+s[0].toFixed(1)+'" y1="'+s[1].toFixed(1)+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'"/>';
+    const p1=[e[0]-Math.cos(ang)*L+Math.cos(ang+Math.PI/2)*6,e[1]-Math.sin(ang)*L+Math.sin(ang+Math.PI/2)*6],p2=[e[0]-Math.cos(ang)*L-Math.cos(ang+Math.PI/2)*6,e[1]-Math.sin(ang)*L-Math.sin(ang+Math.PI/2)*6];
+    h+='<path class="o1a-pt'+cl+'" d="M'+e[0].toFixed(1)+' '+e[1].toFixed(1)+'L'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'L'+p2[0].toFixed(1)+' '+p2[1].toFixed(1)+'Z"/>';
+    const mx=(s[0]+e[0])/2,my=(s[1]+e[1])/2-8;
+    h+='<text class="o1a-lb" x="'+mx.toFixed(1)+'" y="'+my.toFixed(1)+'" text-anchor="middle">'+(paso+1)+'. '+p.m+'</text>';
+    $('#o1a-svg').innerHTML=h;
+  }
+  function mostrar(){
+    paso=Math.max(0,Math.min(paso,P.length-1));
+    dibujar();
+    const p=P[paso];
+    const stc=p.st==='completed'?'ok':(p.st==='held'?'err':'');
+    const fact=p.fin?'<span class="ok">Facturación: empieza hoy.</span>':'<span>Facturación: todavía no empieza (el servicio no está activo).</span>';
+    $('#o1a-out').innerHTML='<span class="'+(p.err?'warn':'big')+'">'+(paso+1)+' de '+P.length+' · '+N[p.d].t+' → '+N[p.a].t+'</span><span>'+p.e+'</span><span>Estado de la orden: <b class="o1a-estado '+stc+'">'+p.st+'</b> · Lo que ve Carmen en la app: «'+p.h+'»</span>'+fact;
+    $('#o1a-bar').style.width=((paso+1)/P.length*100)+'%';
+    $('#o1a-ant').disabled=paso===0;$('#o1a-sig').disabled=paso===P.length-1;
+  }
+  function rehacer(){P=armar($('#o1a-esc').value);paso=0;mostrar();}
+  $('#o1a-sig').addEventListener('click',()=>{paso++;mostrar();});
+  $('#o1a-ant').addEventListener('click',()=>{paso--;mostrar();});
+  $('#o1a-ini').addEventListener('click',()=>{paso=0;mostrar();});
+  $('#o1a-esc').addEventListener('change',rehacer);
+  rehacer();
+})();
+</script>
+</body>
+</html>

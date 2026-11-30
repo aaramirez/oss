@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fuerza de campo · OSS: los sistemas que operan la red · OSS: los sistemas que operan la red</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador convierte una venta en un servicio funcionando y lo mantiene vivo: producto, servicio y recurso, inventario físico y lógico, factibilidad y asignación de recursos, la orden de servicio, la orquestación, la activación, la fuerza de campo, la gestión de servicio y el camino hacia la red autónoma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="fuerza-de-campo">
+<header class="topbar"><a class="brand" href="index.html"><b>OSS</b>: los sistemas que operan la red</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 12</span><h1>La fuerza de trabajo en campo: la cuadrilla dentro de la orden</h1><p class="lede">Una instalación de fibra es un paso más de la orden de servicio, con una diferencia: lo hace una persona en la calle. Este capítulo muestra cómo el OSS agenda, despacha y recibe de vuelta el trabajo del técnico, y por qué un número de serie mal escrito puede dejar a un cliente sin Internet.</p></header>
+<section><div class="prose"><p>El jueves a las 7:30, Jorge abre la aplicación de su celular en el estacionamiento de la central Norte de Fibra Ejemplo. Tiene cinco visitas en el día. La segunda es la de Carmen Díaz, casa 214 del barrio Las Acacias, con la ventana de 9 a 12 que ella eligió el martes por la noche. La app le muestra lo que necesita saber antes de arrancar la camioneta: el producto («Hogar 500 + Voz»), la caja <code>NAP-ACA-14</code> en la manzana 14 con el puerto 6 reservado, la ruta desde la visita anterior y la lista de materiales que debería llevar.</p><p>A las 10:40 Jorge toca el timbre. A las 11:05 Carmen navega. En medio, Jorge pasó la fibra, conectó la ONT, midió la luz, escaneó el número de serie y apretó «Cerrar». Ese último botón no es un trámite: con él, el OSS recibe el dato que le faltaba para activar el servicio en la red.</p><p>El <a href="01-que-es-el-oss.html">capítulo 1</a> presentó la <b>fuerza de trabajo en campo</b> (<i>field workforce</i>) como una de las piezas del OSS. Este capítulo la mira desde adentro de la orden: cuándo hace falta una persona, cómo se agenda y se despacha, qué recoge la app y qué se rompe cuando lo que se recoge está mal. La gestión de campo a fondo (tipos de orden, rutas, auditorías, garantías, contratistas) es del curso <a href="https://aaramirez.github.io/gestion-de-servicio-en-campo/temario.html" target="_blank" rel="noopener">Gestión de servicio en campo</a>; aquí se ve como un paso más del sistema.</p></div></section>
+<section><h2>Cuándo la orden necesita a una persona</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en la central de un servicio de reparaciones a domicilio. Muchos problemas se resuelven por teléfono: «apague el aparato, espere diez segundos y vuelva a encenderlo». Pero otros necesitan a alguien que vaya, con la herramienta justa, a la hora que el cliente puede abrir la puerta. La central no manda a cualquiera: mira quién está cerca, quién sabe hacer ese trabajo y quién lleva el repuesto en el camión. Y cuando el técnico vuelve, la central necesita saber qué hizo de verdad, porque la próxima llamada de ese cliente empieza por ahí.</p></div><div class="prose"><p>En un operador, la central de la analogía es el sistema de <b>gestión de la fuerza de trabajo</b> (<i>workforce management</i>, <b>WFM</b>), o de <b>gestión de servicio en campo</b> (<i>field service management</i>, <b>FSM</b>), los dos nombres que usa el mercado para el sistema que agenda, asigna y sigue el trabajo de las cuadrillas. Una <b>cuadrilla</b> (<i>field crew</i>) es un técnico o un pequeño equipo que sale a la calle con un vehículo y herramientas.</p><p>La pregunta de fondo es cuándo una orden de servicio necesita una visita. La respuesta sale del propio pedido y del inventario:</p><div class="tbl"><table><thead><tr><th>Situación</th><th>¿Hace falta visita?</th><th>Por qué</th></tr></thead><tbody><tr><td>Alta en una casa sin fibra</td><td>Sí</td><td>Hay que tender la <b>acometida</b> (<i>drop</i>), el último tramo de fibra de la caja a la casa, y conectar la ONT</td></tr><tr><td>Alta en una casa que ya tiene fibra y ONT de un cliente anterior</td><td>A veces no</td><td>Si el inventario confirma que la acometida y la ONT siguen ahí, se activa a distancia</td></tr><tr><td>Cambio de plan de 200 a 500 Mbps</td><td>No</td><td>Cambian perfiles en la red; nada físico (capítulo 11)</td></tr><tr><td>Mudanza</td><td>Sí, en la casa nueva</td><td>Allí hay que instalar; en la vieja, quizá retirar el equipo</td></tr><tr><td>Baja del servicio</td><td>A veces</td><td>Para retirar la ONT, si el operador la recupera</td></tr><tr><td>Falla sin luz en una sola casa</td><td>Casi siempre</td><td>Una fibra doblada o un conector sucio no se arreglan desde la central</td></tr></tbody></table></div><p>El OSS no improvisa esa decisión: está escrita en el <b>catálogo de servicios</b> (<i>service catalog</i>), la receta técnica de cada servicio que presentó el capítulo 2. La receta del servicio de Internet residencial dice, por ejemplo, «si no hay acometida registrada en esta dirección, agregar una tarea de instalación en campo». Cuando el gestor de órdenes descompone el pedido de Carmen (capítulo 6), esa regla produce una <b>orden de trabajo</b> (<i>work order</i>): la tarea de campo, con su dirección, su tipo, su duración estimada y los datos técnicos que el técnico necesita.</p><p>La orden de trabajo es hija de la orden de servicio <code>OS-77120</code>. Esa relación importa: el gestor de órdenes no puede seguir con la activación hasta que la orden de trabajo vuelva cerrada, y cuando vuelve, trae datos que la activación necesita. El TM Forum, la asociación de la industria que publica las APIs abiertas que el capítulo 1 presentó, define dos contratos para este tramo: la <b>TMF646</b> (<i>Appointment Management</i>, gestión de citas), que busca horarios libres y reserva la cita, y la <b>TMF697</b> (<i>Work Order Management</i>, gestión de órdenes de trabajo), que crea la orden de trabajo y avisa cada cambio de estado.</p></div><figure class="fig fig-flujo" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 970 650" style="min-width:680px" role="img" aria-label="Flujo de la orden de trabajo dentro del alta de Carmen, entre cinco participantes: gestor de órdenes, fuerza de campo, app del técnico, inventario y activación. Uno, el gestor pide franjas libres para la casa 214; dos, la fuerza de campo ofrece jueves de 9 a 12, jueves de 15 a 18 y viernes de 9 a 12; tres, se confirma la cita del jueves de 9 a 12. Dos días después, cuatro, la fuerza de campo asigna la orden a la cuadrilla de Jorge y arma su ruta; cinco, la orden de trabajo llega a la app con la caja NAP-ACA-14 puerto 6 y el puerto PON 0/5/3. Seis, Jorge instala, mide menos 21,4 dBm y escanea la serie. Siete, la app manda el cierre con la serie EJMP0002D214, la potencia, el puerto y las fotos; ocho, la fuerza de campo actualiza el inventario; nueve, avisa al gestor que la orden de trabajo está cerrada; diez, el gestor pide a la activación dar de alta la ONT en el puerto 0/5/3. A la derecha, las fases: agenda en segundos, espera de días, despacho la noche anterior, en la casa unos 25 minutos y cierre en segundos.">
+  <style>.o9-s{font-size:12px}</style>
+  <defs>
+    <marker id="o9-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="o9-fl-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-casa)"/></marker>
+  </defs>
+
+  
+  <rect x="5" y="14" width="140" height="52" rx="9" class="c-tra"/><text x="75" y="36" text-anchor="middle" class="t t-b">Gestor</text><text x="75" y="54" text-anchor="middle" class="t t-b">de órdenes</text>
+  <rect x="170" y="14" width="140" height="52" rx="9" class="c-tra"/><text x="240" y="36" text-anchor="middle" class="t t-b">Fuerza de campo</text><text x="240" y="54" text-anchor="middle" class="t t-m o9-s">WFM o FSM</text>
+  <rect x="335" y="14" width="140" height="52" rx="9" class="d-casa"/><text x="405" y="36" text-anchor="middle" class="t t-b">App del técnico</text><text x="405" y="54" text-anchor="middle" class="t t-m o9-s">Jorge, en la calle</text>
+  <rect x="500" y="14" width="140" height="52" rx="9" class="c-tra"/><text x="570" y="45" text-anchor="middle" class="t t-b">Inventario</text>
+  <rect x="665" y="14" width="140" height="52" rx="9" class="c-tra"/><text x="735" y="45" text-anchor="middle" class="t t-b">Activación</text>
+  <g class="vida"><line x1="75" y1="66" x2="75" y2="600"/><line x1="240" y1="66" x2="240" y2="600"/><line x1="405" y1="66" x2="405" y2="600"/><line x1="570" y1="66" x2="570" y2="600"/><line x1="735" y1="66" x2="735" y2="600"/></g>
+
+  
+  <text x="83.2" y="98" class="t o9-s">① searchTimeSlot</text>
+  <text x="83.2" y="113" class="t t-m o9-s">casa 214, alta, esta semana</text>
+  <line x1="75" y1="122" x2="236.7" y2="122" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o9-fl)"/>
+  <text x="83.2" y="146" class="t o9-s">② jue 9–12 · jue 15–18</text>
+  <text x="83.2" y="161" class="t t-m o9-s">vie 9–12</text>
+  <line x1="240" y1="170" x2="78.3" y2="170" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o9-fl)"/>
+  <text x="83.2" y="194" class="t o9-s">③ appointment</text>
+  <text x="83.2" y="209" class="t t-m o9-s">jueves de 9 a 12, confirmada</text>
+  <line x1="75" y1="218" x2="236.7" y2="218" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o9-fl)"/>
+
+  
+  <line x1="16.7" y1="240" x2="811" y2="240" class="ln ln-d"/>
+  <rect x="315" y="230" width="180" height="20" rx="4" class="caja"/>
+  <text x="405" y="245" text-anchor="middle" class="t t-m o9-s">dos días después</text>
+
+  
+  <rect x="155" y="262" width="170" height="40" rx="6" class="caja"/>
+  <text x="240" y="279" text-anchor="middle" class="t o9-s">④ asigna a la cuadrilla</text>
+  <text x="240" y="294" text-anchor="middle" class="t o9-s">de Jorge y arma la ruta</text>
+  <text x="248.2" y="322" class="t o9-s">⑤ orden de trabajo a la app</text>
+  <text x="248.2" y="337" class="t t-m o9-s">NAP-ACA-14 p6, PON 0/5/3</text>
+  <line x1="240" y1="346" x2="401.7" y2="346" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o9-fl)"/>
+
+  
+  <rect x="320" y="366" width="170" height="40" rx="6" class="d-casa"/>
+  <text x="405" y="383" text-anchor="middle" class="t o9-s">⑥ instala, mide −21,4 dBm</text>
+  <text x="405" y="398" text-anchor="middle" class="t o9-s">y escanea la serie</text>
+
+  
+  <text x="248.2" y="428" class="t o9-s">⑦ cierre: <tspan class="t-mono">EJMP0002D214</tspan></text>
+  <text x="248.2" y="443" class="t t-m o9-s">−21,4 dBm, puerto 6, fotos</text>
+  <line x1="405" y1="452" x2="243.3" y2="452" class="ln" style="stroke:var(--d-casa);stroke-width:2.4" marker-end="url(#o9-fl-casa)"/>
+  <text x="248.2" y="476" class="t o9-s">⑧ ONT instalada en casa 214, NAP-ACA-14 p6 en uso</text>
+  <line x1="240" y1="486" x2="566.7" y2="486" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o9-fl)"/>
+  <text x="83.2" y="512" class="t o9-s">⑨ orden de trabajo</text>
+  <text x="83.2" y="527" class="t t-m o9-s">cerrada, con la serie</text>
+  <line x1="240" y1="536" x2="78.3" y2="536" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o9-fl)"/>
+  <text x="83.2" y="564" class="t o9-s">⑩ activar la ONT <tspan class="t-mono">EJMP0002D214</tspan> en el puerto <tspan class="t-mono">0/5/3</tspan> de la OLT-NORTE-1</text>
+  <line x1="75" y1="576" x2="731.7" y2="576" class="ln s-tra" style="stroke-width:2.6" marker-end="url(#o9-fl)"/>
+
+  
+  <g class="t t-xs t-b">
+    <path d="M830 86v136" class="ln s-tra" style="stroke-width:3"/><text x="842" y="146" class="k-tra">AGENDA</text><text x="842" y="162" class="t-m o9-s" style="font-weight:500;letter-spacing:0">segundos, en la venta</text>
+    <path d="M830 232v16" class="ln" style="stroke-width:3"/><text x="842" y="245" class="t-m">ESPERA: DÍAS</text>
+    <path d="M830 258v92" class="ln s-tra" style="stroke-width:3"/><text x="842" y="300" class="k-tra">DESPACHO</text><text x="842" y="316" class="t-m o9-s" style="font-weight:500;letter-spacing:0">la noche anterior</text>
+    <path d="M830 362v48" class="ln" style="stroke:var(--d-casa);stroke-width:3"/><text x="842" y="382" class="k-casa">EN LA CASA</text><text x="842" y="398" class="t-m o9-s" style="font-weight:500;letter-spacing:0">10:40 a 11:05</text>
+    <path d="M830 418v164" class="ln s-tra" style="stroke-width:3"/><text x="842" y="496" class="k-tra">CIERRE</text><text x="842" y="512" class="t-m o9-s" style="font-weight:500;letter-spacing:0">segundos; dispara</text><text x="842" y="527" class="t-m o9-s" style="font-weight:500;letter-spacing:0">la activación</text>
+  </g>
+  <text x="485" y="620" text-anchor="middle" class="t t-m o9-s">Flechas llenas: pedidos. Punteadas: respuestas.</text><text x="485" y="638" text-anchor="middle" class="t t-m o9-s">La activación (⑩) solo arranca cuando la orden de trabajo vuelve cerrada con una serie válida.</text>
+</svg></div><figcaption><b>La orden de trabajo dentro del alta de Carmen.</b> Cinco participantes: el gestor de órdenes, el sistema de fuerza de campo, la app del técnico, el inventario y la activación. En la agenda (① a ③) el gestor pide horarios libres, la fuerza de campo ofrece ventanas y se confirma la del jueves de 9 a 12. En el despacho (④ y ⑤) la orden se asigna a la cuadrilla de Jorge y llega a su app. En la casa (⑥) Jorge instala y mide. En el cierre (⑦ a ⑨) la app manda la serie de la ONT, la luz y el puerto usado; el sistema de campo actualiza el inventario y avisa al gestor, que recién entonces dispara la activación (⑩). A la derecha, cuánto dura cada fase: la agenda y el cierre son segundos; la espera hasta el día de la cita, días.</figcaption></figure><div class="prose"><p>Fíjate en la flecha ⑩. La activación no arranca cuando la orden se crea ni cuando el técnico sale de la central: arranca cuando la orden de trabajo vuelve cerrada con datos válidos. Por eso este capítulo dice que la instalación es parte del sistema, no un trámite al costado.</p></div></section>
+<section><h2>Agendamiento y ventanas acordadas con el cliente</h2><div class="prose"><p>Cuando Carmen apretó «Contratar», la página le ofreció horarios para la visita. Esos horarios no son un calendario fijo: los calcula el sistema de campo en ese momento.</p><p>El cálculo cruza tres cosas. <b>La capacidad</b>: cuántas horas de técnico hay disponibles en esa zona y ese día, descontando las que ya están tomadas. <b>La habilidad</b> (<i>skill</i>): no todos los técnicos hacen todo; instalar una casa no es lo mismo que <b>empalmar</b> (<i>splice</i>), unir dos fibras por fusión, en un cable troncal. <b>La duración estimada</b>: un alta con acometida nueva puede tomar dos horas; un cambio de equipo, cuarenta minutos.</p><p>Con eso el sistema arma <b>ventanas</b> (<i>time slots</i>), franjas de varias horas en las que el técnico se compromete a llegar: de 9 a 12, de 12 a 15, de 15 a 18. Se ofrecen franjas y no horas exactas porque el trabajo de campo tiene incertidumbre: la visita anterior puede alargarse, el tránsito puede cambiar. Una franja de tres horas le da al despacho margen para ordenar la ruta.</p><p>La capacidad de una franja se calcula de forma sencilla. Si en la zona Norte trabajan ocho cuadrillas de instalación, cada franja tiene tres horas y un alta típica toma una hora y media de trabajo más media hora de traslado, cada cuadrilla puede hacer una o dos visitas por franja. El sistema ofrece la franja mientras quede capacidad; cuando se llena, desaparece de la página. Muchos operadores reservan además una parte para reparaciones urgentes, que no se pueden agendar con días de anticipación.</p></div><figure class="fig fig-esquema" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:680px" role="img" aria-label="Agenda de instalaciones de la zona Norte en una semana: cinco filas, de lunes a viernes, y tres columnas, las franjas de 9 a 12, de 12 a 15 y de 15 a 18. Cada celda tiene una barra con los trabajos tomados: altas en azul, reparaciones en naranja y, al final, dos lugares grises reservados para urgencias que no se venden. Las celdas llenas, el lunes y el martes de 9 a 12 y el martes de 12 a 15, ya no se ofrecen. Una estrella marca la cita de Carmen, el jueves de 9 a 12. Abajo, la cuenta de una franja: ocho cuadrillas por tres horas son 24 horas de técnico, doce trabajos de dos horas; dos se reservan para urgencias y diez se venden.">
+<style>.o9b-s{font-size:12px}</style>
+<rect x="120" y="14" width="14" height="14" rx="3" class="k-red"/><text x="140" y="26" class="t o9b-s">alta</text>
+<rect x="200" y="14" width="14" height="14" rx="3" class="k-fis"/><text x="220" y="26" class="t o9b-s">reparación</text>
+<rect x="320" y="14" width="14" height="14" rx="3" class="fl-muted" style="opacity:.45"/><text x="340" y="26" class="t o9b-s">reserva para urgencias (no se vende)</text>
+<text x="620" y="26" class="t o9b-s">cada bloque = un trabajo de 2 h</text>
+<text x="240" y="56" text-anchor="middle" class="t t-b">9 a 12</text>
+<text x="500" y="56" text-anchor="middle" class="t t-b">12 a 15</text>
+<text x="760" y="56" text-anchor="middle" class="t t-b">15 a 18</text>
+<text x="104" y="100" text-anchor="end" class="t t-b">Lunes</text>
+<rect x="120" y="70" width="240" height="50" rx="7" class="caja"/>
+<rect x="132" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="150" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="168" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="186" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="204" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="222" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="240" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="258" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="276" y="96" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="294" y="96" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="312" y="96" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<rect x="330" y="96" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<text x="132" y="88" class="t t-b o9b-s" style="fill:var(--warm)">llena: ya no se ofrece</text>
+<line x1="128" y1="103" x2="352" y2="103" style="stroke:var(--warm);stroke-width:2"/>
+<rect x="380" y="70" width="240" height="50" rx="7" class="caja"/>
+<rect x="392" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="410" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="428" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="446" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="464" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="482" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="500" y="96" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="518" y="96" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="536" y="96" width="16" height="14" rx="2" class="caja"/>
+<rect x="554" y="96" width="16" height="14" rx="2" class="caja"/>
+<rect x="572" y="96" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<rect x="590" y="96" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<text x="392" y="88" class="t t-m o9b-s">2 libres de 10</text>
+<rect x="640" y="70" width="240" height="50" rx="7" class="caja"/>
+<rect x="652" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="670" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="688" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="706" y="96" width="16" height="14" rx="2" class="k-red"/>
+<rect x="724" y="96" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="742" y="96" width="16" height="14" rx="2" class="caja"/>
+<rect x="760" y="96" width="16" height="14" rx="2" class="caja"/>
+<rect x="778" y="96" width="16" height="14" rx="2" class="caja"/>
+<rect x="796" y="96" width="16" height="14" rx="2" class="caja"/>
+<rect x="814" y="96" width="16" height="14" rx="2" class="caja"/>
+<rect x="832" y="96" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<rect x="850" y="96" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<text x="652" y="88" class="t t-m o9b-s">5 libres de 10</text>
+<text x="104" y="162" text-anchor="end" class="t t-b">Martes</text>
+<rect x="120" y="132" width="240" height="50" rx="7" class="caja"/>
+<rect x="132" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="150" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="168" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="186" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="204" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="222" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="240" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="258" y="158" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="276" y="158" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="294" y="158" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="312" y="158" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<rect x="330" y="158" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<text x="132" y="150" class="t t-b o9b-s" style="fill:var(--warm)">llena: ya no se ofrece</text>
+<line x1="128" y1="165" x2="352" y2="165" style="stroke:var(--warm);stroke-width:2"/>
+<rect x="380" y="132" width="240" height="50" rx="7" class="caja"/>
+<rect x="392" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="410" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="428" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="446" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="464" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="482" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="500" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="518" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="536" y="158" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="554" y="158" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="572" y="158" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<rect x="590" y="158" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<text x="392" y="150" class="t t-b o9b-s" style="fill:var(--warm)">llena: ya no se ofrece</text>
+<line x1="388" y1="165" x2="612" y2="165" style="stroke:var(--warm);stroke-width:2"/>
+<rect x="640" y="132" width="240" height="50" rx="7" class="caja"/>
+<rect x="652" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="670" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="688" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="706" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="724" y="158" width="16" height="14" rx="2" class="k-red"/>
+<rect x="742" y="158" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="760" y="158" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="778" y="158" width="16" height="14" rx="2" class="caja"/>
+<rect x="796" y="158" width="16" height="14" rx="2" class="caja"/>
+<rect x="814" y="158" width="16" height="14" rx="2" class="caja"/>
+<rect x="832" y="158" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<rect x="850" y="158" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<text x="652" y="150" class="t t-m o9b-s">3 libres de 10</text>
+<text x="104" y="224" text-anchor="end" class="t t-b">Miércoles</text>
+<rect x="120" y="194" width="240" height="50" rx="7" class="caja"/>
+<rect x="132" y="220" width="16" height="14" rx="2" class="k-red"/>
+<rect x="150" y="220" width="16" height="14" rx="2" class="k-red"/>
+<rect x="168" y="220" width="16" height="14" rx="2" class="k-red"/>
+<rect x="186" y="220" width="16" height="14" rx="2" class="k-red"/>
+<rect x="204" y="220" width="16" height="14" rx="2" class="k-red"/>
+<rect x="222" y="220" width="16" height="14" rx="2" class="k-red"/>
+<rect x="240" y="220" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="258" y="220" width="16" height="14" rx="2" class="caja"/>
+<rect x="276" y="220" width="16" height="14" rx="2" class="caja"/>
+<rect x="294" y="220" width="16" height="14" rx="2" class="caja"/>
+<rect x="312" y="220" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<rect x="330" y="220" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<text x="132" y="212" class="t t-m o9b-s">3 libres de 10</text>
+<rect x="380" y="194" width="240" height="50" rx="7" class="caja"/>
+<rect x="392" y="220" width="16" height="14" rx="2" class="k-red"/>
+<rect x="410" y="220" width="16" height="14" rx="2" class="k-red"/>
+<rect x="428" y="220" width="16" height="14" rx="2" class="k-red"/>
+<rect x="446" y="220" width="16" height="14" rx="2" class="k-red"/>
+<rect x="464" y="220" width="16" height="14" rx="2" class="k-red"/>
+<rect x="482" y="220" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="500" y="220" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="518" y="220" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="536" y="220" width="16" height="14" rx="2" class="caja"/>
+<rect x="554" y="220" width="16" height="14" rx="2" class="caja"/>
+<rect x="572" y="220" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<rect x="590" y="220" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<text x="392" y="212" class="t t-m o9b-s">2 libres de 10</text>
+<rect x="640" y="194" width="240" height="50" rx="7" class="caja"/>
+<rect x="652" y="220" width="16" height="14" rx="2" class="k-red"/>
+<rect x="670" y="220" width="16" height="14" rx="2" class="k-red"/>
+<rect x="688" y="220" width="16" height="14" rx="2" class="k-red"/>
+<rect x="706" y="220" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="724" y="220" width="16" height="14" rx="2" class="caja"/>
+<rect x="742" y="220" width="16" height="14" rx="2" class="caja"/>
+<rect x="760" y="220" width="16" height="14" rx="2" class="caja"/>
+<rect x="778" y="220" width="16" height="14" rx="2" class="caja"/>
+<rect x="796" y="220" width="16" height="14" rx="2" class="caja"/>
+<rect x="814" y="220" width="16" height="14" rx="2" class="caja"/>
+<rect x="832" y="220" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<rect x="850" y="220" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<text x="652" y="212" class="t t-m o9b-s">6 libres de 10</text>
+<text x="104" y="286" text-anchor="end" class="t t-b">Jueves</text>
+<rect x="120" y="256" width="240" height="50" rx="7" class="caja"/>
+<rect x="132" y="282" width="16" height="14" rx="2" class="k-red"/>
+<rect x="150" y="282" width="16" height="14" rx="2" class="k-red"/>
+<rect x="168" y="282" width="16" height="14" rx="2" class="k-red"/>
+<rect x="186" y="282" width="16" height="14" rx="2" class="k-red"/>
+<rect x="204" y="282" width="16" height="14" rx="2" class="k-red"/>
+<rect x="222" y="282" width="16" height="14" rx="2" class="k-red"/>
+<rect x="240" y="282" width="16" height="14" rx="2" class="k-red"/>
+<rect x="258" y="282" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="276" y="282" width="16" height="14" rx="2" class="caja"/>
+<rect x="294" y="282" width="16" height="14" rx="2" class="caja"/>
+<rect x="312" y="282" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<rect x="330" y="282" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<text x="132" y="274" class="t t-m o9b-s">2 libres de 10</text>
+<path d="M338 261 l3 7 7 0 -6 4 3 7 -7 -4 -7 4 3 -7 -6 -4 7 0z" style="fill:var(--warm)"/>
+<text x="324" y="274" text-anchor="end" class="t t-b o9b-s" style="fill:var(--warm)">Carmen</text>
+<rect x="380" y="256" width="240" height="50" rx="7" class="caja"/>
+<rect x="392" y="282" width="16" height="14" rx="2" class="k-red"/>
+<rect x="410" y="282" width="16" height="14" rx="2" class="k-red"/>
+<rect x="428" y="282" width="16" height="14" rx="2" class="k-red"/>
+<rect x="446" y="282" width="16" height="14" rx="2" class="k-red"/>
+<rect x="464" y="282" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="482" y="282" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="500" y="282" width="16" height="14" rx="2" class="caja"/>
+<rect x="518" y="282" width="16" height="14" rx="2" class="caja"/>
+<rect x="536" y="282" width="16" height="14" rx="2" class="caja"/>
+<rect x="554" y="282" width="16" height="14" rx="2" class="caja"/>
+<rect x="572" y="282" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<rect x="590" y="282" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<text x="392" y="274" class="t t-m o9b-s">4 libres de 10</text>
+<rect x="640" y="256" width="240" height="50" rx="7" class="caja"/>
+<rect x="652" y="282" width="16" height="14" rx="2" class="k-red"/>
+<rect x="670" y="282" width="16" height="14" rx="2" class="k-red"/>
+<rect x="688" y="282" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="706" y="282" width="16" height="14" rx="2" class="caja"/>
+<rect x="724" y="282" width="16" height="14" rx="2" class="caja"/>
+<rect x="742" y="282" width="16" height="14" rx="2" class="caja"/>
+<rect x="760" y="282" width="16" height="14" rx="2" class="caja"/>
+<rect x="778" y="282" width="16" height="14" rx="2" class="caja"/>
+<rect x="796" y="282" width="16" height="14" rx="2" class="caja"/>
+<rect x="814" y="282" width="16" height="14" rx="2" class="caja"/>
+<rect x="832" y="282" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<rect x="850" y="282" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<text x="652" y="274" class="t t-m o9b-s">7 libres de 10</text>
+<text x="104" y="348" text-anchor="end" class="t t-b">Viernes</text>
+<rect x="120" y="318" width="240" height="50" rx="7" class="caja"/>
+<rect x="132" y="344" width="16" height="14" rx="2" class="k-red"/>
+<rect x="150" y="344" width="16" height="14" rx="2" class="k-red"/>
+<rect x="168" y="344" width="16" height="14" rx="2" class="k-red"/>
+<rect x="186" y="344" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="204" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="222" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="240" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="258" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="276" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="294" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="312" y="344" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<rect x="330" y="344" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<text x="132" y="336" class="t t-m o9b-s">6 libres de 10</text>
+<rect x="380" y="318" width="240" height="50" rx="7" class="caja"/>
+<rect x="392" y="344" width="16" height="14" rx="2" class="k-red"/>
+<rect x="410" y="344" width="16" height="14" rx="2" class="k-red"/>
+<rect x="428" y="344" width="16" height="14" rx="2" class="k-fis"/>
+<rect x="446" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="464" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="482" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="500" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="518" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="536" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="554" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="572" y="344" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<rect x="590" y="344" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<text x="392" y="336" class="t t-m o9b-s">7 libres de 10</text>
+<rect x="640" y="318" width="240" height="50" rx="7" class="caja"/>
+<rect x="652" y="344" width="16" height="14" rx="2" class="k-red"/>
+<rect x="670" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="688" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="706" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="724" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="742" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="760" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="778" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="796" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="814" y="344" width="16" height="14" rx="2" class="caja"/>
+<rect x="832" y="344" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<rect x="850" y="344" width="16" height="14" rx="2" class="fl-muted" style="opacity:.45"/>
+<text x="652" y="336" class="t t-m o9b-s">9 libres de 10</text>
+<rect x="20" y="384" width="860" height="70" rx="8" class="c-red" style="opacity:.9"/>
+<text x="36" y="406" class="t t-b o9b-s">La cuenta de una franja en la zona Norte</text>
+<text x="36" y="424" class="t o9b-s">8 cuadrillas × 3 h = 24 h de técnico = 12 trabajos de 2 h (1,5 h de alta y 0,5 h de traslado).</text>
+<text x="36" y="442" class="t o9b-s">2 se guardan para urgencias y 10 se venden; cuando se toman los 10, la franja deja de ofrecerse.</text>
+</svg></div><figcaption><b>La agenda de la zona Norte en una semana.</b> Cada fila es un día, de lunes a viernes; cada columna, una franja (9 a 12, 12 a 15 y 15 a 18). Dentro de cada celda, una barra muestra cuánta capacidad está tomada: azul para altas, naranja para reparaciones y gris para la parte reservada a urgencias, que no se vende. Las celdas llenas aparecen tachadas: ya no se ofrecen a la venta. La estrella marca la cita de Carmen, el jueves de 9 a 12. Abajo, la cuenta de una franja: ocho cuadrillas, tres horas, dos horas por alta con traslado.</figcaption></figure><div class="prose"><p>En la API TMF646, este diálogo tiene dos pasos. El primero, <code>searchTimeSlot</code> (buscar franjas), recibe la dirección, el tipo de trabajo y el rango de fechas, y devuelve las franjas disponibles. El segundo, <code>appointment</code> (cita), reserva la franja elegida. La cita tiene su propio ciclo de vida: <b>inicializada</b> (<i>initialized</i>), <b>confirmada</b> (<i>confirmed</i>), <b>completada</b> (<i>completed</i>), <b>cancelada</b> (<i>cancelled</i>) o <b>fallida</b> (<i>failed</i>), cuando la visita ocurrió pero el trabajo no se pudo hacer.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Lee el contrato de una cita técnica</h3></div><p>El TM Forum publica gratis en GitHub la especificación de su API de citas, TMF646. Vas a descargarla y ver qué estados puede tener una cita y qué operaciones ofrece. Solo descargas un archivo de texto a tu carpeta actual.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -sL -o tmf646.json https://raw.githubusercontent.com/tmforum-apis/TMF646_AppointmentManagement/main/TMF646-Appointment-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d = Get-Content tmf646.json -Raw | ConvertFrom-Json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.definitions.AppointmentStateType.enum</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.definitions.SearchTimeSlotStateType.enum</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.paths.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.definitions.Appointment.properties.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -sL -o tmf646.json https://raw.githubusercontent.com/tmforum-apis/TMF646_AppointmentManagement/main/TMF646-Appointment-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -A 9 '"AppointmentStateType": {' tmf646.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -A 8 '"SearchTimeSlotStateType": {' tmf646.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -o '"/[a-zA-Z]*"' tmf646.json | sort -u</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Ubica los cinco estados de una cita y piensa qué evento del mundo real lleva a cada uno: el cliente confirma, el técnico termina, el cliente no estaba.</span></li><li><span>Mira las dos direcciones principales de la API: <code>/searchTimeSlot</code> y <code>/appointment</code>. La primera pregunta, la segunda reserva.</span></li><li><span>Si usaste PowerShell, revisa la lista de campos de una cita: busca <code>validFor</code> (la franja), <code>relatedPlace</code> (la dirección) y <code>relatedEntity</code> (con qué otra cosa está relacionada, por ejemplo la orden de trabajo). Borra el archivo cuando termines.</span></li></ol><p><b>Qué observar:</b> buscar franjas y reservar una son operaciones separadas, y eso explica por qué a veces la página ofrece una franja que al confirmar ya no existe: otro cliente la tomó en el medio, el mismo problema de concurrencia que el capítulo 5 vio con los puertos. Que exista el estado <code>failed</code>, distinto de <code>cancelled</code>, también enseña algo: una cita puede cumplirse (el técnico fue) y aun así no lograr el trabajo. Si ves otros nombres, puede que el TM Forum haya publicado una versión más nueva en el mismo repositorio.</p></div></section>
+<section><h2>Despacho y rutas: quién va a dónde y en qué orden</h2><div class="prose"><p>Agendar promete una franja; <b>despachar</b> (<i>dispatch</i>) decide quién la cumple. La noche anterior, o de madrugada, el sistema de campo toma todas las órdenes del día siguiente y las reparte entre las cuadrillas disponibles. Durante el día, el despacho sigue: entra una reparación urgente, un técnico se atrasa, otro termina antes.</p><p>Para cada orden, el sistema busca la cuadrilla que cumple tres condiciones: <b>tiene la habilidad</b> que la orden pide, <b>trabaja en esa zona</b> y <b>le alcanza el tiempo</b> para llegar dentro de la franja sin romper sus otras citas. Entre las que cumplen, elige la que menos kilómetros suma.</p><p>Ordenar las visitas de cada cuadrilla es un problema con nombre propio: el <b>problema de rutas de vehículos con ventanas de tiempo</b> (<i>vehicle routing problem with time windows</i>, <b>VRPTW</b>). Es de los problemas difíciles de la computación: con pocas visitas se puede probar todo, pero con decenas de cuadrillas y cientos de órdenes las combinaciones son demasiadas, y los sistemas usan <b>heurísticas</b> (<i>heuristics</i>), reglas prácticas que encuentran una solución buena sin garantizar la mejor. La más simple es «ir siempre a la visita más cercana que todavía llegue a tiempo»; las herramientas del mercado combinan varias y mejoran la ruta de a poco.</p><p>Y cuando algo cambia a mitad del día, el despacho tiene que avisar al cliente: una franja incumplida sin aviso es una de las quejas más comunes de un operador.</p></div><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Despachador del día</h3></div><p class="hint">Ocho órdenes en el mapa de la zona Norte y tres cuadrillas que salen de la central: Jorge y Marta hacen de todo; Raúl, solo reparaciones y retiros. Asigna cada orden a una cuadrilla y mira la ruta que resulta, la hora de llegada a cada casa y si cae dentro de la franja acordada. Prueba también el botón de despacho automático, que usa la regla de la visita más cercana, y compara: ¿cuántas citas cumple cada plan y cuántos kilómetros recorre?</p><style>
+[id="09-lab-1"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="09-lab-1"] .o9a-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px 14px}
+[id="09-lab-1"] .o9a-grid label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;font:500 .84rem var(--f-display)}
+[id="09-lab-1"] .o9a-grid select{font:inherit;padding:2px 4px;max-width:9.5rem}
+[id="09-lab-1"] .o9a-grid small{display:block;color:var(--muted);font-size:.78rem}
+[id="09-lab-1"] .o9a-tx{fill:var(--ink);font-size:12px}
+[id="09-lab-1"] .o9a-tm{fill:var(--muted);font-size:12px}
+[id="09-lab-1"] .o9a-tb{fill:var(--ink);font:700 12px var(--f-display)}
+[id="09-lab-1"] .o9a-num{fill:var(--card);font:700 12px var(--f-mono)}
+[id="09-lab-1"] .o9a-calle{stroke:var(--grid);stroke-width:6;fill:none}
+[id="09-lab-1"] .o9a-barrio{fill:var(--paper);stroke:var(--line);stroke-dasharray:4 4}
+[id="09-lab-1"] .o9a-ruta{fill:none;stroke-width:2.6;stroke-linejoin:round}
+[id="09-lab-1"] .o9a-tarde{fill:none;stroke:var(--warm);stroke-width:3}
+[id="09-lab-1"] .o9a-viaje{fill:var(--grid)}
+[id="09-lab-1"] .o9a-ven{fill:none;stroke:var(--line);stroke-width:1}
+[id="09-lab-1"] .o9a-eje{stroke:var(--line);stroke-width:1}
+</style>
+<div class="o9a-grid" id="o9a-sel"></div>
+<div class="btns">
+  <button type="button" id="o9a-auto" class="primary">Despacho automático</button>
+  <button type="button" id="o9a-jorge">Todo a Jorge</button>
+  <button type="button" id="o9a-mal">Repartir por turnos</button>
+  <button type="button" id="o9a-borrar">Sin asignar</button>
+</div>
+<div class="legend"><span><i style="background:var(--c-red)"></i>Jorge</span><span><i style="background:var(--c-enl)"></i>Marta</span><span><i style="background:var(--c-tra)"></i>Raúl (solo reparaciones y retiros)</span><span><i style="background:var(--muted)"></i>sin asignar</span><span><i style="background:transparent;border:2px solid var(--warm)"></i>llega fuera de la franja</span></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o9a-mapa" viewBox="0 0 620 330" role="img" aria-label="Mapa de la zona Norte con la central, las ocho órdenes y la ruta de cada cuadrilla"></svg></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o9a-gantt" viewBox="0 0 620 150" role="img" aria-label="Jornada de cada cuadrilla de 8 a 18 horas: traslados en gris y trabajos en color, con la franja acordada de cada cita"></svg></div>
+<div class="readout texto" id="o9a-out" aria-live="polite"></div>
+<p class="hint">Datos inventados: 25 km/h en la ciudad, un alta toma 90 minutos, una reparación 45 y un retiro 30. Las cuadrillas salen de la central a las 8:00 y no tocan el timbre antes de que empiece la franja: si llegan antes, esperan.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Compara dos órdenes de visita en un mapa real</h3></div><p>Vas a medir con un mapa público cuánto cambia el tiempo de una ruta según el orden de las visitas. Usa OpenStreetMap, gratuito y sin registro, con tres direcciones de tu ciudad que conozcas (no hace falta que sean de clientes).</p><ol class="steps"><li><span>Abre <code>https://www.openstreetmap.org/directions</code> y elige el modo en auto.</span></li><li><span>Elige un punto de partida (la «central») y tres destinos: A, B y C. Calcula el tramo de la partida a A, luego de A a B, luego de B a C, y anota el tiempo de cada tramo.</span></li><li><span>Repite con otro orden: partida a C, C a B, B a A.</span></li><li><span>Suma los dos recorridos y compáralos. Agrega a cada visita una hora y media de trabajo y mira a qué hora llegarías a la última en cada caso si sales a las 8:00.</span></li></ol><p><b>Qué observar:</b> el mismo trabajo puede costar media hora más o menos según el orden. Con tres visitas hay seis órdenes posibles; con ocho, más de cuarenta mil, y por eso el despacho real usa heurísticas en lugar de probarlo todo. Fíjate también en que la hora de llegada a la última visita acumula todos los atrasos anteriores: es la que más riesgo tiene de salirse de su franja. Los tiempos del mapa son estimados y no cuentan el tránsito del momento.</p></div></section>
+<section><h2>La app del técnico: pasos, fotos, mediciones y número de serie</h2><div class="prose"><p>El técnico es la punta del OSS en la calle, y su herramienta es una <b>app</b> en el celular o la tableta. Reemplazó a la orden en papel y hace dos trabajos: le <b>entrega</b> al técnico lo que necesita saber y le <b>pide</b> lo que el sistema necesita de vuelta.</p><p>Lo que entrega, en la orden de Carmen:</p><ul><li>El cliente, la dirección, el teléfono y la franja.</li><li>El producto y lo que implica: Internet de 500 Mbps de bajada y 250 de subida, más una línea fija, así que hay que conectar un teléfono a la ONT.</li><li>Los recursos reservados: la caja <code>NAP-ACA-14</code> y su puerto 6, el armario <code>ARM-ACA-01</code> de la entrada del barrio, el puerto PON <code>0/5/3</code> de la <code>OLT-NORTE-1</code>.</li><li>Los pasos, en orden: tender la acometida, colocar la <b>roseta</b> (<i>optical wall outlet</i>), la caja de pared donde termina la fibra dentro de la casa, conectar la ONT, medir, escanear y probar.</li></ul><p>Lo que pide, y que el sistema valida antes de dejar cerrar:</p><ul><li><b>El número de serie de la ONT</b> instalada, escaneado del código de barras de la etiqueta y no escrito a mano: <code>EJMP0002D214</code>.</li><li><b>La potencia óptica</b> (<i>optical power</i>), la cantidad de luz que llega a la casa, medida en <b>dBm</b> (decibelios referidos a un milivatio) con un <b>medidor de potencia</b> (<i>power meter</i>) en la roseta o leída de la propia ONT. Carmen recibe −21,4 dBm. Una ONT GPON de clase B+ funciona entre −8 y −27 dBm, según la norma UIT-T G.984.2; con −21,4 queda dentro del rango y con margen. El curso <a href="https://aaramirez.github.io/gpon/temario.html" target="_blank" rel="noopener">GPON</a> explica de dónde salen esos números.</li><li><b>El puerto realmente usado</b> en la caja. Si el puerto 6 estaba dañado y Jorge usó el 7, el inventario tiene que saberlo.</li><li><b>Fotos</b> de la caja abierta, de la acometida y del equipo instalado, con la hora y la ubicación del celular.</li><li><b>La conformidad del cliente</b>: una firma en la pantalla o un código que le llega a su celular.</li></ul><p>Las validaciones son la parte que más vale. Una app bien hecha no deja escribir una potencia de +5 dBm (imposible en la casa) ni cerrar sin foto de la caja, y compara el número de serie escaneado con dos listas: la de equipos que ese técnico lleva en su camioneta y la de equipos que la OLT está viendo en ese puerto. Si no coincide con ninguna, algo anda mal y conviene saberlo en la casa, no tres horas después.</p><p>Muchas apps también <b>trabajan sin conexión</b> (<i>offline</i>): guardan todo cuando no hay señal y lo mandan cuando vuelve, lo que obliga al sistema a aceptar datos que llegan tarde y en desorden.</p></div></section>
+<section><h2>Cerrar en campo y actualizar el inventario</h2><div class="prose"><p>Cerrar una orden de trabajo no es marcarla como terminada: es <b>devolver al OSS lo que pasó en la calle</b>, con el detalle suficiente para que el resto de la orden siga sola.</p><p>Cuando Jorge aprieta «Cerrar», el sistema de campo hace cuatro cosas, en orden:</p><ol class="steps"><li><span><b>Valida</b> los datos: que la serie exista y esté asignada a la camioneta de Jorge, que la potencia esté en rango, que estén las fotos.</span></li><li><span><b>Actualiza el inventario</b>: la ONT <code>EJMP0002D214</code> pasa de «en camioneta de Jorge» a «instalada en casa 214»; el puerto 6 de <code>NAP-ACA-14</code> pasa de «reservado» a «en uso»; se registra la acometida nueva. El capítulo 3 describe ese ciclo del equipo.</span></li><li><span><b>Cierra la orden de trabajo</b> con un <b>código de cierre</b> (<i>closure code</i>), una etiqueta estándar de cómo terminó: «instalado», «cliente ausente», «sin factibilidad técnica», «falta material».</span></li><li><span><b>Avisa al gestor de órdenes</b>, que con la serie en la mano dispara la activación: dar de alta la ONT en el puerto <code>0/5/3</code> de la <code>OLT-NORTE-1</code>, crear la cuenta en el RADIUS y dejar la configuración en el ACS (capítulo 8).</span></li></ol><p>En muchos operadores la activación ocurre mientras el técnico sigue en la casa. La OLT ve aparecer la ONT con su serie, el orquestador la registra con el número 5 en ese puerto (dirección <code>0/5/3/5</code>), la ONT arma sus VLAN (100 para Internet, 30 para la voz, 50 para la gestión) y Jorge comprueba en la app que la sesión en el <code>BNG-NORTE-1</code> está arriba. Solo entonces se despide. Que el técnico se vaya sabiendo que el cliente ya navega es lo que separa una instalación de una visita.</p></div><figure class="fig fig-esquema" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 940 410" style="min-width:680px" role="img" aria-label="Estados de una orden de trabajo. Camino feliz de izquierda a derecha: creada por el gestor de órdenes con tipo, dirección y duración; agendada con la API de citas en la franja del jueves de 9 a 12; asignada por el despacho a la cuadrilla de Jorge; en camino, con la hora de salida y el GPS; en sitio, con la hora de llegada; y cerrada, cuando la app manda la serie, la potencia, el puerto y las fotos al inventario. Desde en sitio salen tres ramas: cliente ausente y falta material vuelven a agendada con una cita nueva, que cuesta otra visita; sin factibilidad técnica devuelve la orden al gestor de órdenes para que decida. Antes de llegar, el cliente puede cancelar la orden.">
+  <style>.o9c-s{font-size:12px}</style>
+  <defs>
+    <marker id="o9c-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="o9c-fw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+    <marker id="o9c-fm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+  </defs>
+
+  
+  <g class="t o9c-s" text-anchor="middle">
+    <text x="85" y="32" class="t-b t-m">gestor de órdenes</text><text x="85" y="48">tipo, dirección, duración</text>
+    <text x="240" y="32" class="t-b t-m">API de citas</text><text x="240" y="48">franja jue 9–12</text>
+    <text x="395" y="32" class="t-b t-m">despacho</text><text x="395" y="48">cuadrilla de Jorge</text>
+    <text x="550" y="32" class="t-b t-m">app y GPS</text><text x="550" y="48">salida y hora estimada</text>
+    <text x="705" y="32" class="t-b t-m">app</text><text x="705" y="48">hora de llegada</text>
+    <text x="860" y="32" class="t-b t-m">app → inventario</text><text x="860" y="48">serie, dBm, puerto, fotos</text>
+  </g>
+
+  
+  <g class="t t-b" text-anchor="middle">
+    <rect x="20" y="62" width="130" height="44" rx="10" class="c-tra"/><text x="85" y="89">Creada</text>
+    <rect x="175" y="62" width="130" height="44" rx="10" class="c-tra"/><text x="240" y="89">Agendada</text>
+    <rect x="330" y="62" width="130" height="44" rx="10" class="c-tra"/><text x="395" y="89">Asignada</text>
+    <rect x="485" y="62" width="130" height="44" rx="10" class="d-casa"/><text x="550" y="89">En camino</text>
+    <rect x="640" y="62" width="130" height="44" rx="10" class="d-casa"/><text x="705" y="89">En sitio</text>
+    <rect x="795" y="62" width="130" height="44" rx="10" class="c-enl"/><text x="860" y="89">Cerrada</text>
+  </g>
+  <g class="ln s-tra" style="stroke-width:2.2">
+    <line x1="150" y1="84" x2="172" y2="84" marker-end="url(#o9c-fl)"/>
+    <line x1="305" y1="84" x2="327" y2="84" marker-end="url(#o9c-fl)"/>
+    <line x1="460" y1="84" x2="482" y2="84" marker-end="url(#o9c-fl)"/>
+    <line x1="615" y1="84" x2="637" y2="84" marker-end="url(#o9c-fl)"/>
+    <line x1="770" y1="84" x2="792" y2="84" marker-end="url(#o9c-fl)"/>
+  </g>
+  <text x="860" y="124" text-anchor="middle" class="t t-m o9c-s">código: «instalado»</text>
+
+  
+  <path d="M705 106V186M425 186H705M425 186v38M580 186v38M705 186v38" class="ln" style="stroke:var(--warm);stroke-width:2" fill="none"/>
+  <path d="M425 214v12M580 214v12M705 214v12" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#o9c-fw)"/>
+  <text x="715" y="150" class="t o9c-s" style="fill:var(--warm)">el trabajo no se pudo hacer</text>
+  <g class="t t-b o9c-s" text-anchor="middle">
+    <rect x="360" y="228" width="130" height="44" rx="8" class="caja" style="stroke:var(--warm)"/><text x="425" y="255">Cliente ausente</text>
+    <rect x="515" y="228" width="130" height="44" rx="8" class="caja" style="stroke:var(--warm)"/><text x="580" y="255">Falta material</text>
+    <rect x="655" y="228" width="160" height="44" rx="8" class="caja" style="stroke:var(--warm)"/><text x="735" y="248">Sin factibilidad</text><text x="735" y="264">técnica</text>
+  </g>
+  <path d="M705 272v40" class="ln" style="stroke-width:2" marker-end="url(#o9c-fm)"/>
+  <text x="705" y="330" text-anchor="middle" class="t o9c-s">vuelve al gestor de órdenes</text>
+  <text x="705" y="346" text-anchor="middle" class="t t-m o9c-s">que decide: otro puerto, obra o cancelar (capítulo 6)</text>
+
+  
+  <path d="M425 272v32M580 272v32H270V110" class="ln" style="stroke:var(--warm);stroke-width:2" fill="none" marker-end="url(#o9c-fw)"/>
+  <path d="M425 304H560" class="ln" style="stroke:var(--warm);stroke-width:2" fill="none"/>
+  <text x="290" y="324" class="t t-b o9c-s" style="fill:var(--warm)">nueva cita = otra visita</text>
+
+  
+  <path d="M200 106v116" class="ln ln-d" style="stroke-width:2" marker-end="url(#o9c-fm)"/>
+  <rect x="60" y="226" width="170" height="44" rx="8" class="caja"/>
+  <text x="145" y="246" text-anchor="middle" class="t t-b o9c-s">Cancelada</text>
+  <text x="145" y="262" text-anchor="middle" class="t t-m o9c-s">por el cliente</text>
+  <text x="145" y="290" text-anchor="middle" class="t t-m o9c-s">en cualquier momento</text>
+  <text x="145" y="306" text-anchor="middle" class="t t-m o9c-s">antes de llegar</text>
+
+  <text x="470" y="392" text-anchor="middle" class="t t-m o9c-s">Cada vuelta por «Agendada» suma días de espera para el cliente y horas de técnico para el operador: por eso se mide la instalación al primer intento.</text>
+</svg></div><figcaption><b>La vida de una orden de trabajo.</b> De izquierda a derecha, los estados del camino feliz: creada, agendada, asignada, en camino, en sitio y cerrada. Debajo de cada estado, qué sistema lo cambia y qué dato deja (la franja, la cuadrilla, la hora de salida con el GPS, la llegada, la serie y la potencia). Hacia abajo salen las ramas que no terminan en «instalado»: cliente ausente y falta material, que vuelven a «agendada» con una cita nueva; sin factibilidad técnica, que devuelve la orden al gestor (capítulo 6) para que decida, y cancelada por el cliente. Las flechas de vuelta muestran que una orden puede pasar más de una vez por la agenda, y cada vuelta cuesta una visita.</figcaption></figure><div class="prose"><h3>Cuando el dato que vuelve está mal</h3><p>Ahora el caso que todo operador conoce. En la misma semana, otra cuadrilla instala en la casa 231 de Las Acacias. El técnico conecta la ONT <code>EJMP0002E531</code>, pero en lugar de escanearla escribe la serie a mano y se le invierten dos dígitos: carga <code>EJMP0002E351</code>. La app no la compara con nada y deja cerrar.</p><p>Lo que sigue es una cadena. El gestor de órdenes recibe el cierre y manda a la activación dar de alta la ONT <code>EJMP0002E351</code> en el puerto. La OLT obedece, pero esa ONT no está conectada en ese puerto: la que está es la <code>E531</code>, que la OLT muestra como <b>no autorizada</b> (<i>unauthorized</i>), una ONT que se presenta y que nadie dio de alta. El cliente no tiene servicio. La orden cae a la bandeja de <b>fallout</b>, las órdenes trabadas que necesitan a una persona (capítulo 6). Y en el inventario quedaron dos mentiras: la ONT <code>E351</code> figura instalada en la casa 231, aunque sigue en la bodega o en otra camioneta, y la <code>E531</code> figura en bodega, aunque está colgada en una pared.</p><p>Arreglarlo cuesta una llamada del cliente, una persona en la bandeja que compare lo que ve la OLT con lo que dice el inventario, una corrección de datos y, a veces, una segunda visita. Prevenirlo cuesta una validación en la app. Pruébalo tú.</p></div><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cierre con datos malos</h3></div><p class="hint">Eres el técnico de la casa 231. Elige cómo cargas el número de serie (escaneado, escrito a mano con un error o sin cargar) y si la app valida contra lo que ve la OLT. Aprieta «Cerrar orden» y sigue la cadena paso a paso: qué recibe el gestor de órdenes, qué hace la OLT, qué queda en el inventario y cuánto cuesta arreglarlo.</p><style>
+[id="09-lab-2"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="09-lab-2"] .o9b-n rect{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+[id="09-lab-2"] .o9b-n text{fill:var(--ink);font:600 13px var(--f-display)}
+[id="09-lab-2"] .o9b-n .sub{fill:var(--muted);font:500 12px var(--f-display)}
+[id="09-lab-2"] .o9b-n.act rect{stroke:var(--accent);stroke-width:3.5;fill:var(--accent-soft)}
+[id="09-lab-2"] .o9b-n.err rect{stroke:var(--warm);stroke-width:3.5;fill:var(--warm-soft)}
+[id="09-lab-2"] .o9b-n.ok rect{stroke:var(--good);stroke-width:3.5;fill:var(--good-soft)}
+[id="09-lab-2"] .o9b-n.hecho rect{stroke:var(--accent);stroke-width:2}
+[id="09-lab-2"] .o9b-fl{stroke:var(--line);stroke-width:2.4;fill:none}
+[id="09-lab-2"] .o9b-fl.on{stroke:var(--accent)}
+[id="09-lab-2"] .o9b-fl.err{stroke:var(--warm)}
+[id="09-lab-2"] .o9b-fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+[id="09-lab-2"] .o9b-ficha{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--paper);font-size:.86rem}
+[id="09-lab-2"] .o9b-ficha b{display:block;font:700 .8rem var(--f-display);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+[id="09-lab-2"] .o9b-ficha code{font-size:.82rem}
+[id="09-lab-2"] .o9b-mal{color:var(--warm);font-weight:600}
+[id="09-lab-2"] .o9b-bien{color:var(--good);font-weight:600}
+</style>
+<div class="opciones">
+  <label>Cómo carga el técnico la serie
+    <select id="o9b-modo">
+      <option value="scan">Escanea el código de barras: EJMP0002E531</option>
+      <option value="inv" selected>La escribe a mano y invierte dos dígitos: EJMP0002E351</option>
+      <option value="letra">La escribe a mano con letras O en lugar de ceros: EJMPOOO2E531</option>
+      <option value="nada">No la carga</option>
+    </select></label>
+  <label><span><input type="checkbox" id="o9b-val"> La app compara la serie con las ONT que la OLT ve en el puerto</span></label>
+</div>
+<div class="btns">
+  <button type="button" id="o9b-sig" class="primary">Cerrar orden ▶</button>
+  <button type="button" id="o9b-ini">Volver a empezar</button>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o9b-svg" viewBox="0 0 640 130" role="img" aria-label="La cadena del cierre: app del técnico, sistema de campo, inventario, activación y OLT; se resalta el paso actual"></svg></div>
+<div class="o9b-fichas">
+  <div class="o9b-ficha"><b>Inventario</b><div id="o9b-inv"></div></div>
+  <div class="o9b-ficha"><b>OLT-NORTE-1, puerto 0/5/3</b><div id="o9b-olt"></div></div>
+  <div class="o9b-ficha"><b>Casa 231</b><div id="o9b-casa"></div></div>
+</div>
+<div class="readout texto" id="o9b-out" aria-live="polite"></div></div></section>
+<section><h2>Materiales y bodega móvil</h2><div class="prose"><p>Para instalar, Jorge necesita cosas: una ONT, un rollo de acometida, conectores, una roseta, grapas. Todo eso sale de una bodega, viaja en su camioneta y una parte termina en la casa del cliente. El OSS tiene que saber dónde está cada cosa, aunque no todas se cuentan igual.</p><p>Los materiales se dividen en dos clases. Los <b>serializados</b> (<i>serialized</i>) tienen un número de serie único y se siguen uno por uno: la ONT es el ejemplo principal, porque además de costar dinero, la red la reconoce por su serie. Los <b>no serializados</b> (<i>non-serialized</i>) se cuentan por cantidad: metros de acometida, cantidad de conectores. De los primeros se sabe en qué camioneta o en qué casa está cada uno; de los segundos, cuántos hay en cada lugar.</p><p>La camioneta funciona como una <b>bodega móvil</b> (<i>van stock</i>): cada técnico tiene asignado un stock que el sistema descuenta cuando cierra una orden. Así se puede saber, antes del despacho, si la cuadrilla de Jorge lleva el material que piden sus cinco visitas del día, y reponerlo al final de la jornada. La ONT de Carmen hace este recorrido en el inventario:</p></div><figure class="fig fig-esquema" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 930 400" style="min-width:680px" role="img" aria-label="El camino de la ONT EJMP0002D214 en el inventario. El fabricante la entrega a la bodega central con una guía de recepción y queda en bodega; sale a la camioneta de Jorge con una salida firmada y queda en camioneta; se instala en la casa 214 con el cierre de la orden de trabajo y queda instalada en el puerto 0/5/3/5. Si Carmen se da de baja, una orden de retiro la devuelve a la bodega, donde se prueba y se reacondiciona o se retira. El tramo de la camioneta a la casa está en naranja: con una serie mal cargada, el inventario mueve una ONT que no se movió.">
+  <style>.o9d-s{font-size:12px}</style>
+  <defs>
+    <marker id="o9d-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="o9d-fw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+    <symbol id="o9d-ont" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="10" rx="1.6"/><path d="M8 12h.01M11 12h.01M14 12h.01"/><path d="M12 18v3.5"/><circle cx="12" cy="4.5" r="1.6"/></g></symbol>
+  </defs>
+
+  
+  <rect x="20" y="110" width="130" height="62" rx="10" class="caja"/>
+  <text x="85" y="137" text-anchor="middle" class="t t-b">Fabricante</text><text x="85" y="156" text-anchor="middle" class="t t-m o9d-s">marca A</text>
+  <rect x="240" y="110" width="160" height="62" rx="10" class="c-tra"/>
+  <text x="320" y="137" text-anchor="middle" class="t t-b">Bodega central</text><text x="320" y="156" text-anchor="middle" class="t t-m o9d-s">central Norte</text>
+  <rect x="490" y="110" width="160" height="62" rx="10" class="c-tra"/>
+  <text x="570" y="137" text-anchor="middle" class="t t-b">Camioneta</text><text x="570" y="156" text-anchor="middle" class="t t-m o9d-s">bodega móvil de Jorge</text>
+  <rect x="740" y="110" width="170" height="62" rx="10" class="d-casa"/>
+  <use href="#o9d-ont" x="750" y="124" width="30" height="30" class="ico"/>
+  <text x="786" y="137" class="t t-b">Casa 214</text><text x="786" y="156" class="t t-m o9d-s">Las Acacias</text>
+
+  
+  <rect x="330" y="20" width="270" height="30" rx="15" class="caja"/>
+  <text x="465" y="40" text-anchor="middle" class="t t-mono t-b o9d-s">ONT EJMP0002D214</text>
+
+  
+  <text x="195" y="88" text-anchor="middle" class="t o9d-s">guía de</text><text x="195" y="102" text-anchor="middle" class="t o9d-s">recepción</text>
+  <line x1="150" y1="141" x2="236" y2="141" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o9d-fl)"/>
+  <text x="445" y="88" text-anchor="middle" class="t o9d-s">salida</text><text x="445" y="102" text-anchor="middle" class="t o9d-s">firmada</text>
+  <line x1="400" y1="141" x2="486" y2="141" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o9d-fl)"/>
+  <text x="695" y="88" text-anchor="middle" class="t o9d-s" style="fill:var(--warm)">cierre de la</text><text x="695" y="102" text-anchor="middle" class="t o9d-s" style="fill:var(--warm)">orden de trabajo</text>
+  <line x1="650" y1="141" x2="736" y2="141" class="ln" style="stroke:var(--warm);stroke-width:3" marker-end="url(#o9d-fw)"/>
+
+  
+  <g class="t t-mono o9d-s" text-anchor="middle">
+    <text x="320" y="196">en bodega</text>
+    <text x="570" y="196">en camioneta</text>
+    <text x="825" y="196">instalada</text>
+    <text x="825" y="212">0/5/3/5</text>
+  </g>
+  <text x="20" y="196" class="t t-xs t-b t-m">ESTADO EN EL INVENTARIO:</text>
+
+  
+  <rect x="490" y="232" width="250" height="46" rx="8" class="caja" style="stroke:var(--warm)"/>
+  <text x="615" y="251" text-anchor="middle" class="t o9d-s" style="fill:var(--warm)">Con una serie mal cargada, el inventario</text>
+  <text x="615" y="267" text-anchor="middle" class="t o9d-s" style="fill:var(--warm)">mueve una ONT que no se movió</text>
+
+  
+  <path d="M860 220V330H404" class="ln s-tra" style="stroke-width:2.2" fill="none" marker-end="url(#o9d-fl)"/>
+  <text x="640" y="322" text-anchor="middle" class="t o9d-s">orden de retiro, si Carmen se da de baja (capítulo 11)</text>
+  <rect x="240" y="300" width="160" height="62" rx="10" class="c-tra"/>
+  <text x="320" y="324" text-anchor="middle" class="t t-b o9d-s">Bodega: se prueba</text><text x="320" y="342" text-anchor="middle" class="t t-m o9d-s">reacondicionada</text><text x="320" y="356" text-anchor="middle" class="t t-m o9d-s">o retirada</text>
+  <path d="M320 300v-82" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o9d-fl)"/>
+  <text x="330" y="262" class="t t-m o9d-s">vuelve a servir</text>
+  <text x="465" y="390" text-anchor="middle" class="t t-m o9d-s">Arriba de cada flecha, el documento que mueve el equipo. Abajo de cada lugar, el estado que el inventario le da.</text>
+</svg></div><figcaption><b>El camino de una ONT, de la bodega a la casa y de vuelta.</b> De izquierda a derecha: la bodega central recibe la ONT <code>EJMP0002D214</code> del fabricante; pasa a la camioneta de Jorge con una salida firmada; se instala en la casa 214 con el cierre de la orden de trabajo; si un día Carmen se da de baja, vuelve con una orden de retiro a la bodega, donde se prueba y se reacondiciona o se da de baja. Arriba de cada flecha, el documento que mueve el equipo de un lugar a otro; abajo, el estado del equipo en el inventario. El tramo marcado en naranja es el que se rompe con una serie mal cargada: el inventario mueve una ONT que no se movió.</figcaption></figure><div class="prose"><p>El costo y la compra de cada ONT viven en el <b>ERP</b> (<i>Enterprise Resource Planning</i>, planificación de recursos de la empresa), el sistema de finanzas, compras y bodegas (curso <a href="https://aaramirez.github.io/sistemas-erp/temario.html" target="_blank" rel="noopener">Sistemas ERP</a>). El OSS necesita saber dónde está la ONT; el ERP, cuánto vale. Cuando no coinciden, aparecen equipos «perdidos» que en realidad están instalados con la serie equivocada.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región tenía, cada mes, varios cientos de órdenes de alta en la bandeja de fallout con el mismo motivo: «la ONT no aparece en la OLT». Al revisarlas, la gran mayoría tenía la serie mal cargada en campo: dígitos invertidos, una O en lugar de un cero, la serie del equipo de la caja de al lado. La solución tuvo tres partes: el escaneo del código de barras pasó a ser obligatorio, la app empezó a comparar la serie con las ONT no autorizadas que la OLT veía en ese puerto antes de dejar cerrar, y la bodega dejó de entregar equipos sin registrarlos en la camioneta del técnico. Las órdenes trabadas por ese motivo casi desaparecieron, y con ellas una buena parte de las segundas visitas.</p></div></section>
+<section><h2>Indicadores: instalación al primer intento, puntualidad y órdenes por cuadrilla</h2><div class="prose"><p>Lo que no se mide no se mejora, y el trabajo de campo tiene unos pocos indicadores que todas las áreas miran.</p><p><b>Instalación al primer intento</b> (<i>first-time right</i>, <b>FTR</b>). De todas las altas que se visitaron, cuántas quedaron funcionando en esa primera visita. Se calcula como altas completas en la primera visita ÷ altas visitadas. Una visita que termina en «cliente ausente», «falta material» o «sin factibilidad» la baja. Es el indicador más caro de todos, porque cada segunda visita cuesta horas de técnico y días de espera del cliente.</p><p><b>Puntualidad</b> (<i>on-time arrival</i>). De todas las citas, en cuántas el técnico llegó dentro de la franja acordada. Depende del despacho más que del técnico: una ruta mal armada hace llegar tarde aunque el técnico no pierda un minuto.</p><p><b>Órdenes por cuadrilla por día</b> (<i>jobs per crew per day</i>). La productividad. Sube con buenas rutas y buen material, pero subirla a costa de apurar instalaciones suele bajar el siguiente indicador.</p><p><b>Reincidencia</b> (<i>repeat visits</i>). De las instalaciones de un mes, cuántas tuvieron una falla o una visita de reparación en los treinta días siguientes. Una instalación con la acometida mal fijada o un conector sucio funciona el día de la visita y falla a la semana. Es el indicador que mide la calidad del trabajo y no solo su velocidad.</p><p>Los cuatro salen de los datos que la app recoge: los estados con su hora, los códigos de cierre, la ubicación al llegar. Sin la hora real de llegada no hay puntualidad, y con códigos de cierre en texto libre no se pueden contar las causas.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en ventas o en atención, la franja que le ofreces al cliente viene de la capacidad real de las cuadrillas: si no aparece la del sábado es porque está llena, no porque el sistema falle. Si un cliente dice «el técnico no vino», mira el estado de la orden de trabajo antes de reagendar: «en camino» con la ubicación del GPS es una conversación distinta de «sin asignar». Si trabajas en campo, escanear la serie en lugar de escribirla te ahorra la llamada de mañana. Y si trabajas en sistemas, la validación más rentable que puedes agregar a una app de campo es comparar la serie con lo que la OLT ve en ese puerto.</p></div><div class="prose"><p>Lo que te llevas de este capítulo cabe en una frase: <b>lo que el técnico registra en campo es el inventario de mañana.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cómo decide el OSS si una orden de servicio necesita una visita?</summary><p>Con las reglas del catálogo de servicios y lo que dice el inventario: si en la dirección no hay acometida o ONT registradas, la receta agrega una orden de trabajo de campo. Un cambio de plan, en cambio, solo toca perfiles de la red.</p></details><details><summary>¿Qué tres cosas cruza el sistema de campo para ofrecer una franja horaria?</summary><p>La capacidad de horas de técnico libres en la zona y el día, la habilidad que pide el trabajo y la duración estimada de la visita.</p></details><details><summary>¿Qué diferencia hay entre agendar y despachar?</summary><p>Agendar compromete una franja con el cliente; despachar decide qué cuadrilla la cumple y en qué orden dentro de su ruta, y se ajusta durante el día.</p></details><details><summary>Nombra cuatro datos que la app del técnico debe devolver al cerrar un alta.</summary><p>El número de serie de la ONT instalada (escaneado), la potencia óptica medida, el puerto realmente usado en la caja, las fotos y la conformidad del cliente.</p></details><details><summary>Una ONT recibe −28,5 dBm en la roseta. ¿Debería la app dejar cerrar el alta como «instalado»?</summary><p>No. Está por debajo de −27 dBm, el límite de una ONT GPON clase B+: puede funcionar a ratos o no funcionar, y hay que revisar conectores, empalmes o la acometida antes de cerrar.</p></details><details><summary>¿Por qué una serie mal escrita deja dos errores en el inventario y no uno?</summary><p>Porque marca como instalada una ONT que sigue en bodega o en otra camioneta, y deja en bodega la que de verdad quedó colgada en la casa. Además, la activación falla porque la OLT no ve la serie que se cargó.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un medidor de potencia PON y por qué mide a una longitud de onda específica (por ejemplo, 1.490 nm)?<small>Pista: busca «PON power meter 1490 1577 nm».</small></li><li>¿Qué es el problema del viajante y por qué se dice que es «NP-difícil»?<small>Pista: busca «travelling salesman problem NP-hard».</small></li><li>¿Cómo funciona la geocodificación, que convierte una dirección escrita en coordenadas en un mapa?<small>Pista: busca «geocoding Nominatim OpenStreetMap».</small></li><li>¿Qué información guarda un código de barras Code 128 o un código QR en la etiqueta de un equipo?<small>Pista: busca «Code 128 vs QR code serial number label».</small></li><li>¿Qué es la sincronización con resolución de conflictos en una app que trabaja sin conexión?<small>Pista: busca «offline-first sync conflict resolution».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/gestion-de-servicio-en-campo/temario.html" target="_blank" rel="noopener">Gestión de servicio en campo: el curso completo de la cuadrilla y su sistema <small>curso</small></a><a class="vid" href="https://aaramirez.github.io/telco/36-oss.html" target="_blank" rel="noopener">OSS: del pedido al servicio funcionando, capítulo 36 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/telco/40-una-instalacion-sin-tocar-nada.html" target="_blank" rel="noopener">Una instalación sin tocar nada, capítulo 40 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF646_AppointmentManagement" target="_blank" rel="noopener">TMF646 Appointment Management: especificación en GitHub (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Vehicle_routing_problem" target="_blank" rel="noopener">Vehicle routing problem (Wikipedia, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const C={x:1,y:4.5};
+  const O=[
+    {n:1,q:'Carmen, casa 214',t:'alta',f:0,x:4.6,y:2.6},
+    {n:2,q:'Casa 231, Las Acacias',t:'alta',f:0,x:6.0,y:3.4},
+    {n:3,q:'Altos del Norte 12',t:'reparación',f:0,x:9.4,y:1.4},
+    {n:4,q:'Centro, edificio Sur',t:'alta',f:1,x:8.2,y:5.2},
+    {n:5,q:'Villa Sol 33',t:'alta',f:1,x:12.6,y:7.0},
+    {n:6,q:'Casa 207, Las Acacias',t:'reparación',f:1,x:4.0,y:4.0},
+    {n:7,q:'Parque Norte 5',t:'retiro',f:2,x:11.4,y:2.2},
+    {n:8,q:'Villa Sol 48',t:'alta',f:2,x:13.4,y:6.0}
+  ];
+  const DUR={'alta':90,'reparación':45,'retiro':30};
+  const FR=[[540,720],[720,900],[900,1080]], FRL=['9–12','12–15','15–18'];
+  const CU=[{id:'J',n:'Jorge',c:'--c-red'},{id:'M',n:'Marta',c:'--c-enl'},{id:'R',n:'Raúl',c:'--c-tra',sk:['reparación','retiro']}];
+  const puede=(c,o)=>!c.sk||c.sk.indexOf(o.t)>=0;
+  const VEL=25, INI=480, FIN=1080;
+  const km=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)*1.3; // factor de calles
+  const hm=m=>{m=Math.round(m);return Math.floor(m/60)+':'+String(m%60).padStart(2,'0');};
+  const X=x=>20+x*42, Y=y=>20+y*40;
+  let asig=O.map(()=>'');
+  // controles
+  $('#o9a-sel').innerHTML=O.map((o,i)=>'<label><span>'+o.n+'. '+o.q+'<small>'+o.t+' · franja '+FRL[o.f]+'</small></span><select id="o9a-s'+i+'" aria-label="Cuadrilla para la orden '+o.n+'"><option value="">sin asignar</option>'+CU.map(c=>'<option value="'+c.id+'">'+c.n+(c.sk?' (rep.)':'')+'</option>').join('')+'</select></label>').join('');
+  // ordena las visitas de una cuadrilla: por franja y, dentro de la franja, la más cercana
+  function ruta(ids){
+    const pend=ids.slice(), seq=[]; let pos=C;
+    while(pend.length){
+      const fmin=Math.min(...pend.map(i=>O[i].f));
+      let best=-1,bd=1e9;
+      pend.forEach(i=>{if(O[i].f===fmin){const d=km(pos,O[i]);if(d<bd){bd=d;best=i;}}});
+      seq.push(best);pos=O[best];pend.splice(pend.indexOf(best),1);
+    }
+    return seq;
+  }
+  function simular(seq){
+    let t=INI,pos=C,tot=0;const v=[];
+    seq.forEach(i=>{const o=O[i],d=km(pos,o),via=d/VEL*60,lleg=t+via,ini=Math.max(lleg,FR[o.f][0]);
+      v.push({i,sal:t,lleg,ini,fin:ini+DUR[o.t],ok:lleg<=FR[o.f][1]});tot+=d;t=ini+DUR[o.t];pos=o;});
+    const vuelta=km(pos,C);tot+=vuelta;
+    return {v,km:tot,fin:t+vuelta/VEL*60};
+  }
+  function auto(){
+    const est=CU.map(()=>({t:INI,pos:C}));const res=O.map(()=>'');
+    const orden=O.map((o,i)=>i).sort((a,b)=>O[a].f-O[b].f||km(C,O[a])-km(C,O[b]));
+    orden.forEach(i=>{const o=O[i];let best=-1,bt=1e9,bk=1e9;
+      est.forEach((e,k)=>{if(!puede(CU[k],o))return;const d=km(e.pos,o),lleg=e.t+d/VEL*60;const cost=Math.max(lleg,FR[o.f][0])+d*4+(lleg<=FR[o.f][1]?0:1e5);
+        if(cost<bt){bt=cost;best=k;}});
+      const e=est[best],lleg=e.t+km(e.pos,o)/VEL*60;e.t=Math.max(lleg,FR[o.f][0])+DUR[o.t];e.pos=o;res[i]=CU[best].id;});
+    return res;
+  }
+  function pinta(){
+    asig=O.map((o,i)=>$('#o9a-s'+i).value);
+    const rs={};let cum=0,asg=0,kmT=0;const tardes=[],sobre=[],nohab=[];
+    CU.forEach(c=>{const ids=O.map((o,i)=>i).filter(i=>asig[i]===c.id);const s=simular(ruta(ids));rs[c.id]=s;
+      s.v.forEach(v=>{asg++;if(!puede(c,O[v.i])){v.ok=false;nohab.push(O[v.i].n+' ('+O[v.i].t+')');}else if(v.ok)cum++;else tardes.push(O[v.i].n+' ('+c.n+', llega '+hm(v.lleg)+')');});
+      if(ids.length)kmT+=s.km; if(s.fin>FIN+1)sobre.push(c.n+' vuelve a las '+hm(s.fin));});
+    // mapa
+    let h='<rect x="160" y="86" width="150" height="112" rx="10" class="o9a-barrio"/><text x="166" y="102" class="o9a-tm">Las Acacias</text>';
+    h+='<path d="M20 200H600M240 20V320M420 20V320M20 80H600M20 290H600" class="o9a-calle"/>';
+    h+='<rect x="'+(X(C.x)-16)+'" y="'+(Y(C.y)-16)+'" width="32" height="32" rx="6" style="fill:var(--ink)"/><text x="'+X(C.x)+'" y="'+(Y(C.y)+4)+'" text-anchor="middle" class="o9a-num">C</text><text x="'+X(C.x)+'" y="'+(Y(C.y)+32)+'" text-anchor="middle" class="o9a-tb">central Norte</text>';
+    CU.forEach(c=>{const s=rs[c.id];if(!s.v.length)return;let p='M'+X(C.x)+' '+Y(C.y);s.v.forEach(v=>{p+='L'+X(O[v.i].x)+' '+Y(O[v.i].y);});p+='L'+X(C.x)+' '+Y(C.y);
+      h+='<path d="'+p+'" class="o9a-ruta" style="stroke:var('+c.c+')"/>';});
+    O.forEach((o,i)=>{const c=CU.find(k=>k.id===asig[i]);const col=c?'var('+c.c+')':'var(--muted)';
+      let ok=true;if(c){const v=rs[c.id].v.find(v=>v.i===i);ok=v.ok;}
+      if(!ok)h+='<circle cx="'+X(o.x)+'" cy="'+Y(o.y)+'" r="17" class="o9a-tarde"/>';
+      h+='<circle cx="'+X(o.x)+'" cy="'+Y(o.y)+'" r="12" style="fill:'+col+'"/><text x="'+X(o.x)+'" y="'+(Y(o.y)+4)+'" text-anchor="middle" class="o9a-num">'+o.n+'</text>';
+      h+=(o.x>11?'<text x="'+(X(o.x)-16)+'" text-anchor="end"':'<text x="'+(X(o.x)+16)+'"')+' y="'+(Y(o.y)-12)+'" class="o9a-tm">'+FRL[o.f]+'</text>';});
+    h+='<text x="20" y="318" class="o9a-tm">distancia en línea recta × 1,3 por las calles</text>';
+    $('#o9a-mapa').innerHTML=h;
+    // gantt
+    const GX=m=>90+(m-INI)/(FIN+120-INI)*520;
+    let g='';for(let m=INI;m<=FIN+120;m+=120){g+='<line x1="'+GX(m)+'" y1="14" x2="'+GX(m)+'" y2="132" class="o9a-eje" style="stroke-dasharray:2 4"/><text x="'+GX(m)+'" y="146" text-anchor="middle" class="o9a-tm">'+hm(m)+'</text>';}
+    g+='<line x1="'+GX(FIN)+'" y1="10" x2="'+GX(FIN)+'" y2="134" style="stroke:var(--warm);stroke-width:1.5"/><text x="'+(GX(FIN)+4)+'" y="12" class="o9a-tm" style="fill:var(--warm)">fin de turno</text>';
+    CU.forEach((c,k)=>{const y=22+k*38,s=rs[c.id];g+='<text x="8" y="'+(y+16)+'" class="o9a-tb">'+c.n+'</text>';
+      s.v.forEach(v=>{const o=O[v.i];
+        g+='<rect x="'+GX(FR[o.f][0])+'" y="'+(y-3)+'" width="'+(GX(FR[o.f][1])-GX(FR[o.f][0]))+'" height="30" rx="3" class="o9a-ven"/>';
+        g+='<rect x="'+GX(v.sal)+'" y="'+(y+8)+'" width="'+Math.max(1,GX(v.lleg)-GX(v.sal))+'" height="8" class="o9a-viaje"/>';
+        g+='<rect x="'+GX(v.ini)+'" y="'+(y+2)+'" width="'+(GX(v.fin)-GX(v.ini))+'" height="20" rx="3" style="fill:var('+c.c+')'+(v.ok?'':';stroke:var(--warm);stroke-width:3')+'"/>';
+        g+='<text x="'+(GX(v.ini)+4)+'" y="'+(y+16)+'" class="o9a-num">'+o.n+'</text>';});
+      if(s.v.length)g+='<rect x="'+GX(s.v[s.v.length-1].fin)+'" y="'+(y+8)+'" width="'+Math.max(1,GX(s.fin)-GX(s.v[s.v.length-1].fin))+'" height="8" class="o9a-viaje"/>';});
+    $('#o9a-gantt').innerHTML=g;
+    // lectura
+    const sin=asig.filter(a=>!a).length;
+    let r='<span class="'+(asg&&cum===asg&&!sin?'ok':'big')+'">'+cum+' de 8 citas cumplidas en su franja'+(sin?' · '+sin+' sin asignar':'')+'</span>';
+    r+='<span>Kilómetros del día: '+kmT.toFixed(0)+' km entre las tres cuadrillas.</span>';
+    r+='<span>'+CU.map(c=>c.n+': '+rs[c.id].v.length+' visitas'+(rs[c.id].v.length?', vuelve '+hm(rs[c.id].fin):'')).join(' · ')+'</span>';
+    if(tardes.length)r+='<span class="warn">Fuera de la franja: '+tardes.join('; ')+'. Hay que avisar al cliente o reasignar.</span>';
+    if(nohab.length)r+='<span class="warn">Raúl no hace altas: '+(nohab.length>1?'las órdenes '+nohab.join(', ')+' quedarían':'la orden '+nohab[0]+' quedaría')+' sin hacer. Reasígnalas a Jorge o a Marta.</span>';
+    if(sobre.length)r+='<span class="warn">Horas extra: '+sobre.join('; ')+'.</span>';
+    if(!tardes.length&&!sobre.length&&!sin&&!nohab.length)r+='<span>Todas las citas a tiempo y nadie se pasa del turno. Prueba a mover una orden de Villa Sol a la cuadrilla que trabaja en Las Acacias y mira qué pasa con la ruta.</span>';
+    $('#o9a-out').innerHTML=r;
+  }
+  function pon(arr){arr.forEach((v,i)=>{$('#o9a-s'+i).value=v;});pinta();}
+  O.forEach((o,i)=>$('#o9a-s'+i).addEventListener('change',pinta));
+  $('#o9a-auto').addEventListener('click',()=>pon(auto()));
+  $('#o9a-jorge').addEventListener('click',()=>pon(O.map(()=>'J')));
+  $('#o9a-mal').addEventListener('click',()=>pon(O.map((o,i)=>CU[(i+1)%3].id)));
+  $('#o9a-borrar').addEventListener('click',()=>pon(O.map(()=>'')));
+  pon(O.map((o,i)=>CU[i%3].id));
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const NOD=[['App','del técnico'],['Campo','WFM o FSM'],['Inventario','OSS'],['Activación','orquestador'],['OLT','OLT-NORTE-1']];
+  const B='EJMP0002E531',M='EJMP0002E351',L='EJMPOOO2E531';
+  const c=s=>'<code>'+s+'</code>';
+  function pasos(modo,val){
+    const ser=modo==='scan'?B:modo==='inv'?M:modo==='letra'?L:'';
+    const P=[];
+    const inv0={b:'en camioneta del técnico',m:'en bodega central'};
+    if(modo==='nada'){
+      P.push({n:0,e:'err',fin:true,t:'La app no deja cerrar: la serie es un campo obligatorio. El técnico vuelve a la ONT, escanea la etiqueta y recién entonces puede cerrar.',inv:inv0,olt:'olt0',casa:'sin servicio todavía',costo:'2 minutos en la casa.'});
+      return P;
+    }
+    P.push({n:0,e:'act',t:'El técnico aprieta «Cerrar». La app arma el cierre con la serie '+c(ser)+', −20,8 dBm, puerto 2 de la caja NAP-ACA-15 y tres fotos.',inv:inv0,olt:'olt0',casa:'ONT conectada, luz roja de «sin autorizar»'});
+    if(val){
+      P.push({n:4,e:ser===B?'ok':'err',t:ser===B?'La app consulta la OLT: en el puerto 0/5/3 hay una ONT no autorizada con serie '+c(B)+'. Coincide con la cargada.':'La app consulta la OLT: en el puerto 0/5/3 hay una ONT no autorizada con serie '+c(B)+', que no coincide con '+c(ser)+'. La app no deja cerrar y pide revisar la etiqueta.',inv:inv0,olt:'olt0',casa:'ONT conectada, luz roja de «sin autorizar»'});
+      if(ser!==B){
+        P.push({n:0,e:'ok',fin:true,t:'El técnico escanea la etiqueta, la serie pasa a '+c(B)+' y la orden se cierra bien. El error murió en la casa.',inv:{b:'instalada en casa 231',m:'en bodega central'},olt:'olt1',casa:'navega',costo:'unos 2 minutos en la casa, y nadie más se entera.'});
+        return P;
+      }
+    }
+    const existe=ser!==L;
+    P.push({n:1,e:existe?'act':'err',t:existe?'El sistema de campo revisa que la serie exista en la bodega: '+c(ser)+' existe, así que lo acepta. No sabe que es la de otro equipo.':'El sistema de campo no encuentra '+c(ser)+' en ninguna bodega y rechaza el cierre. La validación básica atrapó este error: una O no es un cero.',inv:inv0,olt:'olt0',casa:'ONT conectada, luz roja de «sin autorizar»',fin:!existe,costo:existe?null:'una llamada del sistema al técnico, que corrige en la casa: unos 5 minutos.'});
+    if(!existe)return P;
+    const invOk=ser===B;
+    P.push({n:2,e:invOk?'act':'err',t:invOk?'El inventario mueve '+c(B)+' de la camioneta a la casa 231 y marca el puerto de la caja en uso.':'El inventario mueve '+c(M)+' a la casa 231. Ahora dice dos cosas falsas: '+c(M)+' está instalada (sigue en la bodega) y '+c(B)+' está en la camioneta (está colgada en la pared).',inv:invOk?{b:'instalada en casa 231',m:'en bodega central'}:{b:'en camioneta del técnico',m:'instalada en casa 231'},olt:'olt0',casa:'ONT conectada, luz roja de «sin autorizar»'});
+    P.push({n:3,e:'act',t:'El gestor de órdenes recibe el cierre y pide a la activación: dar de alta la ONT '+c(ser)+' en el puerto 0/5/3, con el perfil de 200 megas.',inv:P[P.length-1].inv,olt:'olt0',casa:'ONT conectada, luz roja de «sin autorizar»'});
+    if(invOk){
+      P.push({n:4,e:'ok',fin:true,t:'La OLT registra '+c(B)+', la ONT conectada contesta, recibe su perfil y sus VLAN, y la sesión sube en el BNG. La verificación pasa y la orden se cierra completa.',inv:{b:'instalada en casa 231',m:'en bodega central'},olt:'olt1',casa:'navega',costo:'ninguno: la serie escaneada no se equivoca.'});
+    }else{
+      P.push({n:4,e:'err',t:'La OLT registra '+c(M)+' en el puerto, pero esa ONT no existe en la fibra: nadie contesta. La que sí está, '+c(B)+', sigue apareciendo como no autorizada.',inv:P[P.length-1].inv,olt:'olt2',casa:'sin servicio'});
+      P.push({n:3,e:'err',fin:true,t:'La verificación falla y la orden cae a la bandeja de fallout. Al día siguiente la clienta llama: «el técnico vino, pero no tengo Internet».',inv:P[P.length-1].inv,olt:'olt2',casa:'sin servicio y llamando',costo:'una llamada a atención, unos 40 minutos de una persona en la bandeja comparando la OLT con el inventario, la corrección de dos registros y, si nadie lo descubre a tiempo, una segunda visita.'});
+    }
+    return P;
+  }
+  const OLT={olt0:'Ve una ONT no autorizada: '+c(B),olt1:'ONT 0/5/3/6: '+c(B)+' <span class="o9b-bien">en línea</span>',olt2:'Registrada '+c(M)+' <span class="o9b-mal">sin respuesta</span><br>No autorizada: '+c(B)};
+  let P=[],k=-1;
+  function arma(){P=pasos($('#o9b-modo').value,$('#o9b-val').checked);k=-1;pinta();}
+  function pinta(){
+    const p=k>=0?P[k]:null;
+    let h='';
+    NOD.forEach((n,i)=>{const x=10+i*128;
+      if(i)h+='<line x1="'+(x-18)+'" y1="62" x2="'+(x-2)+'" y2="62" class="o9b-fl'+(p&&P.slice(0,k+1).some(q=>q.n>=i)?' on':'')+'"/>';
+      let cl='';if(p){if(p.n===i)cl=p.e==='err'?'err':p.e==='ok'?'ok':'act';else if(P.slice(0,k).some(q=>q.n===i))cl='hecho';}
+      h+='<g class="o9b-n '+cl+'"><rect x="'+x+'" y="34" width="110" height="56" rx="9"/><text x="'+(x+55)+'" y="58" text-anchor="middle">'+n[0]+'</text><text x="'+(x+55)+'" y="76" text-anchor="middle" class="sub">'+n[1]+'</text></g>';});
+    h+='<text x="10" y="20" style="fill:var(--muted);font-size:12px">Paso '+(k+1)+' de '+P.length+'</text>';
+    h+='<text x="10" y="116" style="fill:var(--muted);font-size:12px">Orden de alta de la casa 231 · ONT instalada de verdad: '+B+'</text>';
+    $('#o9b-svg').innerHTML=h;
+    const inv=p?p.inv:{b:'en camioneta del técnico',m:'en bodega central'};
+    const m=(s,mal)=>mal?'<span class="o9b-mal">'+s+'</span>':s;
+    const invMal=inv.m.indexOf('instalada')>=0;
+    $('#o9b-inv').innerHTML=c(B)+': '+m(inv.b,invMal)+'<br>'+c(M)+': '+m(inv.m,invMal);
+    $('#o9b-olt').innerHTML=OLT[p?p.olt:'olt0'];
+    const casa=p?p.casa:'ONT conectada, luz roja de «sin autorizar»';
+    $('#o9b-casa').innerHTML=casa==='navega'?'<span class="o9b-bien">navega</span>':casa.indexOf('sin servicio')===0?'<span class="o9b-mal">'+casa+'</span>':casa;
+    if(!p){$('#o9b-out').innerHTML='<span>Elige cómo se carga la serie y aprieta «Cerrar orden» para seguir la cadena paso a paso.</span>';$('#o9b-sig').textContent='Cerrar orden ▶';$('#o9b-sig').disabled=false;return;}
+    let r='<span class="'+(p.e==='err'?'warn':p.e==='ok'?'ok':'big')+'">'+NOD[p.n][0]+'</span><span>'+p.t+'</span>';
+    if(p.fin&&p.costo)r+='<span><b>Costo de este cierre:</b> '+p.costo+'</span>';
+    $('#o9b-out').innerHTML=r;
+    $('#o9b-sig').textContent=p.fin?'Terminó':'Siguiente paso ▶';$('#o9b-sig').disabled=!!p.fin;
+  }
+  $('#o9b-sig').addEventListener('click',()=>{if(k<P.length-1){k++;pinta();}});
+  $('#o9b-ini').addEventListener('click',arma);
+  $('#o9b-modo').addEventListener('change',arma);
+  $('#o9b-val').addEventListener('change',arma);
+  arma();
+})();
+</script>
+</body>
+</html>

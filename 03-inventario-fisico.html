@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inventario físico · OSS: los sistemas que operan la red · OSS: los sistemas que operan la red</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador convierte una venta en un servicio funcionando y lo mantiene vivo: producto, servicio y recurso, inventario físico y lógico, factibilidad y asignación de recursos, la orden de servicio, la orquestación, la activación, la fuerza de campo, la gestión de servicio y el camino hacia la red autónoma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="inventario-fisico">
+<header class="topbar"><a class="brand" href="index.html"><b>OSS</b>: los sistemas que operan la red</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 12</span><h1>Inventario físico: cada equipo, tarjeta y puerto en su lugar</h1><p class="lede">No se puede vender, instalar ni reparar lo que no está registrado. Este capítulo abre el inventario físico de Fibra Ejemplo: qué guarda de cada central, rack, equipo, tarjeta, puerto y ONT, cómo se nombra cada cosa, cómo cambia de estado un equipo a lo largo de su vida y qué pasa cuando el sistema y la calle dejan de coincidir.</p></header>
+<section><div class="prose"><p>Un martes a media mañana, un técnico de la central Norte de Fibra Ejemplo desliza una tarjeta nueva en la ranura 5 de la <code>OLT-NORTE-1</code>. Tiene 16 puertos <b>PON</b> (<i>Passive Optical Network</i>, red óptica pasiva) y ocho módulos ópticos recién puestos: es la tarjeta que va a encender el barrio Las Acacias. En dos minutos la tarjeta prende sus luces verdes. Pero ventas todavía no puede ofrecer fibra en el barrio, porque para los sistemas esa tarjeta <b>no existe</b>.</p><p>Para que exista hace falta que alguien, o algo, la anote en el <b>inventario físico</b> (<i>physical inventory</i>): la tarjeta, su modelo y su número de serie, en qué ranura de qué equipo de qué rack de qué central está, cuántos puertos tiene, cuáles tienen módulo y a qué armario de la calle va la fibra de cada uno. Recién entonces la factibilidad del capítulo 5 puede decir «en la manzana 14 hay puerto», y Carmen Díaz puede comprar su «Hogar 500 + Voz».</p><p>Este capítulo trata de esa memoria de cosas que se pueden tocar: qué se registra, cómo se nombra, cómo cambia de estado, cómo se mantiene al día y qué cuesta cuando se desordena.</p></div></section>
+<section><h2>Qué se registra: del sitio a la ONT</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en la bodega de un supermercado grande. Cada producto tiene su dirección: bodega 2, pasillo 7, estante C, repisa 3, posición 12. Cada caja tiene una etiqueta con su código, y el sistema sabe cuántas hay, cuándo llegaron, cuáles están apartadas para un pedido y cuáles se vencen. Si un reponedor mueve cajas sin registrarlo, el sistema sigue diciendo «hay 40 en el estante C» cuando están en el D, y el pedido de mañana sale incompleto.</p></div><div class="prose"><p>El inventario físico es esa bodega, pero para la red. Registra todo lo que se puede tocar, en una cadena de <b>contención</b> (<i>containment</i>): cada cosa está dentro de otra.</p><ul><li><b>Sitio</b> (<i>site</i>): un lugar con dirección, como la central Norte o un armario de calle. Fibra Ejemplo tiene ocho centrales.</li><li><b>Sala y rack</b>: dentro del sitio, la sala de equipos y el <b>rack</b> (bastidor), el mueble metálico de 19 pulgadas donde se atornillan los equipos, medido en <b>unidades de rack</b> (<i>rack units</i>, U) de 44,45 mm de alto.</li><li><b>Equipo</b> (<i>device</i>): la OLT, el BNG, un switch, cada uno con su modelo, su serie y su posición en el rack.</li><li><b>Ranura y tarjeta</b> (<i>slot</i> y <i>card</i>): la <code>OLT-NORTE-1</code> tiene un chasis de 18 ranuras, numeradas de 0 a 17; en la 5 está la tarjeta GPON de Las Acacias.</li><li><b>Puerto</b> (<i>port</i>): cada salida de la tarjeta. El puerto <code>0/5/3</code> es el de Carmen.</li><li><b>Módulo óptico</b> (<i>optical module</i>), el pequeño transmisor enchufable de cada puerto PON, con su propia serie y su clase de potencia (C+ en Las Acacias).</li><li><b>Equipo de cliente</b> o <b>CPE</b> (<i>Customer Premises Equipment</i>, equipo en las instalaciones del cliente): la ONT, tanto la que está en la bodega como la que está en una casa.</li></ul><p>Y fuera de la central, la <b>planta externa</b> (<i>outside plant</i>): el armario <code>ARM-ACA-01</code> de la entrada del barrio con sus splitters, los cables, las 32 cajas NAP (una por manzana) y sus puertos. Es inventario físico igual que la OLT, aunque se dibuje en un mapa; vuelve más abajo.</p><p>De cada cosa, el inventario guarda más o menos lo mismo: un <b>identificador</b> único, un <b>tipo</b> que viene del catálogo de recursos del capítulo 2 (por ejemplo, «tarjeta GPON de 16 puertos, marca A»), su <b>número de serie</b>, su <b>estado</b>, su <b>ubicación</b> (dentro de qué está y en qué posición) y su <b>historia</b>: cuándo llegó, dónde estuvo, quién la movió.</p><div class="tbl"><table><thead><tr><th>Nivel</th><th>Lo de Carmen</th><th>Dentro de</th></tr></thead><tbody><tr><td>Sitio</td><td>Central Norte</td><td>Ciudad Norte</td></tr><tr><td>Rack</td><td>Rack 3 de la sala de equipos</td><td>Central Norte</td></tr><tr><td>Equipo</td><td><code>OLT-NORTE-1</code>, marca A</td><td>Rack 3</td></tr><tr><td>Tarjeta</td><td>GPON de 16 puertos, ranura 5</td><td><code>OLT-NORTE-1</code></td></tr><tr><td>Puerto</td><td><code>0/5/3</code>, con módulo clase C+</td><td>Tarjeta de la ranura 5</td></tr><tr><td>Planta</td><td>Armario <code>ARM-ACA-01</code>, splitter del puerto 3; caja <code>NAP-ACA-14</code>, puerto 6</td><td>Las Acacias</td></tr><tr><td>CPE</td><td>ONT marca A, serie <code>EJMP0002D214</code></td><td>Casa 214</td></tr></tbody></table></div></div><figure class="fig fig-esquema" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:740px" role="img" aria-label="Cadena de contención del servicio de Carmen en dos árboles. Dentro de la central: la central Norte contiene la sala de equipos, la sala el rack 3, el rack la OLT-NORTE-1, la OLT la ranura 5, la ranura la tarjeta GPON de 16 puertos, la tarjeta el puerto 0/5/3 y el puerto su módulo óptico clase C+. En la planta externa: el armario ARM-ACA-01 contiene el splitter 1:8 del puerto 3; una fibra de distribución llega a la caja NAP-ACA-14, que contiene el splitter 1:8 de su mitad de manzana y el puerto 6; la acometida llega a la casa 214, donde está la ONT EJMP0002D214. Una fibra troncal gruesa une el puerto 0/5/3 con el splitter del armario.">
+  <text x="30" y="14" class="t t-b k-oper" style="font-size:12px">DENTRO DE LA CENTRAL</text>
+  <text x="560" y="14" class="t t-b k-casa" style="font-size:12px">PLANTA EXTERNA</text>
+  <g class="ln" style="stroke-width:1.2">
+    <path d="M38 54v29h6"/><path d="M52 100v29h6"/><path d="M66 146v29h6"/><path d="M80 192v29h6"/><path d="M94 238v29h6"/><path d="M108 284v29h6"/><path d="M122 330v29h6"/>
+  </g>
+  <rect x="30" y="20" width="250" height="34" rx="7" class="d-oper"/><text x="42" y="42" class="t t-b">Central Norte</text><text x="268" y="42" text-anchor="end" class="t t-m" style="font-size:12px">sitio</text>
+  <rect x="44" y="66" width="250" height="34" rx="7" class="d-oper"/><text x="56" y="88" class="t">Sala de equipos</text><text x="282" y="88" text-anchor="end" class="t t-m" style="font-size:12px">sala</text>
+  <rect x="58" y="112" width="250" height="34" rx="7" class="d-oper"/><text x="70" y="134" class="t">Rack 3</text><text x="296" y="134" text-anchor="end" class="t t-m" style="font-size:12px">rack</text>
+  <rect x="72" y="158" width="250" height="34" rx="7" class="d-oper"/><text x="84" y="180" class="t t-b t-mono" style="font-size:12px">OLT-NORTE-1</text><text x="310" y="180" text-anchor="end" class="t t-m" style="font-size:12px">equipo</text>
+  <rect x="86" y="204" width="250" height="34" rx="7" class="d-oper"/><text x="98" y="226" class="t">Ranura 5</text><text x="324" y="226" text-anchor="end" class="t t-m" style="font-size:12px">ranura</text>
+  <rect x="100" y="250" width="250" height="34" rx="7" class="d-oper"/><text x="112" y="272" class="t">GPON de 16 puertos</text><text x="338" y="272" text-anchor="end" class="t t-m" style="font-size:12px">tarjeta</text>
+  <rect x="114" y="296" width="250" height="34" rx="7" class="d-oper" style="stroke-width:2.6"/><text x="126" y="318" class="t t-b t-mono" style="font-size:12px">0/5/3</text><text x="352" y="318" text-anchor="end" class="t t-m" style="font-size:12px">puerto PON</text>
+  <rect x="128" y="342" width="250" height="34" rx="7" class="d-oper"/><text x="140" y="364" class="t">Módulo óptico C+</text><text x="366" y="364" text-anchor="end" class="t t-m" style="font-size:12px">módulo</text>
+
+  
+  <rect x="560" y="20" width="300" height="34" rx="7" class="d-casa"/><text x="572" y="42" class="t t-b t-mono" style="font-size:12px">ARM-ACA-01</text><text x="848" y="42" text-anchor="end" class="t t-m" style="font-size:12px">armario</text>
+  <path d="M568 54v29h6" class="ln" style="stroke-width:1.2"/>
+  <rect x="574" y="66" width="286" height="34" rx="7" class="d-casa" style="stroke-width:2.6"/><text x="586" y="88" class="t">Splitter 1:8 del puerto 3</text>
+  <line x1="717" y1="100" x2="717" y2="156" class="ln s-fis" style="stroke-width:2"/>
+  <text x="726" y="133" class="t t-m" style="font-size:12px">fibra de distribución</text>
+  <rect x="560" y="158" width="300" height="34" rx="7" class="d-casa"/><text x="572" y="180" class="t t-b t-mono" style="font-size:12px">NAP-ACA-14</text><text x="848" y="180" text-anchor="end" class="t t-m" style="font-size:12px">caja NAP</text>
+  <g class="ln" style="stroke-width:1.2"><path d="M568 192v29h6"/><path d="M582 238v29h6"/></g>
+  <rect x="574" y="204" width="286" height="34" rx="7" class="d-casa"/><text x="586" y="226" class="t">Splitter 1:8 de la mitad</text>
+  <rect x="588" y="250" width="272" height="34" rx="7" class="d-casa"/><text x="600" y="272" class="t t-b">Puerto 6</text>
+  <line x1="724" y1="284" x2="724" y2="318" class="ln s-fis" style="stroke-width:2"/>
+  <text x="733" y="306" class="t t-m" style="font-size:12px">acometida</text>
+  <rect x="560" y="320" width="300" height="34" rx="7" class="d-casa"/><text x="572" y="342" class="t t-b">Casa 214</text><text x="848" y="342" text-anchor="end" class="t t-m" style="font-size:12px">cliente</text>
+  <path d="M568 354v29h6" class="ln" style="stroke-width:1.2"/>
+  <rect x="574" y="366" width="286" height="34" rx="7" class="d-casa"/><text x="586" y="388" class="t">ONT <tspan class="t-mono" style="font-size:12px">EJMP0002D214</tspan></text>
+
+  
+  <path d="M364 313 C 470 313, 460 83, 572 83" class="ln s-fis" style="stroke-width:4;fill:none"/>
+  <text x="482" y="258" class="t t-b k-fis" style="font-size:12px">fibra troncal</text>
+  <text x="482" y="274" class="t t-m" style="font-size:12px">unos 3 km</text>
+  <text x="450" y="422" text-anchor="middle" class="t t-m" style="font-size:12px">Cada caja está dentro de la de arriba. La fibra troncal es el único amarre entre la central y la calle.</text>
+</svg></div><figcaption><b>La cadena de contención de Carmen.</b> Dos árboles, unidos por la fibra. A la izquierda, en azul, lo que está dentro de la central: la central Norte contiene la sala, la sala el rack 3, el rack la OLT-NORTE-1, la OLT la ranura 5, la ranura la tarjeta GPON de 16 puertos, la tarjeta el puerto 0/5/3 y el puerto su módulo óptico. A la derecha, en verde azulado, la planta externa: el armario ARM-ACA-01 contiene el splitter del puerto 3; de ahí la fibra llega a la caja NAP-ACA-14, cuyo puerto 6 lleva la acometida a la casa 214, donde está la ONT EJMP0002D214. Una línea gruesa naranja une el puerto 0/5/3 con el splitter del armario: es la fibra troncal, y es el único amarre entre los dos árboles.</figcaption></figure><div class="prose"><p>Que todo esté contenido en algo no es un capricho: permite contar. Si el inventario sabe qué tarjetas hay en cada ranura y qué puertos ocupa cada una, puede responder cuánta capacidad le queda a un sitio sin que nadie vaya a mirarlo. El curso <a href="https://aaramirez.github.io/olt/temario.html" target="_blank" rel="noopener">OLT: la cabecera de la red de fibra</a> explica qué hace cada tarjeta del chasis; aquí nos importa cómo se cuenta.</p></div><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Rack virtual</h3></div><p class="hint">Este es el chasis de la <code>OLT-NORTE-1</code>: 18 ranuras, con las de control en la 8 y la 9 y las de subida en la 16 y la 17. Elige una ranura libre, instala una tarjeta y mueve cuántos de sus puertos están en uso. Mira cómo cambian los puertos libres, las casas que el chasis puede atender y cuántas veces el tráfico posible supera la salida de 20 Gbps.</p><style>
+[id="03-lab-1"] svg{min-width:640px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="03-lab-1"] .o3a-sl{fill:var(--paper);stroke:var(--line);stroke-width:1.2;cursor:pointer}
+[id="03-lab-1"] .o3a-sl.pon{fill:var(--d-oper-s);stroke:var(--d-oper)}
+[id="03-lab-1"] .o3a-sl.xgs{fill:var(--c-tra-s);stroke:var(--c-tra)}
+[id="03-lab-1"] .o3a-sl.fijo{fill:var(--grid);stroke:var(--line);cursor:default}
+[id="03-lab-1"] .o3a-sl.sel{stroke:var(--accent);stroke-width:3.5}
+[id="03-lab-1"] .o3a-sl.aca{stroke-width:2.5}
+[id="03-lab-1"] .o3a-p{fill:var(--card);stroke:var(--muted);stroke-width:1}
+[id="03-lab-1"] .o3a-p.uso{fill:var(--good);stroke:var(--good)}
+[id="03-lab-1"] .o3a-t{fill:var(--ink);font-size:12px;font-weight:700}
+[id="03-lab-1"] .o3a-m{fill:var(--muted);font-size:12px}
+[id="03-lab-1"] .o3a-sl:focus{outline:none;stroke:var(--accent);stroke-width:3.5}
+</style>
+<div class="opciones">
+  <label>Ranura
+    <select id="o3a-slot"></select></label>
+  <label>Tarjeta
+    <select id="o3a-tipo">
+      <option value="0">Vacía</option>
+      <option value="g8">GPON de 8 puertos</option>
+      <option value="g16">GPON de 16 puertos</option>
+      <option value="x8">XGS-PON de 8 puertos</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Puertos en uso en esta tarjeta <output id="o3a-uv">8</output><input type="range" id="o3a-u" min="0" max="16" step="1" value="8" aria-label="Puertos en uso en la tarjeta elegida"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o3a-svg" viewBox="0 0 760 340" role="img" aria-label="Frente del chasis de la OLT-NORTE-1 con sus 18 ranuras: cada tarjeta muestra sus puertos, en verde los que están en uso"></svg></div>
+<div class="readout texto" id="o3a-out" aria-live="polite"></div>
+<p class="hint">Puertos y capacidades de ejemplo: 64 casas por puerto como en Las Acacias, 2,5 Gbps de bajada por puerto GPON, 10 Gbps por puerto XGS-PON y dos enlaces de subida de 10 Gbps.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Recorre racks, equipos y módulos en un inventario de verdad</h3></div><p><b>NetBox</b> es una herramienta de inventario de red de <b>código abierto</b> (<i>open source</i>, con el código publicado y libre de usar), muy usada como ejemplo del mercado, y tiene una demo pública con datos inventados que se reinicia cada noche. Abre <a href="https://demo.netbox.dev/plugins/demo/login/" target="_blank" rel="noopener">demo.netbox.dev</a> y pulsa <i>Create &amp; Sign In</i> sin llenar nada: crea un usuario de prueba al azar, sin correo.</p><ol class="steps"><li><span>En el menú <i>Organization</i>, entra a <i>Sites</i> (sitios) y abre uno. Mira su dirección, sus racks y cuántos equipos tiene.</span></li><li><span>Entra a <i>Racks</i>, abre uno y mira su <b>elevación</b> (<i>elevation</i>): el dibujo del rack, por delante y por detrás, con cada equipo en sus unidades.</span></li><li><span>Entra a <i>Devices</i> (dispositivos), abre un equipo y mira sus pestañas: <i>Interfaces</i> (puertos), <i>Module Bays</i> (ranuras, si las tiene) e <i>Inventory Items</i> (piezas internas). Fíjate en los campos <i>Serial number</i> y <i>Status</i>.</span></li><li><span>En <i>Device Types</i> (tipos de equipo), abre el modelo de ese equipo: es el molde, con las ranuras y los puertos que trae de fábrica.</span></li></ol><p><b>Qué observar:</b> la misma cadena de contención del capítulo: sitio, rack, equipo, ranura, módulo y puerto, cada uno dentro del anterior. El tipo de equipo es el molde (catálogo de recursos) y el equipo es la instancia con su serie y su estado. La demo es de una red de oficinas y centros de datos, no de fibra hasta el hogar, pero la forma de registrar es la misma. Es un espacio de prueba: nada de lo que ves es real.</p></div></section>
+<section><h2>Jerarquías y nombres: una convención que todos entiendan</h2><div class="prose"><p>Un inventario con cien mil ONT, ocho centrales y miles de cajas solo sirve si todos llaman a cada cosa por el mismo nombre. Fibra Ejemplo usa una <b>convención de nombres</b> (<i>naming convention</i>) corta:</p><ul><li><code>OLT-NORTE-1</code>: tipo de equipo, sitio y número correlativo. El segundo BNG de la central Norte es <code>BNG-NORTE-2</code>.</li><li><code>ARM-ACA-01</code>: armario (<code>ARM</code>), barrio Las Acacias (<code>ACA</code>), número 01.</li><li><code>NAP-ACA-14</code>: caja NAP del barrio Las Acacias, manzana 14. Aquí el número no es correlativo: es la manzana, y eso ayuda al técnico a encontrarla.</li><li><code>0/5/3/5</code>: marco 0, ranura 5, puerto 3, ONT 5. Es la dirección que usa la OLT de la marca A, que cuenta desde 0.</li></ul><p>Las buenas convenciones comparten algunas reglas, que vale la pena tener a mano:</p><ol class="steps"><li><span><b>Únicas</b>: dos cosas no pueden llamarse igual en toda la red.</span></li><li><span><b>Legibles por personas</b>: un técnico tiene que poder dictarla por teléfono y entenderla.</span></li><li><span><b>Estables</b>: no deben llevar datos que cambian. Un nombre que incluye la dirección IP o el cliente queda mal el día que cambia la IP o el cliente se va.</span></li><li><span><b>Con jerarquía visible</b> cuando ayuda a encontrar: <code>NAP-ACA-14</code> dice dónde buscar.</span></li><li><span><b>Escritas y validadas por el sistema</b>: el inventario rechaza un nombre que no cumple la regla, en vez de confiar en que todos la recuerden.</span></li></ol><p>Hay una trampa frecuente: el mismo equipo tiene <b>varios nombres</b> en varios sistemas. La OLT se llama <code>OLT-NORTE-1</code> en el inventario, quizá <code>olt-norte-01</code> en su propia configuración y algo más en el NMS. Por eso, además del nombre legible, cada objeto tiene un <b>identificador interno</b> (<i>internal identifier</i>) que nunca cambia y que los sistemas usan para hablar entre ellos. El nombre es para las personas; el identificador, para las máquinas.</p></div><figure class="fig fig-esquema" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 920 400" style="min-width:760px" role="img" aria-label="Tres nombres de Fibra Ejemplo separados en sus piezas: OLT-NORTE-1 es tipo de equipo, sitio y número; NAP-ACA-14 es tipo de caja, barrio y manzana; 0/5/3/5 es marco, ranura, puerto y número de ONT. Abajo, la misma OLT vista por tres sistemas: el inventario la llama OLT-NORTE-1, la configuración del propio equipo olt-norte-01 y el NMS la reconoce por su dirección de gestión; los tres apuntan a un mismo identificador interno, el 418207, que nunca cambia.">
+  <text x="20" y="22" class="t t-b">Un nombre, leído por partes</text>
+  
+  <g>
+    <rect x="20" y="40" width="64" height="40" rx="7" class="c-tra"/><text x="52" y="66" text-anchor="middle" class="t t-b t-mono">OLT</text>
+    <text x="92" y="66" class="t t-b">-</text>
+    <rect x="104" y="40" width="84" height="40" rx="7" class="c-tra"/><text x="146" y="66" text-anchor="middle" class="t t-b t-mono">NORTE</text>
+    <text x="196" y="66" class="t t-b">-</text>
+    <rect x="208" y="40" width="40" height="40" rx="7" class="c-tra"/><text x="228" y="66" text-anchor="middle" class="t t-b t-mono">1</text>
+    <text x="52" y="102" text-anchor="middle" class="t" style="font-size:12px">tipo</text><text x="146" y="102" text-anchor="middle" class="t" style="font-size:12px">sitio</text><text x="228" y="102" text-anchor="middle" class="t" style="font-size:12px">número</text>
+  </g>
+  
+  <g>
+    <rect x="320" y="40" width="64" height="40" rx="7" class="d-casa"/><text x="352" y="66" text-anchor="middle" class="t t-b t-mono">NAP</text>
+    <text x="392" y="66" class="t t-b">-</text>
+    <rect x="404" y="40" width="64" height="40" rx="7" class="d-casa"/><text x="436" y="66" text-anchor="middle" class="t t-b t-mono">ACA</text>
+    <text x="476" y="66" class="t t-b">-</text>
+    <rect x="488" y="40" width="48" height="40" rx="7" class="d-casa"/><text x="512" y="66" text-anchor="middle" class="t t-b t-mono">14</text>
+    <text x="352" y="102" text-anchor="middle" class="t" style="font-size:12px">tipo</text><text x="436" y="102" text-anchor="middle" class="t" style="font-size:12px">barrio</text><text x="512" y="102" text-anchor="middle" class="t" style="font-size:12px">manzana</text>
+  </g>
+  
+  <g>
+    <rect x="610" y="40" width="40" height="40" rx="7" class="d-oper"/><text x="630" y="66" text-anchor="middle" class="t t-b t-mono">0</text>
+    <text x="656" y="66" class="t t-b">/</text>
+    <rect x="668" y="40" width="40" height="40" rx="7" class="d-oper"/><text x="688" y="66" text-anchor="middle" class="t t-b t-mono">5</text>
+    <text x="714" y="66" class="t t-b">/</text>
+    <rect x="726" y="40" width="40" height="40" rx="7" class="d-oper"/><text x="746" y="66" text-anchor="middle" class="t t-b t-mono">3</text>
+    <text x="772" y="66" class="t t-b">/</text>
+    <rect x="784" y="40" width="40" height="40" rx="7" class="d-oper"/><text x="804" y="66" text-anchor="middle" class="t t-b t-mono">5</text>
+    <text x="630" y="102" text-anchor="middle" class="t" style="font-size:12px">marco</text><text x="688" y="102" text-anchor="middle" class="t" style="font-size:12px">ranura</text><text x="746" y="102" text-anchor="middle" class="t" style="font-size:12px">puerto</text><text x="804" y="102" text-anchor="middle" class="t" style="font-size:12px">ONT</text>
+  </g>
+  <text x="20" y="134" class="t t-m" style="font-size:12px">Correlativo</text><text x="320" y="134" class="t t-m" style="font-size:12px">El número es la manzana: ayuda a encontrarla</text><text x="610" y="134" class="t t-m" style="font-size:12px">Dirección de la marca A: cuenta desde 0</text>
+
+  <line x1="20" y1="160" x2="900" y2="160" class="ln ln-d"/>
+  <text x="20" y="190" class="t t-b">La misma OLT, tres nombres, un identificador</text>
+  <rect x="20" y="216" width="230" height="56" rx="9" class="c-tra"/><text x="135" y="240" text-anchor="middle" class="t t-b">Inventario</text><text x="135" y="260" text-anchor="middle" class="t t-mono" style="font-size:12px">OLT-NORTE-1</text>
+  <rect x="20" y="300" width="230" height="56" rx="9" class="d-oper"/><text x="135" y="324" text-anchor="middle" class="t t-b">Configuración del equipo</text><text x="135" y="344" text-anchor="middle" class="t t-mono" style="font-size:12px">olt-norte-01</text>
+  <rect x="660" y="258" width="240" height="56" rx="9" class="c-enl"/><text x="780" y="282" text-anchor="middle" class="t t-b">NMS</text><text x="780" y="302" text-anchor="middle" class="t" style="font-size:12px">por su dirección de gestión</text>
+  <rect x="360" y="252" width="200" height="68" rx="10" class="caja" style="stroke-width:2.4"/>
+  <text x="460" y="276" text-anchor="middle" class="t t-b">identificador interno</text><text x="460" y="298" text-anchor="middle" class="t t-mono t-b">418207</text><text x="460" y="314" text-anchor="middle" class="t t-m" style="font-size:12px">nunca cambia</text>
+  <g class="ln" style="stroke-width:1.8"><line x1="250" y1="244" x2="360" y2="272"/><line x1="250" y1="328" x2="360" y2="300"/><line x1="660" y1="286" x2="560" y2="286"/></g>
+  <text x="460" y="384" text-anchor="middle" class="t t-m" style="font-size:12px">El nombre es para las personas; el identificador, para que los sistemas no se confundan.</text>
+</svg></div><figcaption><b>Un nombre, leído por partes.</b> Arriba, tres nombres de Fibra Ejemplo separados en sus piezas, cada pieza con una flecha a lo que significa: OLT-NORTE-1 (tipo, sitio, número), NAP-ACA-14 (tipo, barrio, manzana) y 0/5/3/5 (marco, ranura, puerto, número de ONT). Abajo, la misma OLT vista por tres sistemas: el inventario la llama OLT-NORTE-1, la configuración del equipo olt-norte-01 y el NMS con su dirección de gestión; una caja en el centro muestra el identificador interno que los tres comparten y que nunca cambia.</figcaption></figure><div class="prose"><p>En la industria existen convenciones de nombres de sitio compartidas por muchos operadores; la más conocida en Norteamérica es el código <b>CLLI</b> (<i>Common Language Location Identifier</i>, identificador de ubicación en lenguaje común), que nombra cada central con once caracteres. La mayoría de los operadores de la región usan convenciones propias, pero con las mismas reglas de fondo.</p></div></section>
+<section><h2>El ciclo de vida del equipo</h2><div class="prose"><p>Un equipo no está «instalado» desde que nace. Antes y después pasa por varios estados, y el inventario tiene que seguirlo en todos, porque cada estado le importa a un área distinta: a la bodega, a campo, a la red y a finanzas.</p><p>Así se ve la vida de la ONT de Carmen, la <code>EJMP0002D214</code>:</p><ol class="steps"><li><span><b>En tránsito</b> (<i>in transit</i>): viene del proveedor en un lote de 500 ONT de la marca A. El inventario las conoce por la lista de series que manda el proveedor.</span></li><li><span><b>En bodega</b> (<i>in stock</i>): llega a la bodega central, alguien escanea la caja y cada ONT queda registrada con su serie y su ubicación.</span></li><li><span><b>Asignada a una cuadrilla</b>: se carga en la camioneta de Jorge, el técnico de campo. Ahora está en su <b>bodega móvil</b>, el stock que lleva cada técnico (capítulo 9).</span></li><li><span><b>Instalada</b> (<i>in service</i>): Jorge la instala en la casa 214, escanea su código de barras en la app y cierra la orden. El inventario la mueve de la camioneta a la casa 214 y la amarra al servicio de Carmen.</span></li><li><span><b>En falla o en reparación</b>: si un día se daña, se cambia por otra; la dañada vuelve a bodega y, si tiene garantía, va al proveedor en un <b>RMA</b> (<i>Return Merchandise Authorization</i>, autorización de devolución de mercadería).</span></li><li><span><b>Recuperada</b> (<i>recovered</i>): cuando un cliente se da de baja, la cuadrilla retira la ONT. Se prueba y, si funciona, vuelve a «en bodega» para otro cliente.</span></li><li><span><b>Dada de baja</b> (<i>retired</i>): si ya no sirve o es un modelo obsoleto, sale del inventario de red y se desecha.</span></li></ol></div><figure class="fig fig-flujo" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 390" style="min-width:780px" role="img" aria-label="Ciclo de vida de una ONT en siete estados. Camino principal: en tránsito pasa a en bodega cuando la bodega la recibe y la escanea; en bodega pasa a asignada a cuadrilla con el despacho; asignada pasa a instalada cuando el técnico cierra la orden en la app. La ONT de Carmen está en instalada. Desde instalada, una avería la lleva a en reparación, que vuelve a en bodega si se repara o pasa a dada de baja si no tiene arreglo o va a garantía. Desde instalada, la baja del cliente la lleva a recuperada, que vuelve a en bodega si pasa la prueba o se da de baja si no sirve.">
+  <defs>
+    <marker id="o33-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="o33-fl-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  
+  <rect x="20" y="60" width="160" height="44" rx="10" class="caja"/><text x="100" y="87" text-anchor="middle" class="t t-b">En tránsito</text>
+  <rect x="260" y="60" width="160" height="44" rx="10" class="d-oper"/><text x="340" y="87" text-anchor="middle" class="t t-b">En bodega</text>
+  <rect x="500" y="60" width="160" height="44" rx="10" class="d-oper"/><text x="580" y="80" text-anchor="middle" class="t t-b">Asignada</text><text x="580" y="96" text-anchor="middle" class="t" style="font-size:12px">bodega móvil</text>
+  <rect x="740" y="60" width="160" height="44" rx="10" class="d-casa" style="stroke-width:3"/><text x="820" y="87" text-anchor="middle" class="t t-b">Instalada</text>
+  <text x="820" y="124" text-anchor="middle" class="t t-b k-casa" style="font-size:12px">aquí está la de Carmen</text>
+  <rect x="500" y="200" width="160" height="44" rx="10" class="caja" style="stroke:var(--warm)"/><text x="580" y="220" text-anchor="middle" class="t t-b">En falla o</text><text x="580" y="236" text-anchor="middle" class="t t-b">en reparación</text>
+  <rect x="740" y="200" width="160" height="44" rx="10" class="caja"/><text x="820" y="227" text-anchor="middle" class="t t-b">Recuperada</text>
+  <rect x="500" y="300" width="160" height="44" rx="10" class="caja" style="stroke-dasharray:4 3"/><text x="580" y="327" text-anchor="middle" class="t t-b t-m">Dada de baja</text>
+
+  
+  <line x1="180" y1="82" x2="258" y2="82" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o33-fl)"/>
+  <text x="220" y="38" text-anchor="middle" class="t t-b" style="font-size:12px">recepción</text><text x="220" y="54" text-anchor="middle" class="t t-m" style="font-size:12px">la bodega escanea</text>
+  <line x1="420" y1="82" x2="498" y2="82" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o33-fl)"/>
+  <text x="460" y="38" text-anchor="middle" class="t t-b" style="font-size:12px">despacho</text><text x="460" y="54" text-anchor="middle" class="t t-m" style="font-size:12px">a la camioneta</text>
+  <line x1="660" y1="82" x2="738" y2="82" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o33-fl)"/>
+  <text x="700" y="38" text-anchor="middle" class="t t-b" style="font-size:12px">cierre de la orden</text><text x="700" y="54" text-anchor="middle" class="t t-m" style="font-size:12px">app del técnico</text>
+
+  
+  <line x1="760" y1="104" x2="640" y2="198" class="ln" style="stroke-width:2;stroke:var(--warm)" marker-end="url(#o33-fl-w)"/>
+  <text x="676" y="146" text-anchor="end" class="t" style="font-size:12px">avería: se cambia</text>
+  <line x1="510" y1="200" x2="400" y2="106" class="ln s-tra" style="stroke-width:2" marker-end="url(#o33-fl)"/>
+  <text x="440" y="168" text-anchor="end" class="t" style="font-size:12px">reparada</text>
+  <line x1="580" y1="244" x2="580" y2="298" class="ln ln-d" style="stroke-width:1.8" marker-end="url(#o33-fl)"/>
+  <text x="590" y="276" class="t" style="font-size:12px">sin arreglo o RMA</text>
+  <line x1="840" y1="128" x2="840" y2="198" class="ln s-tra" style="stroke-width:2" marker-end="url(#o33-fl)"/>
+  <text x="850" y="168" class="t" style="font-size:12px">baja del cliente</text>
+  <line x1="770" y1="244" x2="662" y2="306" class="ln ln-d" style="stroke-width:1.8" marker-end="url(#o33-fl)"/>
+  <text x="736" y="292" class="t" style="font-size:12px">no sirve</text>
+  <path d="M820 244 V372 H220 V96 H258" class="ln s-tra" style="stroke-width:2;fill:none" marker-end="url(#o33-fl)"/>
+  <text x="520" y="366" text-anchor="middle" class="t" style="font-size:12px">probada y lista: vuelve a la bodega para otro cliente</text>
+</svg></div><figcaption><b>El ciclo de vida de una ONT.</b> Siete estados unidos por flechas, cada flecha con el evento que la dispara y el sistema que lo registra. De izquierda a derecha, el camino principal: en tránsito, en bodega (recepción, la bodega escanea), asignada a cuadrilla (despacho), instalada (cierre de la orden en la app del técnico). Debajo, dos lazos de regreso: de instalada a en falla y en reparación (cambio por avería), y de ahí a en bodega si se repara o a dada de baja si no; y de instalada a recuperada (baja del cliente) y de ahí a en bodega tras probarla. A la derecha, la ONT de Carmen marcada en el estado «instalada».</figcaption></figure><div class="prose"><p>Dos detalles hacen que este ciclo importe fuera de la red. Primero, cada ONT es un <b>activo</b> (<i>asset</i>) que vale dinero: el área de finanzas la registra en el <b>ERP</b> (<i>Enterprise Resource Planning</i>, planificación de recursos empresariales), el sistema contable y de compras, que calcula su depreciación; el curso <a href="https://aaramirez.github.io/sistemas-erp/temario.html" target="_blank" rel="noopener">Sistemas ERP</a> lo trata. Si el inventario de red y el contable no coinciden, aparecen ONT «perdidas» que contabilidad sigue pagando. Segundo, las ONT recuperadas son baratas de reutilizar: un operador que no registra bien las bajas compra equipos nuevos teniendo cientos guardados sin saberlo.</p></div></section>
+<section><h2>La planta externa en el mapa</h2><div class="prose"><p>La parte del inventario físico que está en la calle se registra sobre un mapa, en un <b>GIS</b> (<i>Geographic Information System</i>, sistema de información geográfica): postes, ductos, cables, empalmes, armarios, splitters y cajas, cada uno con sus coordenadas. El capítulo 37 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/37-la-planta-en-el-mapa.html" target="_blank" rel="noopener">La planta en el mapa</a>, muestra qué se dibuja y cómo, y el diseño de esa planta (dónde van los splitters, cuántas cajas, el presupuesto óptico) es del curso <a href="https://aaramirez.github.io/gpon/temario.html" target="_blank" rel="noopener">GPON: la red óptica pasiva</a>. Aquí basta con lo que el OSS necesita de ella.</p><p>El OSS no necesita el dibujo: necesita <b>la conectividad</b>. Para Las Acacias tiene que saber que el puerto <code>0/5/3</code> alimenta uno de los ocho splitters 1:8 del armario <code>ARM-ACA-01</code>; que ese splitter alimenta las cajas de cuatro manzanas, entre ellas la <code>NAP-ACA-14</code>; que en cada caja hay dos splitters 1:8, uno por mitad de manzana, y que el puerto 6 de esa caja está ocupado por la casa 214. Con esa cadena puede contestar dos preguntas que vienen en los capítulos siguientes: si hay lugar en una dirección (factibilidad, capítulo 5) y a quién afecta un corte (capítulo 4).</p><p>En el mercado hay GIS especializados en planta de fibra, como OZMap, y GIS de uso general y código abierto, como QGIS; lo importante no es la marca, sino que el GIS y el inventario del OSS <b>compartan los mismos identificadores</b>. Si el GIS llama a la caja «NAP 14 Acacias» y el inventario <code>NAP-ACA-14</code>, alguien tendrá que traducir a mano, y ahí empiezan los errores.</p></div></section>
+<section><h2>Descubrimiento automático frente a carga manual</h2><div class="prose"><p>Hay dos formas de llenar el inventario: que una persona lo escriba o que el sistema le pregunte a la red. A lo segundo se le llama <b>descubrimiento</b> (<i>discovery</i>).</p><p>Los equipos <b>activos</b>, los que tienen electricidad y programas, pueden describirse a sí mismos. Una OLT sabe qué tarjetas tiene en cada ranura, con qué serie y qué versión de programa; sabe qué módulos ópticos hay en cada puerto y qué ONT están conectadas, con su número de serie. Un sistema de descubrimiento lo lee por varios caminos:</p><ul><li><b>SNMP</b> (<i>Simple Network Management Protocol</i>, protocolo simple de gestión de red), el protocolo clásico de gestión, con una tabla estándar llamada <b>ENTITY-MIB</b> que describe todas las piezas físicas de un equipo y cuál está dentro de cuál. El curso <a href="https://aaramirez.github.io/nms/temario.html" target="_blank" rel="noopener">NMS: la gestión de red</a> explica SNMP a fondo.</li><li><b>NETCONF</b> (<i>Network Configuration Protocol</i>, protocolo de configuración de red) con modelos <b>YANG</b>, el lenguaje en que se describen los datos de un equipo; el modelo estándar de piezas físicas es <code>ietf-hardware</code>.</li><li>La <b>consola</b> (<i>CLI</i>, <i>Command Line Interface</i>, interfaz de línea de comandos) o la API propia de cada fabricante, cuando no hay otra cosa.</li></ul><p>Los equipos <b>pasivos</b>, en cambio, no hablan. Un splitter, una caja NAP, un cable o un empalme no tienen electricidad: nadie puede preguntarles nada. Toda la planta externa se carga a mano, desde el diseño y desde la app del técnico. Por eso el inventario de una red de fibra siempre es <b>mixto</b>: lo activo se descubre y lo pasivo se registra.</p><div class="tbl"><table><thead><tr><th></th><th>Carga manual</th><th>Descubrimiento automático</th></tr></thead><tbody><tr><td>Sirve para</td><td>Planta pasiva, ubicaciones, datos comerciales</td><td>Equipos activos: tarjetas, puertos, módulos, ONT conectadas</td></tr><tr><td>Ventaja</td><td>Registra lo que la red no puede contar</td><td>Es rápido, completo y no se cansa</td></tr><tr><td>Riesgo</td><td>Errores de tipeo, olvidos, cargas atrasadas</td><td>Copia también lo que está mal configurado</td></tr></tbody></table></div><p>Descubrir no basta: hay que <b>conciliar</b> (<i>reconcile</i>). El sistema compara lo descubierto con lo registrado y separa las diferencias en cuatro grupos: lo que coincide, lo que está en la red pero no en el inventario, lo que está en el inventario pero no en la red (los <b>fantasmas</b>) y lo que está en los dos pero con un dato distinto. Algunas diferencias se corrigen solas (la versión de programa de una tarjeta: la red la sabe mejor); otras van a una persona, porque copiar a ciegas lo que dice la red puede tapar un error de verdad.</p></div><figure class="fig fig-flujo" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 1000 480" style="min-width:800px" role="img" aria-label="Flujo de una conciliación nocturna entre cuatro participantes. Uno: a las dos de la mañana el inventario pide descubrir la OLT-NORTE-1. Dos: el colector lee sus piezas por SNMP o NETCONF. Tres: la OLT devuelve sus 212 piezas con sus series. Cuatro: el colector entrega lo descubierto al inventario. Cinco: el inventario compara, 205 coinciden y 7 difieren. Seis: las diferencias simples, como una versión de programa, se corrigen solas. Siete: las demás van a la bandeja de conciliación. Ocho: la persona de la bandeja verifica, en campo si hace falta, y corrige el inventario.">
+  <defs>
+    <marker id="o34-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="o34-fl-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-oper)"/></marker>
+  </defs>
+  <rect x="40" y="14" width="140" height="50" rx="9" class="c-tra"/><text x="110" y="44" text-anchor="middle" class="t t-b">Inventario</text>
+  <rect x="260" y="14" width="140" height="50" rx="9" class="c-tra"/><text x="330" y="36" text-anchor="middle" class="t t-b">Colector de</text><text x="330" y="54" text-anchor="middle" class="t t-b">descubrimiento</text>
+  <rect x="480" y="14" width="140" height="50" rx="9" class="d-oper"/><text x="550" y="44" text-anchor="middle" class="t t-b t-mono" style="font-size:12px">OLT-NORTE-1</text>
+  <rect x="700" y="14" width="140" height="50" rx="9" class="caja"/><text x="770" y="36" text-anchor="middle" class="t t-b">Bandeja de</text><text x="770" y="54" text-anchor="middle" class="t t-b">conciliación</text>
+  <g class="vida"><line x1="110" y1="64" x2="110" y2="465"/><line x1="330" y1="64" x2="330" y2="465"/><line x1="550" y1="64" x2="550" y2="465"/><line x1="770" y1="64" x2="770" y2="465"/></g>
+
+  <line x1="110" y1="108" x2="326" y2="108" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o34-fl)"/>
+  <text x="119" y="100" class="t" style="font-size:12px">① 02:00 · descubrir la OLT</text>
+  <line x1="330" y1="150" x2="546" y2="150" class="ln s-red" style="stroke-width:2.4" marker-end="url(#o34-fl-r)"/>
+  <text x="339" y="142" class="t" style="font-size:12px">② leer piezas (SNMP o NETCONF)</text>
+  <line x1="550" y1="192" x2="334" y2="192" class="ln s-red ln-d" style="stroke-width:2" marker-end="url(#o34-fl-r)"/>
+  <text x="339" y="184" class="t" style="font-size:12px">③ 212 piezas con sus series</text>
+  <line x1="330" y1="234" x2="114" y2="234" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o34-fl)"/>
+  <text x="119" y="226" class="t" style="font-size:12px">④ lo descubierto</text>
+
+  <rect x="40" y="252" width="300" height="48" rx="9" class="c-tra"/>
+  <text x="52" y="272" class="t t-b" style="font-size:12px">⑤ comparar con lo registrado</text>
+  <text x="52" y="290" class="t" style="font-size:12px">205 coinciden · 7 difieren</text>
+  <rect x="40" y="314" width="300" height="48" rx="9" class="caja" style="stroke:var(--good)"/>
+  <text x="52" y="334" class="t t-b" style="font-size:12px">⑥ lo simple se corrige solo</text>
+  <text x="52" y="352" class="t" style="font-size:12px">versión de programa, piezas activas nuevas</text>
+
+  <line x1="110" y1="392" x2="766" y2="392" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o34-fl)"/>
+  <text x="380" y="384" class="t" style="font-size:12px">⑦ lo demás, a una persona: ONT sin orden, series distintas</text>
+  <line x1="770" y1="438" x2="114" y2="438" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o34-fl)"/>
+  <text x="380" y="430" class="t" style="font-size:12px">⑧ corregido, tras verificar en campo si hace falta</text>
+
+  <g>
+    <path d="M880 96v148" class="ln s-red" style="stroke-width:3"/><text x="892" y="164" class="t t-b k-red" style="font-size:12px">LECTURA</text><text x="892" y="180" class="t t-m" style="font-size:12px">minutos</text>
+    <path d="M880 252v110" class="ln s-tra" style="stroke-width:3"/><text x="892" y="302" class="t t-b k-tra" style="font-size:12px">COMPARACIÓN</text><text x="892" y="318" class="t t-m" style="font-size:12px">segundos</text>
+    <path d="M880 378v76" class="ln s-tra" style="stroke-width:3"/><text x="892" y="412" class="t t-b k-tra" style="font-size:12px">RESOLUCIÓN</text><text x="892" y="428" class="t t-m" style="font-size:12px">horas o días</text>
+  </g>
+</svg></div><figcaption><b>Una conciliación, mensaje por mensaje.</b> Cuatro participantes: el inventario, el colector de descubrimiento, la OLT-NORTE-1 y la persona de la bandeja de conciliación. A las dos de la mañana, el inventario pide descubrir la OLT (①); el colector lee sus piezas por SNMP o NETCONF (② y ③) y le devuelve la lista al inventario (④). El inventario compara (⑤): las coincidencias no generan nada, las diferencias de versión de programa se actualizan solas (⑥) y las demás, como una ONT sin orden o una serie distinta, van a la bandeja (⑦). La persona revisa, pide verificar en campo si hace falta y corrige (⑧). A la derecha, las fases: lectura, comparación y resolución.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mira cómo un equipo describe sus piezas a quien le pregunte</h3></div><p>La ENTITY-MIB es la tabla estándar con que un equipo de red cuenta, por SNMP, qué piezas tiene y cuál está dentro de cuál. Vas a descargar su norma, la <a href="https://www.rfc-editor.org/rfc/rfc6933" target="_blank" rel="noopener">RFC 6933</a>, que trae un ejemplo completo, y buscar la lista de clases de piezas y la cadena de contención. Solo descargas un archivo de texto; no consultas ningún equipo.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -sL -o rfc6933.txt https://www.rfc-editor.org/rfc/rfc6933.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Select-String -Path rfc6933.txt -Pattern "^ *chassis\(3\),$" -Context 0,7 | Select-Object -First 1</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Select-String -Path rfc6933.txt -Pattern "entPhysicalClass\.\d+ +==" | Select-Object -First 11</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Select-String -Path rfc6933.txt -Pattern "entPhysicalContainedIn\.\d+ +==" | Select-Object -First 11</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -sL -o rfc6933.txt https://www.rfc-editor.org/rfc/rfc6933.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -m1 -A 7 "^ *chassis(3),$" rfc6933.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -m 11 -E "entPhysicalClass\.[0-9]+ +==" rfc6933.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -m 11 -E "entPhysicalContainedIn\.[0-9]+ +==" rfc6933.txt</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la primera búsqueda, lee las clases de piezas: chasis, placa de fondo, contenedor (una ranura), fuente, ventilador, sensor, módulo (una tarjeta) y puerto.</span></li><li><span>En la segunda, mira de qué clase es cada una de las once primeras piezas del ejemplo: un chasis, dos ranuras, dos tarjetas y seis puertos.</span></li><li><span>En la tercera, mira dentro de qué está cada pieza (el número es el de la pieza contenedora; 0 es «dentro de nada»). Dibuja el árbol en un papel. Borra el archivo al terminar.</span></li></ol><p><b>Qué observar:</b> el equipo entrega su propia cadena de contención: la pieza 1 es el chasis, las 2 y 3 son ranuras dentro de él, las tarjetas 4 y 8 están dentro de esas ranuras y los puertos dentro de las tarjetas. Es la misma jerarquía de este capítulo, y es lo que un colector de descubrimiento lee para llenar el inventario sin que nadie escriba. En el ejemplo de la norma, cada pieza trae además su serie y su fabricante (<code>entPhysicalSerialNum</code>, <code>entPhysicalMfgName</code>). Nota lo que no aparece: ni el rack, ni la sala, ni la fibra que sale del puerto. Eso no lo sabe el equipo.</p></div></section>
+<section><h2>La deuda de inventario: cuando el sistema no coincide con la calle</h2><div class="prose"><p>Cada vez que alguien cambia algo en la red sin registrarlo, el inventario se aleja un poco de la realidad. A esa distancia acumulada se le llama <b>deuda de inventario</b> (o de documentación), por analogía con una deuda: se paga después, y con intereses.</p><p>Las causas son casi siempre las mismas:</p><ul><li><b>Cambios a mano</b> en un equipo, fuera del OSS: una tarjeta movida de ranura de madrugada para atender una falla.</li><li><b>Cierres de campo sin datos</b>: el técnico usa el puerto 7 porque el 6 estaba dañado y no lo anota.</li><li><b>Errores de tipeo</b>: en la casa 231 de Las Acacias se instaló la ONT <code>EJMP0002E531</code>, pero la orden se cargó con la <code>EJMP0002E351</code>. La activación falla y nadie entiende por qué hasta que alguien lee la etiqueta.</li><li><b>Migraciones de datos</b> de un sistema viejo a uno nuevo, que arrastran registros incompletos.</li></ul><p>Y los síntomas también se repiten: ventas que prometen fibra en cajas llenas, técnicos que encuentran ocupado el puerto «libre», alarmas de equipos que nadie sabe a quién afectan, ONT que contabilidad paga y nadie encuentra. El capítulo 1 lo mostró con un solo puerto ocupado; multiplicado por miles, se vuelve el principal costo oculto de la operación.</p><p>La forma de medirla es la <b>exactitud del inventario</b> (<i>inventory accuracy</i>): de los registros revisados, qué porcentaje coincide con la realidad. Se obtiene de la conciliación automática para lo activo y de <b>auditorías de campo</b> por muestreo para lo pasivo: una cuadrilla abre un número de cajas elegidas al azar y compara. Las prácticas que la mantienen alta son conocidas:</p><ol class="steps"><li><span><b>Nada a mano sin orden</b>: todo cambio en la red pasa por el OSS o se registra después con una orden de regularización.</span></li><li><span><b>Cierre con datos validados</b>: la app del técnico obliga a escanear la serie y valida que el puerto exista y esté libre antes de cerrar.</span></li><li><span><b>Descubrimiento diario</b> de los equipos activos, con su bandeja de diferencias atendida.</span></li><li><span><b>Auditorías de la planta pasiva</b> por muestreo, priorizando las zonas con más órdenes fallidas.</span></li></ol><p>Ponte en el lugar de quien atiende esa bandeja.</p></div><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Inventario frente a realidad</h3></div><p class="hint">Mira lo que el descubrimiento de anoche leyó en la <code>OLT-NORTE-1</code> y lo que dice el inventario. Para cada diferencia, elige qué hacer: copiar el dato de la red al inventario, mandar a revisar, o dar de baja el registro. Mira cómo cambia la exactitud del inventario y qué pasa cuando copias a ciegas.</p><style>
+[id="03-lab-2"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="03-lab-2"] .o3b-cmp{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.6rem 0}
+[id="03-lab-2"] .o3b-cmp div{border:1.5px solid var(--line);border-radius:10px;padding:.6rem .8rem;background:var(--paper)}
+[id="03-lab-2"] .o3b-cmp b{display:block;font:700 .78rem var(--f-display);letter-spacing:.05em;color:var(--muted);text-transform:uppercase;margin-bottom:.2rem}
+[id="03-lab-2"] .o3b-cmp .red{border-color:var(--d-oper)}
+[id="03-lab-2"] .o3b-cmp .inv{border-color:var(--c-tra)}
+[id="03-lab-2"] .o3b-c{stroke-width:1.5}
+[id="03-lab-2"] .o3b-c.pend{fill:var(--paper);stroke:var(--line)}
+[id="03-lab-2"] .o3b-c.ok{fill:var(--good-soft);stroke:var(--good)}
+[id="03-lab-2"] .o3b-c.mal{fill:var(--warm-soft);stroke:var(--warm)}
+[id="03-lab-2"] .o3b-c.act{stroke:var(--accent);stroke-width:3}
+[id="03-lab-2"] .o3b-t{fill:var(--ink);font-size:12px}
+[id="03-lab-2"] .o3b-tb{fill:var(--ink);font-size:13px;font-weight:700}
+[id="03-lab-2"] .o3b-bar{fill:var(--grid)} [id="03-lab-2"] .o3b-fill{fill:var(--good)}
+@media (max-width:560px){[id="03-lab-2"] .o3b-cmp{grid-template-columns:1fr}}
+</style>
+<p class="hint" id="o3b-prog"></p>
+<div class="o3b-cmp" aria-live="polite">
+  <div class="red"><b>Lo que leyó el descubrimiento</b><span id="o3b-red"></span></div>
+  <div class="inv"><b>Lo que dice el inventario</b><span id="o3b-inv"></span></div>
+</div>
+<div class="btns" role="group" aria-label="Qué hacer con esta diferencia">
+  <button type="button" data-a="A">Copiar la red al inventario</button>
+  <button type="button" data-a="B">Mandar a revisar</button>
+  <button type="button" data-a="C">Liberar o dar de baja el registro</button>
+</div>
+<div class="btns">
+  <button type="button" id="o3b-ant">◀ Anterior</button>
+  <button type="button" id="o3b-sig" class="primary">Siguiente diferencia ▶</button>
+  <button type="button" id="o3b-ini">Empezar de nuevo</button>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o3b-svg" viewBox="0 0 700 170" role="img" aria-label="Las siete diferencias de la conciliación como casillas, verdes si se resolvieron bien y naranjas si no, y una barra con la exactitud del inventario"></svg></div>
+<div class="readout texto" id="o3b-out" aria-live="polite"></div></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región descubrió, al preparar la migración a un sistema de inventario nuevo, que casi uno de cada diez puertos de sus cajas terminales figuraba libre cuando estaba ocupado, o al revés. Las instalaciones fallidas por «puerto ocupado» eran la primera causa de segunda visita. En vez de auditar toda la red a la vez, empezó por las zonas con más ventas, hizo obligatorio escanear la serie y fotografiar la caja al cerrar cada orden, y activó el descubrimiento diario de las ONT conectadas en cada puerto PON. Como cada ONT conectada delata qué puerto PON está en uso, la conciliación encontró por sí sola buena parte de los errores. En un año, las segundas visitas por esa causa bajaron a una fracción.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en campo, la foto de la caja y el escaneo de la serie no son burocracia: son lo que evita que el próximo técnico encuentre ocupado el puerto que el sistema le dio. Si trabajas en la red, cada cambio hecho a mano es deuda; si es urgente, hazlo, pero deja la orden de regularización el mismo día. Y si trabajas en finanzas, pregunta por la exactitud del inventario: un número bajo explica compras de equipos que quizá ya están en una bodega.</p></div><div class="prose"><p>Lo que te llevas de este capítulo: <b>un inventario vale lo que vale su coincidencia con la red real.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué niveles tiene la cadena de contención del inventario físico, del sitio a la ONT?</summary><p>Sitio (central), sala y rack, equipo (la OLT), ranura y tarjeta, puerto y módulo óptico; y en la calle, armario con splitters, caja NAP con sus puertos y la ONT en la casa.</p></details><details><summary>Nombra tres reglas de una buena convención de nombres.</summary><p>Que los nombres sean únicos, legibles por personas, estables (sin datos que cambian, como la IP o el cliente), con jerarquía visible cuando ayuda y validados por el sistema.</p></details><details><summary>¿Por qué cada objeto necesita además un identificador interno?</summary><p>Porque el mismo equipo puede tener nombres distintos en distintos sistemas y el nombre puede corregirse; el identificador interno nunca cambia y es el que usan los sistemas para hablar entre ellos.</p></details><details><summary>¿Qué estados recorre una ONT y qué evento la lleva a «instalada»?</summary><p>En tránsito, en bodega, asignada a una cuadrilla, instalada, en falla o reparación, recuperada y dada de baja. Pasa a instalada cuando el técnico escanea su serie y cierra la orden en la app.</p></details><details><summary>¿Por qué el inventario de una red de fibra no puede llenarse solo con descubrimiento automático?</summary><p>Porque la planta externa es pasiva: splitters, cajas, cables y empalmes no tienen electricidad ni programas y no pueden informar nada. Se registran a mano, desde el diseño y desde el cierre en campo.</p></details><details><summary>¿Qué es la deuda de inventario y cómo se mide?</summary><p>Es la diferencia acumulada entre lo que dice el inventario y lo que hay en la red, causada por cambios sin registrar y errores de carga. Se mide con la exactitud del inventario: el porcentaje de registros que coinciden con la realidad, por conciliación automática y auditorías de campo.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un MIB y qué es un OID en SNMP, y cómo se lee un número como 1.3.6.1.2.1.47?<small>Pista: busca «SNMP OID MIB tree».</small></li><li>¿Qué describe el modelo YANG <code>ietf-hardware</code> de la <a href="https://www.rfc-editor.org/rfc/rfc8348" target="_blank" rel="noopener">RFC 8348</a> y en qué se parece a la ENTITY-MIB?<small>Pista: busca «<a href="https://www.rfc-editor.org/rfc/rfc8348" target="_blank" rel="noopener">RFC 8348</a> hardware management YANG».</small></li><li>¿Qué es LLDP y cómo permite descubrir qué puerto de un equipo está conectado a qué puerto de otro?<small>Pista: busca «Link Layer Discovery Protocol IEEE 802.1AB».</small></li><li>¿Qué es un SFP y por qué los módulos ópticos son enchufables en lugar de venir soldados a la tarjeta?<small>Pista: busca «SFP transceiver multi-source agreement».</small></li><li>¿Cómo se calcula la depreciación de un equipo de red y por qué le importa a finanzas que una ONT esté «instalada» o «en bodega»?<small>Pista: busca «depreciación activo fijo equipos de telecomunicaciones».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/37-la-planta-en-el-mapa.html" target="_blank" rel="noopener">La planta en el mapa, capítulo 37 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc6933" target="_blank" rel="noopener">RFC 6933: Entity MIB versión 4 (IETF, inglés) <small>norma</small></a><a class="vid" href="https://netboxlabs.com/docs/netbox/" target="_blank" rel="noopener">Documentación de NetBox (inglés) <small>referencia</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF639_ResourceInventory" target="_blank" rel="noopener">TMF639 Resource Inventory: especificación en GitHub (TM Forum, inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const T={0:{n:0,c:'',e:'—',g:0,nom:'vacía'},g8:{n:8,c:'pon',e:'G8',g:2.5,nom:'GPON de 8 puertos'},g16:{n:16,c:'pon',e:'G16',g:2.5,nom:'GPON de 16 puertos'},x8:{n:8,c:'xgs',e:'X8',g:10,nom:'XGS-PON de 8 puertos'}};
+  const BARRIO={0:'un barrio en servicio',1:'un barrio en servicio',2:'un barrio en servicio',3:'un barrio en servicio',4:'un barrio en servicio',5:'Las Acacias'};
+  let S=[];
+  for(let i=0;i<18;i++)S.push({t:'0',u:0});
+  [14,16,12,15,10,8].forEach((u,i)=>{S[i]={t:'g16',u:u};});
+  const FIJO={8:'CTL',9:'CTL',16:'SUB',17:'SUB'};
+  let sel=6;
+  const opt=$('#o3a-slot');
+  for(let i=0;i<18;i++){if(FIJO[i])continue;const o=document.createElement('option');o.value=i;o.textContent='Ranura '+i+(BARRIO[i]?' · '+BARRIO[i]:' · libre');opt.appendChild(o);}
+  function elegir(i){if(FIJO[i])return;sel=i;opt.value=i;$('#o3a-tipo').value=S[i].t;ajustar();dibujar();}
+  function ajustar(){const n=T[S[sel].t].n,r=$('#o3a-u');r.max=n;r.disabled=!n;if(S[sel].u>n)S[sel].u=n;r.value=S[sel].u;$('#o3a-uv').textContent=S[sel].u+' de '+n;}
+  function dibujar(){
+    let h='';
+    for(let i=0;i<18;i++){
+      const x=20+i*40,s=S[i],f=FIJO[i],t=T[s.t];
+      const cl='o3a-sl '+(f?'fijo':t.c)+(i===sel?' sel':'')+(i===5?' aca':'');
+      h+='<rect class="'+cl+'" x="'+x+'" y="36" width="36" height="262" rx="5" data-i="'+i+'"'+(f?'':' tabindex="0" role="button" aria-label="Ranura '+i+', '+t.nom+'"')+'/>';
+      h+='<text class="o3a-m" x="'+(x+18)+'" y="28" text-anchor="middle">'+i+'</text>';
+      h+='<text class="o3a-t" x="'+(x+18)+'" y="56" text-anchor="middle" pointer-events="none">'+(f||t.e)+'</text>';
+      for(let p=0;p<t.n;p++)h+='<rect class="o3a-p'+(p<s.u?' uso':'')+'" x="'+(x+12)+'" y="'+(68+p*14)+'" width="12" height="10" rx="2" pointer-events="none"/>';
+    }
+    h+='<text class="o3a-m" x="20" y="318">Ranuras 8 y 9: control · 16 y 17: subida (2 × 10 Gbps) · la 5, con borde grueso, es Las Acacias</text>';
+    h+='<rect class="o3a-p uso" x="20" y="326" width="12" height="10" rx="2"/><text class="o3a-m" x="38" y="335">puerto en uso</text><rect class="o3a-p" x="140" y="326" width="12" height="10" rx="2"/><text class="o3a-m" x="158" y="335">puerto libre, con lugar para crecer</text>';
+    $('#o3a-svg').innerHTML=h;
+    calc();
+  }
+  function calc(){
+    let inst=0,uso=0,gb=0,ran=0;
+    S.forEach((s,i)=>{if(FIJO[i])return;const t=T[s.t];if(t.n){ran++;inst+=t.n;uso+=s.u;gb+=s.u*t.g;}});
+    const libres=inst-uso,ratio=gb/20,s=S[sel],t=T[s.t];
+    let aviso='';
+    if(sel<=5&&s.u<[14,16,12,15,10,8][sel])aviso='<span class="warn">Ojo: la ranura '+sel+' atiende '+BARRIO[sel]+'. Si dejas '+s.u+' puertos en uso, '+([14,16,12,15,10,8][sel]-s.u)+' puertos con clientes quedan desconectados: en la vida real esto es una migración con orden, no un cambio en el inventario.</span>';
+    $('#o3a-out').innerHTML='<span class="big">'+uso+' puertos PON en uso de '+inst+' instalados · '+libres+' libres</span>'+
+      '<span>Ranuras de servicio ocupadas: '+ran+' de 14. Casas que pueden colgar de los puertos en uso: '+(uso*64).toLocaleString('es')+'; con todos los puertos instalados, '+(inst*64).toLocaleString('es')+'.</span>'+
+      '<span class="'+(ratio>10?'warn':'')+'">Bajada posible de los puertos en uso: '+gb.toLocaleString('es',{maximumFractionDigits:1})+' Gbps frente a 20 Gbps de subida: '+ratio.toLocaleString('es',{maximumFractionDigits:1})+' a 1.'+(ratio>10?' Pasa de 10 a 1: conviene que ingeniería revise la subida antes de vender más.':' Es normal: no todos navegan al máximo a la vez.')+'</span>'+
+      '<span>Ranura '+sel+': '+t.nom+(t.n?', '+s.u+' puertos en uso':'')+'.</span>'+aviso;
+  }
+  opt.addEventListener('change',()=>elegir(+opt.value));
+  $('#o3a-tipo').addEventListener('change',()=>{S[sel].t=$('#o3a-tipo').value;const n=T[S[sel].t].n;if(sel===5&&n)S[sel].u=Math.min(8,n);ajustar();dibujar();});
+  $('#o3a-u').addEventListener('input',()=>{S[sel].u=+$('#o3a-u').value;$('#o3a-uv').textContent=S[sel].u+' de '+T[S[sel].t].n;dibujar();});
+  $('#o3a-svg').addEventListener('click',ev=>{const r=ev.target.closest('[data-i]');if(r)elegir(+r.dataset.i);});
+  $('#o3a-svg').addEventListener('keydown',ev=>{const r=ev.target.closest('[data-i]');if(r&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();elegir(+r.dataset.i);}});
+  elegir(6);
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const TOT=212,BASE=205;
+  const D=[
+    {n:'Versión de la tarjeta 0/3',red:'Tarjeta GPON en la ranura 3, versión de programa 5.4.',inv:'La misma tarjeta, con versión 5.2.',ok:'A',
+     r:{A:['Bien: la red sabe mejor qué versión corre. Es una diferencia que se puede corregir sola, sin persona.',1],B:['Funciona, pero gastas tiempo de una persona en algo que el sistema podía corregir solo.',0],C:['Mal: das de baja una tarjeta que está funcionando. Ahora el inventario cree que la ranura 3 está vacía y que sus clientes no tienen puerto.',-1]}},
+    {n:'La ONT de la casa 231',red:'En el puerto 0/5/3 hay una ONT EJMP0002E531 en línea que el inventario no tiene registrada.',inv:'La casa 231 tiene asignada la ONT EJMP0002E351, que la red no ve en ningún puerto.',ok:'B',
+     r:{A:['Riesgoso: copias la serie, pero la red no sabe de qué casa es esa ONT. Si es de otra casa del mismo puerto, amarras el servicio equivocado.',0],B:['Bien: las series se parecen demasiado; es casi seguro un error de tipeo. Alguien confirma la etiqueta con el cliente o con Jorge en campo y corrige la orden. Es el caso que cuenta el curso ONT.',1],C:['Mal: das de baja el servicio de un cliente que sí está instalado y navegando.',-1]}},
+    {n:'Una ONT sin orden',red:'En el puerto 0/5/6 hay una ONT EJMP0002F0A7 en línea.',inv:'No hay ninguna orden ni ningún servicio con esa ONT.',ok:'B',
+     r:{A:['Mal: registras una ONT sin saber de quién es. Queda alguien conectado sin servicio en el inventario y sin factura en el BSS.',-1],B:['Bien: puede ser una instalación que no se cerró o un uso indebido. Hay que averiguarlo antes de registrar nada.',1],C:['No hay registro que dar de baja: la ONT sigue conectada y la diferencia vuelve mañana.',0]}},
+    {n:'Un cliente que se fue',red:'El puerto 0/2/9 no tiene ninguna ONT conectada desde hace seis meses.',inv:'El puerto 0/2/9 figura ocupado por la ONT EJMP0001C3F0 de un cliente que el BSS dio de baja hace seis meses.',ok:'C',
+     r:{A:['A medias: el inventario anota que la ONT no está, pero el puerto sigue asignado a un servicio muerto. Es un puerto fantasma que nadie puede vender.',0],B:['Funciona, pero mandas a revisar algo que el BSS ya cerró: es una visita gastada.',0],C:['Bien: se libera el puerto y la ONT pasa a «por recuperar». La baja se había procesado en el BSS, pero nunca llegó al inventario.',1]}},
+    {n:'Un módulo óptico cambiado',red:'El puerto 0/5/0 tiene un módulo con serie M-88213.',inv:'El puerto 0/5/0 tiene un módulo con serie M-41907.',ok:'A',
+     r:{A:['Bien: el módulo se cambió por falla y no se registró. Se copia la serie nueva y el viejo se busca para mandarlo a garantía (RMA).',1],B:['Funciona, pero es una visita innecesaria: la red ya dice qué módulo está.',0],C:['Mal: el puerto queda sin módulo en el inventario y la factibilidad lo deja de ofrecer.',-1]}},
+    {n:'El nombre del equipo',red:'El equipo se presenta como olt-norte-01.',inv:'El equipo se llama OLT-NORTE-1.',ok:'B',
+     r:{A:['Mal: aquí manda la convención, no la red. Si copias, el inventario rompe su propia regla y los demás sistemas dejan de encontrar la OLT por su nombre.',-1],B:['Bien: el nombre lo fija el inventario. Se pide un cambio programado para corregir la configuración del equipo.',1],C:['Mal: das de baja la OLT entera del inventario.',-1]}},
+    {n:'La fuente de energía B',red:'La OLT informa una fuente de energía en la posición B, con su serie.',inv:'Solo está registrada la fuente A.',ok:'A',
+     r:{A:['Bien: es una pieza activa que se describe sola. Se registra con su serie y su posición.',1],B:['Funciona, pero la red ya entregó todos los datos.',0],C:['No hay registro que dar de baja; la diferencia sigue ahí.',0]}}
+  ];
+  let i=0,R={};
+  function svg(){
+    let h='';
+    D.forEach((d,k)=>{const x=12+k*97,st=R[k]?(R[k].v>0?'ok':'mal'):'pend';
+      h+='<rect class="o3b-c '+st+(k===i?' act':'')+'" x="'+x+'" y="12" width="88" height="56" rx="8"/><text class="o3b-tb" x="'+(x+44)+'" y="36" text-anchor="middle">'+(k+1)+'</text><text class="o3b-t" x="'+(x+44)+'" y="56" text-anchor="middle">'+(R[k]?(R[k].v>0?'resuelta':(R[k].v<0?'error nuevo':'a medias')):'pendiente')+'</text>';});
+    const coin=BASE+Object.values(R).reduce((a,r)=>a+r.v,0),pct=coin/TOT*100;
+    h+='<text class="o3b-tb" x="12" y="104">Exactitud del inventario: '+pct.toLocaleString('es',{maximumFractionDigits:1})+' % ('+coin+' de '+TOT+' registros coinciden)</text>';
+    h+='<rect class="o3b-bar" x="12" y="116" width="676" height="20" rx="10"/><rect class="o3b-fill" x="12" y="116" width="'+(676*Math.max(0,(pct-90)/10))+'" height="20" rx="10"/>';
+    h+='<text class="o3b-t" x="12" y="158">90 %</text><text class="o3b-t" x="688" y="158" text-anchor="end">100 %</text>';
+    $('#o3b-svg').innerHTML=h;
+    return pct;
+  }
+  function mostrar(){
+    const d=D[i];
+    $('#o3b-prog').textContent='Diferencia '+(i+1)+' de '+D.length+': '+d.n+'. Los otros 205 registros de la OLT coinciden.';
+    $('#o3b-red').textContent=d.red;$('#o3b-inv').textContent=d.inv;
+    document.querySelectorAll('[id="03-lab-2"] [data-a]').forEach(b=>b.setAttribute('aria-pressed',R[i]&&R[i].a===b.dataset.a?'true':'false'));
+    $('#o3b-ant').disabled=i===0;$('#o3b-sig').disabled=i===D.length-1;
+    const pct=svg();
+    if(R[i]){const r=d.r[R[i].a];$('#o3b-out').innerHTML='<span class="'+(r[1]>0?'ok':'warn')+'">'+r[0]+'</span>'+fin(pct);}
+    else $('#o3b-out').innerHTML='<span>Elige qué hacer con esta diferencia.</span>'+fin(pct);
+  }
+  function fin(pct){
+    const n=Object.keys(R).length;if(n<D.length)return '<span>Resueltas: '+n+' de '+D.length+'.</span>';
+    const b=Object.values(R).filter(r=>r.v>0).length;
+    return '<span class="big">'+b+' de 7 bien resueltas · exactitud '+pct.toLocaleString('es',{maximumFractionDigits:1})+' %.</span><span>Tres se corrigen copiando la red, porque son piezas activas que se describen solas; tres necesitan a una persona, porque la red no sabe de quién es una ONT ni cuál es el nombre correcto; y una es un registro viejo que hay que liberar. Copiar todo a ciegas habría metido errores nuevos.</span>';
+  }
+  document.querySelectorAll('[id="03-lab-2"] [data-a]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.a;R[i]={a:a,v:D[i].r[a][1]};mostrar();}));
+  $('#o3b-sig').addEventListener('click',()=>{if(i<D.length-1){i++;mostrar();}});
+  $('#o3b-ant').addEventListener('click',()=>{if(i>0){i--;mostrar();}});
+  $('#o3b-ini').addEventListener('click',()=>{i=0;R={};mostrar();});
+  mostrar();
+})();
+</script>
+</body>
+</html>

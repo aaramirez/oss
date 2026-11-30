@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gestión de servicio · OSS: los sistemas que operan la red · OSS: los sistemas que operan la red</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador convierte una venta en un servicio funcionando y lo mantiene vivo: producto, servicio y recurso, inventario físico y lógico, factibilidad y asignación de recursos, la orden de servicio, la orquestación, la activación, la fuerza de campo, la gestión de servicio y el camino hacia la red autónoma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="gestion-de-servicio">
+<header class="topbar"><a class="brand" href="index.html"><b>OSS</b>: los sistemas que operan la red</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 12</span><h1>Gestión de servicio: ver la red con los ojos del cliente</h1><p class="lede">El NMS dice que se cayó una tarjeta de la OLT; el cliente dice que no tiene Internet; el gerente de un colegio pregunta si le van a descontar la factura. Este capítulo muestra cómo el OSS traduce la alarma de un equipo en servicios, clientes y promesas comprometidas, y cómo se mide lo prometido.</p></header>
+<section><div class="prose"><p>Un domingo a las 3:12 de la madrugada, la tarjeta 5 de la <code>OLT-NORTE-1</code> se reinicia y no vuelve. En la pantalla del <b>NOC</b> (<i>Network Operations Center</i>, centro de operaciones de red) aparece una alarma roja: «tarjeta 5, fuera de servicio». Un segundo después llegan doscientas alarmas más, una por cada ONT del barrio Las Acacias que perdió la luz.</p><p>Para la persona de turno en el NOC, el problema es uno: una tarjeta. Para el resto del operador, el problema tiene muchas caras. Atención al cliente necesita saber que unas 205 casas están sin servicio antes de que empiecen a llamar. El área de empresas necesita saber que en esa tarjeta cuelgan una farmacia y un colegio con un <b>acuerdo de nivel de servicio</b>, y que el reloj de esos acuerdos empezó a correr. Y cuando la clienta Carmen Díaz llame a las 7:50, la agente Lucía tiene que ver en su pantalla, en un segundo, que la falla es masiva, que ya hay una cuadrilla en camino y a qué hora se espera que vuelva.</p><p>Ese trabajo de traducción, de la alarma del equipo al servicio del cliente, es la <b>gestión de servicio</b> (<i>service management</i>). El <a href="01-que-es-el-oss.html">capítulo 1</a> la presentó como la pieza del OSS que trabaja después del alta. Este capítulo la abre: cómo se calcula el impacto, cómo se miden la calidad y lo prometido, y cómo llega todo eso a la pantalla de atención.</p></div></section>
+<section><h2>De la alarma del equipo al servicio afectado</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en un hotel grande. Al electricista le avisa el tablero: «se disparó el interruptor 5 del segundo piso». Para él, ese es todo el problema. Pero la recepción necesita otra respuesta: qué habitaciones quedaron a oscuras, quién está alojado en ellas, si alguna es la suite del congreso que pagó con garantía de servicio y qué se le dice al huésped que baja a quejarse. El tablero no sabe nada de huéspedes; el sistema de reservas no sabe nada de interruptores. Alguien tiene que cruzar el plano eléctrico con la lista de habitaciones ocupadas.</p></div><div class="prose"><p>En un operador, el tablero eléctrico es el <b>NMS</b> (<i>Network Management System</i>, sistema de gestión de red): recibe las <b>alarmas</b> (<i>alarms</i>) de los equipos, los avisos de que algo anda mal, las ordena por gravedad y las <b>correlaciona</b> (<i>correlation</i>), es decir, reconoce que doscientas alarmas de pérdida de señal de doscientas ONT son en realidad una sola causa: la tarjeta que se cayó. Cómo se reciben, se filtran y se correlacionan las alarmas es tema del curso <a href="https://aaramirez.github.io/nms/temario.html" target="_blank" rel="noopener">NMS: la gestión de red</a>. Aquí empezamos donde el NMS termina: con una <b>alarma raíz</b> (<i>root-cause alarm</i>) ya identificada.</p><p>La lista de habitaciones ocupadas es el <b>inventario de servicios</b> (<i>service inventory</i>), que el capítulo 4 presentó: el registro que amarra cada servicio de cada cliente con los recursos de la red que usa. La gestión de servicio cruza las dos cosas y responde las preguntas que la alarma sola no responde:</p><ul><li><b>¿Qué servicios dependen de lo que falló?</b> Internet, voz, televisión, enlaces de empresa.</li><li><b>¿De qué clientes son?</b> Residenciales, empresas, clientes con prioridad (un hospital, una estación de bomberos).</li><li><b>¿Qué se les prometió?</b> Si hay un acuerdo de nivel de servicio, con qué plazo y con qué penalidad.</li><li><b>¿Está caído o solo degradado?</b> Un servicio con respaldo puede seguir funcionando con menos capacidad.</li></ul><p>El TM Forum, la asociación de la industria que publica las APIs abiertas que usa el OSS, define contratos para cada eslabón de esa cadena. La <b>TMF642</b> (<i>Alarm Management</i>, gestión de alarmas) es la forma estándar de pasar una alarma entre sistemas; la <b>TMF656</b> (<i>Service Problem Management</i>, gestión de problemas de servicio) describe el problema ya traducido a servicios; y la <b>TMF621</b> (<i>Trouble Ticket</i>, caso de atención) es el <b>ticket</b> que se abre para el cliente que llama.</p></div><figure class="fig fig-flujo" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 990 600" style="min-width:680px" role="img" aria-label="Flujo de la alarma de la tarjeta al aviso en atención, entre seis participantes: OLT, NMS, gestión de servicio, inventario de servicios, atención y BSS. Uno, la OLT avisa que la tarjeta 5 cayó y llegan 205 alarmas de pérdida de señal; dos, el NMS las correlaciona en una sola causa raíz; tres, el NMS pasa la alarma raíz a la gestión de servicio, marcada como que afecta al servicio; cuatro, la gestión de servicio pregunta al inventario qué cuelga de la tarjeta 5; cinco, el inventario responde 205 clientes, 410 servicios y 2 con acuerdo de nivel de servicio; seis, la gestión de servicio publica una falla masiva para atención con la hora estimada; siete, arranca el reloj de los acuerdos en el BSS. Ocho, la tarjeta vuelve a las 8:52; nueve, el NMS despeja la alarma; diez, la gestión de servicio verifica los servicios, cierra el problema y los tickets y le pasa al BSS la caída de 340 minutos.">
+  <style>.o10a-s{font-size:12px}</style>
+  <defs>
+    <marker id="o10a-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="o10a-fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+    <marker id="o10a-fo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-oper)"/></marker>
+  </defs>
+  <g class="t t-b" text-anchor="middle">
+    <rect x="10" y="14" width="120" height="50" rx="9" class="d-oper"/><text x="70" y="44">OLT</text>
+    <rect x="155" y="14" width="120" height="50" rx="9" class="c-enl"/><text x="215" y="44">NMS</text>
+    <rect x="300" y="14" width="120" height="50" rx="9" class="c-tra"/><text x="360" y="35">Gestión</text><text x="360" y="53">de servicio</text>
+    <rect x="445" y="14" width="120" height="50" rx="9" class="c-tra"/><text x="505" y="35">Inventario</text><text x="505" y="53">de servicios</text>
+    <rect x="590" y="14" width="120" height="50" rx="9" class="d-sis"/><text x="650" y="35">Atención</text><text x="650" y="53" class="t-m o10a-s" style="font-weight:500">Lucía y el CRM</text>
+    <rect x="735" y="14" width="120" height="50" rx="9" class="d-sis"/><text x="795" y="44">BSS</text>
+  </g>
+  <g class="vida"><line x1="70" y1="64" x2="70" y2="560"/><line x1="215" y1="64" x2="215" y2="560"/><line x1="360" y1="64" x2="360" y2="560"/><line x1="505" y1="64" x2="505" y2="560"/><line x1="650" y1="64" x2="650" y2="560"/><line x1="795" y1="64" x2="795" y2="560"/></g>
+
+  
+  <text x="78" y="92" class="t o10a-s">① tarjeta 5 caída</text><text x="78" y="106" class="t t-m o10a-s">y 205 alarmas LOS</text>
+  <line x1="70" y1="114" x2="211" y2="114" class="ln" style="stroke:var(--d-oper);stroke-width:2.4" marker-end="url(#o10a-fo)"/>
+  <rect x="150" y="128" width="130" height="38" rx="6" class="c-enl"/>
+  <text x="215" y="144" text-anchor="middle" class="t o10a-s">② correlaciona:</text><text x="215" y="159" text-anchor="middle" class="t o10a-s">una causa raíz</text>
+
+  
+  <text x="223" y="188" class="t o10a-s">③ alarma raíz</text><text x="223" y="202" class="t t-m o10a-s">TMF642, afecta servicio</text>
+  <line x1="215" y1="210" x2="356" y2="210" class="ln" style="stroke:var(--c-enl);stroke-width:2.4" marker-end="url(#o10a-fe)"/>
+  <text x="368" y="234" class="t o10a-s">④ ¿qué cuelga de</text><text x="368" y="248" class="t t-m o10a-s">la tarjeta 5?</text>
+  <line x1="360" y1="256" x2="501" y2="256" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o10a-fl)"/>
+  <text x="368" y="280" class="t o10a-s">⑤ 205 clientes, 410</text><text x="368" y="294" class="t t-m o10a-s">servicios, 2 con SLA</text>
+  <line x1="505" y1="302" x2="364" y2="302" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o10a-fl)"/>
+
+  
+  <text x="368" y="334" class="t o10a-s">⑥ falla masiva en Las Acacias, hora estimada</text>
+  <line x1="360" y1="344" x2="646" y2="344" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o10a-fl)"/>
+  <text x="368" y="376" class="t o10a-s">⑦ arranca el reloj del SLA: farmacia y colegio</text>
+  <line x1="360" y1="386" x2="791" y2="386" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o10a-fl)"/>
+
+  
+  <line x1="20" y1="408" x2="860" y2="408" class="ln ln-d"/>
+  <rect x="300" y="398" width="200" height="20" rx="4" class="caja"/><text x="400" y="413" text-anchor="middle" class="t t-m o10a-s">5 horas y 40 minutos después</text>
+  <text x="78" y="442" class="t o10a-s">⑧ tarjeta 5 en</text><text x="78" y="456" class="t t-m o10a-s">servicio, 8:52</text>
+  <line x1="70" y1="464" x2="211" y2="464" class="ln" style="stroke:var(--d-oper);stroke-width:2.4" marker-end="url(#o10a-fo)"/>
+  <text x="223" y="488" class="t o10a-s">⑨ alarma despejada</text>
+  <line x1="215" y1="498" x2="356" y2="498" class="ln" style="stroke:var(--c-enl);stroke-width:2.4" marker-end="url(#o10a-fe)"/>
+  <text x="368" y="526" class="t o10a-s">⑩ servicios verificados: cierra el problema y los tickets; caída de 340 minutos</text>
+  <line x1="360" y1="538" x2="791" y2="538" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o10a-fl)"/>
+  <circle cx="650" cy="538" r="4" class="k-tra"/>
+
+  
+  <g class="t t-xs t-b">
+    <path d="M880 84v84" class="ln" style="stroke:var(--c-enl);stroke-width:3"/><text x="892" y="120" class="k-enl">DETECCIÓN</text><text x="892" y="136" class="t-m o10a-s" style="font-weight:500;letter-spacing:0">segundos</text>
+    <path d="M880 180v126" class="ln s-tra" style="stroke-width:3"/><text x="892" y="238" class="k-tra">IMPACTO</text><text x="892" y="254" class="t-m o10a-s" style="font-weight:500;letter-spacing:0">segundos</text>
+    <path d="M880 322v70" class="ln s-tra" style="stroke-width:3"/><text x="892" y="354" class="k-tra">AVISOS</text><text x="892" y="370" class="t-m o10a-s" style="font-weight:500;letter-spacing:0">menos de</text><text x="892" y="384" class="t-m o10a-s" style="font-weight:500;letter-spacing:0">un minuto</text>
+    <path d="M880 430v114" class="ln s-tra" style="stroke-width:3"/><text x="892" y="482" class="k-tra">CIERRE</text><text x="892" y="498" class="t-m o10a-s" style="font-weight:500;letter-spacing:0">al volver</text><text x="892" y="512" class="t-m o10a-s" style="font-weight:500;letter-spacing:0">el servicio</text>
+  </g>
+  <text x="440" y="586" text-anchor="middle" class="t t-m o10a-s">El punto en ⑩ indica que el mismo aviso llega a atención (cierra los tickets) y al BSS (calcula los créditos).</text>
+</svg></div><figcaption><b>De la alarma de la tarjeta al aviso en atención.</b> Seis participantes: la OLT, el NMS, la gestión de servicio, el inventario de servicios, atención al cliente y el BSS. En la detección (① y ②) la OLT avisa que la tarjeta 5 cayó y el NMS agrupa las doscientas alarmas de las ONT bajo esa causa. En el impacto (③ a ⑤) el NMS pasa la alarma raíz a la gestión de servicio, que pregunta al inventario qué servicios cuelgan de la tarjeta y recibe la lista: unos 205 clientes, dos con acuerdo de nivel de servicio. En los avisos (⑥ y ⑦) la gestión de servicio publica una falla masiva para atención y arranca el reloj de los acuerdos en el BSS. En el cierre (⑧ a ⑩) la alarma se despeja, la gestión de servicio comprueba que los servicios volvieron y avisa a los dos. A la derecha, cuánto tarda cada fase.</figcaption></figure><div class="prose"><p>Fíjate en el orden. La gestión de servicio no espera a que los clientes llamen: el aviso a atención (⑥) sale segundos después de la alarma. Esa es la diferencia entre un operador que se entera de sus fallas por el teléfono y uno que se adelanta. En el capítulo 45 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/45-cuando-se-corta-la-fibra.html" target="_blank" rel="noopener">Cuando se corta la fibra</a>, está el mismo recorrido visto desde el NOC.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mira qué trae una alarma estándar</h3></div><p>La especificación de la API de alarmas del TM Forum, TMF642, es pública en GitHub. Vas a descargarla y mirar qué campos lleva una alarma: entre ellos, los que sirven para pasar de la alarma al servicio. Solo descargas un archivo a tu carpeta actual.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -sL -o tmf642.json https://raw.githubusercontent.com/tmforum-apis/TMF642_AlarmManagement/main/TMF642-Alarm-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d = Get-Content tmf642.json -Raw | ConvertFrom-Json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.definitions.Alarm.properties.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.definitions.Alarm.properties.serviceAffecting</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.definitions.Alarm.properties.isRootCause</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -sL -o tmf642.json https://raw.githubusercontent.com/tmforum-apis/TMF642_AlarmManagement/main/TMF642-Alarm-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; print(list(json.load(open('tmf642.json'))['definitions']['Alarm']['properties']))"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -A 3 '"serviceAffecting": {' tmf642.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -A 3 '"isRootCause": {' tmf642.json</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la lista de campos, busca <code>alarmedObject</code> (el equipo o la pieza que falló), <code>perceivedSeverity</code> (la gravedad), <code>probableCause</code> (la causa probable) y <code>alarmRaisedTime</code> (cuándo empezó).</span></li><li><span>Busca los tres que miran hacia el servicio: <code>serviceAffecting</code> (si afecta al servicio), <code>affectedService</code> (qué servicios) e <code>isRootCause</code> (si es la causa raíz). Lee sus descripciones.</span></li><li><span>Busca también <code>correlatedAlarm</code> y <code>parentAlarm</code>: así una alarma de una ONT dice «yo soy consecuencia de aquella». Borra el archivo al terminar.</span></li></ol><p><b>Qué observar:</b> la alarma estándar ya tiene un lugar para decir a qué servicios afecta, pero alguien tiene que llenarlo, y el equipo no lo sabe: la OLT no conoce a sus clientes. Ese campo lo completa la gestión de servicio cruzando la alarma con el inventario. Fíjate también en que la gravedad se describe como compatible con la norma UIT-T X.733: las alarmas de telecomunicaciones usan las mismas palabras desde hace décadas.</p></div></section>
+<section><h2>El modelo de servicio y el análisis de impacto</h2><div class="prose"><p>Para responder «¿a quién afecta?», la gestión de servicio necesita un <b>modelo de servicio</b> (<i>service model</i>): un mapa de <b>dependencias</b> (<i>dependencies</i>) que dice qué necesita cada servicio para funcionar. El servicio de Internet de Carmen necesita su ONT; la ONT necesita la caja <code>NAP-ACA-14</code>, que necesita el splitter del armario <code>ARM-ACA-01</code>, que necesita el puerto PON <code>0/5/3</code>, que necesita la tarjeta 5 de la <code>OLT-NORTE-1</code>. Y además necesita una sesión en el <b>BNG</b> (<i>Broadband Network Gateway</i>, puerta de enlace de banda ancha), el equipo que la conecta a Internet.</p><p>Ese mapa es un <b>grafo</b> (<i>graph</i>): puntos unidos por flechas que dicen «esto depende de aquello». El <b>análisis de impacto</b> (<i>impact analysis</i>) recorre el grafo hacia arriba desde lo que falló, y marca todo lo que queda sin su dependencia. Si falla la tarjeta 5, el recorrido sube por los 8 puertos PON, las 32 cajas de las manzanas, las ONT y los servicios, hasta llegar a los clientes.</p></div><figure class="fig fig-esquema" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 500" style="min-width:680px" role="img" aria-label="Modelo de servicio de Las Acacias como grafo de dependencias, leído de abajo hacia arriba. La tarjeta 5 de la OLT-NORTE-1 tiene ocho puertos PON, de 0/5/0 a 0/5/7. Del puerto 0/5/3 depende un splitter 1:8 del armario ARM-ACA-01, y de él las cajas NAP-ACA-13 a NAP-ACA-16. De la NAP-ACA-14 dependen la ONT de la farmacia, otras cinco ONT y la ONT de Carmen, 0/5/3/5. Sobre la ONT de Carmen están sus servicios de voz e Internet; sobre la de la farmacia, su servicio Pyme 500 con acuerdo de nivel de servicio. El Internet de Carmen depende además de una sesión, que puede estar en el BNG-NORTE-1 o en el BNG-NORTE-2, que se respaldan. Flechas llenas: dependencia estricta; punteadas: con respaldo. En naranja, lo afectado si cae la tarjeta 5: puertos, splitter, cajas, ONT y servicios; los BNG no.">
+<style>.o10b-s{font-size:12px}</style><defs>
+<marker id="o10b-fm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+<marker id="o10b-fw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="95" y="22" text-anchor="middle" class="t t-b o10b-s">Farmacia Las Acacias</text><text x="95" y="37" text-anchor="middle" class="t t-m o10b-s">SLA 99,5 %</text>
+<text x="330" y="22" text-anchor="middle" class="t t-b o10b-s">Carmen Díaz</text><text x="330" y="37" text-anchor="middle" class="t t-m o10b-s">casa 214</text>
+<rect x="40" y="50" width="110" height="40" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="95.0" y="67.0" text-anchor="middle" class="t t-b o10b-s">Pyme 500</text>
+<text x="95.0" y="82.0" text-anchor="middle" class="t t-m o10b-s">servicio con SLA</text>
+<rect x="240" y="50" width="60" height="40" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="270.0" y="74.0" text-anchor="middle" class="t t-b o10b-s">Voz</text>
+<rect x="310" y="50" width="110" height="40" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="365.0" y="67.0" text-anchor="middle" class="t t-b o10b-s">Internet</text>
+<text x="365.0" y="82.0" text-anchor="middle" class="t t-m o10b-s">500/250</text>
+<rect x="40" y="140" width="110" height="40" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="95.0" y="157.0" text-anchor="middle" class="t t-b o10b-s">ONT</text>
+<text x="95.0" y="172.0" text-anchor="middle" class="t t-m o10b-s">farmacia</text>
+<rect x="160" y="140" width="70" height="40" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="195.0" y="164.0" text-anchor="middle" class="t t-b o10b-s">+5 ONT</text>
+<rect x="240" y="140" width="180" height="40" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="330.0" y="157.0" text-anchor="middle" class="t t-b o10b-s">ONT 0/5/3/5</text>
+<text x="330.0" y="172.0" text-anchor="middle" class="t t-m o10b-s">Carmen, EJMP0002D214</text>
+<line x1="95" y1="90" x2="95" y2="136" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<line x1="270" y1="90" x2="290" y2="136" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<line x1="365" y1="90" x2="350" y2="136" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<rect x="20" y="230" width="95" height="36" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="67.5" y="252.0" text-anchor="middle" class="t t-b o10b-s t-mono">NAP-ACA-13</text>
+<rect x="125" y="230" width="95" height="36" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="172.5" y="252.0" text-anchor="middle" class="t t-b o10b-s t-mono">NAP-ACA-14</text>
+<rect x="230" y="230" width="95" height="36" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="277.5" y="252.0" text-anchor="middle" class="t t-b o10b-s t-mono">NAP-ACA-15</text>
+<rect x="335" y="230" width="95" height="36" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="382.5" y="252.0" text-anchor="middle" class="t t-b o10b-s t-mono">NAP-ACA-16</text>
+<line x1="95" y1="180" x2="165" y2="226" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<line x1="195" y1="180" x2="175" y2="226" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<line x1="330" y1="180" x2="185" y2="226" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<rect x="110" y="306" width="170" height="40" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="195.0" y="323.0" text-anchor="middle" class="t t-b o10b-s">Splitter 1:8</text>
+<text x="195.0" y="338.0" text-anchor="middle" class="t t-m o10b-s">armario ARM-ACA-01</text>
+<line x1="67" y1="266" x2="195" y2="302" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<line x1="172" y1="266" x2="195" y2="302" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<line x1="277" y1="266" x2="195" y2="302" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<line x1="382" y1="266" x2="195" y2="302" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<rect x="20" y="384" width="46" height="30" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="43.0" y="403.0" text-anchor="middle" class="t t-b o10b-s t-mono">0/5/0</text>
+<rect x="70" y="384" width="46" height="30" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="93.0" y="403.0" text-anchor="middle" class="t t-b o10b-s t-mono">0/5/1</text>
+<rect x="120" y="384" width="46" height="30" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="143.0" y="403.0" text-anchor="middle" class="t t-b o10b-s t-mono">0/5/2</text>
+<rect x="170" y="384" width="46" height="30" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="193.0" y="403.0" text-anchor="middle" class="t t-b o10b-s t-mono">0/5/3</text>
+<rect x="220" y="384" width="46" height="30" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="243.0" y="403.0" text-anchor="middle" class="t t-b o10b-s t-mono">0/5/4</text>
+<rect x="270" y="384" width="46" height="30" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="293.0" y="403.0" text-anchor="middle" class="t t-b o10b-s t-mono">0/5/5</text>
+<rect x="320" y="384" width="46" height="30" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="343.0" y="403.0" text-anchor="middle" class="t t-b o10b-s t-mono">0/5/6</text>
+<rect x="370" y="384" width="46" height="30" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="393.0" y="403.0" text-anchor="middle" class="t t-b o10b-s t-mono">0/5/7</text>
+<line x1="195" y1="346" x2="195" y2="380" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<rect x="20" y="446" width="396" height="40" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="218.0" y="463.0" text-anchor="middle" class="t t-b o10b-s">Tarjeta 5 · OLT-NORTE-1</text>
+<text x="218.0" y="478.0" text-anchor="middle" class="t t-m o10b-s">8 puertos GPON de Las Acacias</text>
+<line x1="43" y1="414" x2="43" y2="442" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<line x1="93" y1="414" x2="93" y2="442" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<line x1="143" y1="414" x2="143" y2="442" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<line x1="193" y1="414" x2="193" y2="442" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<line x1="243" y1="414" x2="243" y2="442" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<line x1="293" y1="414" x2="293" y2="442" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<line x1="343" y1="414" x2="343" y2="442" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<line x1="393" y1="414" x2="393" y2="442" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#o10b-fw)"/>
+<rect x="520" y="50" width="170" height="40" rx="7" class="c-tra" />
+<text x="605.0" y="67.0" text-anchor="middle" class="t t-b o10b-s">Sesión de Carmen</text>
+<text x="605.0" y="82.0" text-anchor="middle" class="t t-m o10b-s">PPPoE o IPoE</text>
+<line x1="420" y1="70" x2="516" y2="70" class="ln" style="stroke-width:1.8" marker-end="url(#o10b-fm)"/>
+<rect x="500" y="150" width="130" height="40" rx="7" class="d-oper" />
+<text x="565.0" y="167.0" text-anchor="middle" class="t t-b o10b-s t-mono">BNG-NORTE-1</text>
+<text x="565.0" y="182.0" text-anchor="middle" class="t t-m o10b-s">principal</text>
+<rect x="660" y="150" width="130" height="40" rx="7" class="d-oper" />
+<text x="725.0" y="167.0" text-anchor="middle" class="t t-b o10b-s t-mono">BNG-NORTE-2</text>
+<text x="725.0" y="182.0" text-anchor="middle" class="t t-m o10b-s">respaldo</text>
+<line x1="580" y1="90" x2="565" y2="146" class="ln ln-d" style="stroke-width:1.8" marker-end="url(#o10b-fm)"/>
+<line x1="630" y1="90" x2="715" y2="146" class="ln ln-d" style="stroke-width:1.8" marker-end="url(#o10b-fm)"/>
+<text x="700" y="122" class="t t-m o10b-s">uno de los dos</text>
+<path d="M630 170H656" class="ln ln-d" style="stroke-width:1.8"/>
+<rect x="500" y="260" width="440" height="200" rx="10" class="caja"/>
+<line x1="520" y1="290" x2="570" y2="290" class="ln" style="stroke-width:1.8" marker-end="url(#o10b-fm)"/><text x="582" y="294" class="t o10b-s">depende de (estricta: si cae lo de abajo, cae)</text>
+<line x1="520" y1="320" x2="570" y2="320" class="ln ln-d" style="stroke-width:1.8" marker-end="url(#o10b-fm)"/><text x="582" y="324" class="t o10b-s">con respaldo: si cae uno, el otro lo cubre</text>
+<rect x="520" y="338" width="50" height="22" rx="5" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/><text x="582" y="354" class="t o10b-s">afectado si cae la tarjeta 5</text>
+<text x="520" y="392" class="t t-b o10b-s">Si cae la tarjeta 5:</text>
+<text x="520" y="412" class="t o10b-s">8 puertos, 32 cajas, unas 205 ONT,</text>
+<text x="520" y="430" class="t o10b-s">410 servicios y 2 acuerdos de nivel de servicio.</text>
+<text x="520" y="448" class="t t-m o10b-s">Los BNG siguen arriba: no dependen de la OLT.</text>
+</svg></div><figcaption><b>El modelo de servicio de Las Acacias.</b> El grafo se lee de abajo hacia arriba. Abajo, la tarjeta 5 de la <code>OLT-NORTE-1</code> con sus 8 puertos PON; del puerto <code>0/5/3</code> sale un splitter del armario hacia cuatro cajas de manzana (de la 13 a la 16); de la <code>NAP-ACA-14</code> cuelgan las ONT de la manzana, entre ellas la de Carmen (<code>0/5/3/5</code>) y la de la farmacia. Encima de cada ONT, sus servicios (Internet y voz), y arriba de todo, los clientes. A la derecha, el par de BNG: <code>BNG-NORTE-1</code> y <code>BNG-NORTE-2</code>, unidos por una flecha punteada de respaldo. Las flechas llenas son dependencias estrictas (si falla lo de abajo, falla lo de arriba); la punteada es una dependencia con respaldo (si falla uno, el otro lo cubre). En naranja, lo que queda afectado si se cae la tarjeta.</figcaption></figure><div class="prose"><p>Hay dos tipos de dependencia, y la diferencia importa mucho. Una <b>dependencia estricta</b> dice: si falla lo de abajo, falla lo de arriba. La ONT de Carmen depende así de su puerto PON: no tiene otro camino. Una <b>dependencia con respaldo</b> (<i>redundancy</i>) dice: si falla uno, otro lo cubre. Las sesiones de Las Acacias dependen así de los BNG: si cae el <code>BNG-NORTE-1</code>, las sesiones se rearman en el <code>BNG-NORTE-2</code> en segundos o minutos. El servicio no queda <b>caído</b> (<i>down</i>), queda <b>degradado</b> (<i>degraded</i>): funciona, quizá con un corte breve o con menos margen, y sin respaldo hasta que el principal vuelva. El curso <a href="https://aaramirez.github.io/bng/temario.html" target="_blank" rel="noopener">BNG</a> explica cómo funciona esa redundancia por dentro.</p><p>El análisis de impacto también tiene que distinguir la <b>causa raíz</b> de los <b>síntomas</b>. Cuando cae la tarjeta, cada ONT manda su alarma de pérdida de señal, y cada sesión del BNG se cierra. Son cientos de eventos, pero un solo problema. La gestión de servicio abre <b>un</b> problema de servicio con la lista de afectados colgando de él, no doscientos tickets.</p><p>Por último, el impacto no se mide solo en clientes. Doscientos clientes residenciales y una farmacia con acuerdo de nivel de servicio no pesan lo mismo, y un hospital o una central de emergencias pesan más que todos. Por eso el modelo guarda, para cada servicio, su <b>prioridad</b> y lo que se le prometió.</p></div><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Impacto de servicio</h3></div><p class="hint">Elige qué falla: la ONT de Carmen, la caja de su manzana, el puerto PON, la tarjeta 5 completa o el BNG principal. Mira cómo se pinta el grafo de dependencias, cuántos servicios y clientes quedan caídos o degradados, y qué acuerdos de nivel de servicio quedan comprometidos. Con el BNG, prueba con y sin el respaldo del <code>BNG-NORTE-2</code>.</p><style>
+[id="10-lab-1"] svg{min-width:560px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="10-lab-1"] .o10a-n rect{fill:var(--paper);stroke:var(--line);stroke-width:1.4}
+[id="10-lab-1"] .o10a-n text{fill:var(--ink);font:600 12px var(--f-display)}
+[id="10-lab-1"] .o10a-n .sub{fill:var(--muted);font-weight:500}
+[id="10-lab-1"] .o10a-n.caido rect{fill:var(--warm-soft);stroke:var(--warm);stroke-width:2}
+[id="10-lab-1"] .o10a-n.origen rect{fill:var(--warm);stroke:var(--warm)}
+[id="10-lab-1"] .o10a-n.origen text{fill:var(--card)}
+[id="10-lab-1"] .o10a-n.degr rect{fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2;stroke-dasharray:5 3}
+[id="10-lab-1"] .o10a-e{stroke:var(--line);stroke-width:1.6;fill:none}
+[id="10-lab-1"] .o10a-e.caido{stroke:var(--warm)}
+[id="10-lab-1"] .o10a-e.alt{stroke-dasharray:5 4}
+[id="10-lab-1"] .o10a-tm{fill:var(--muted);font-size:12px}
+</style>
+<div class="opciones">
+  <label>¿Qué falla?
+    <select id="o10a-f">
+      <option value="OC">La ONT de Carmen (0/5/3/5)</option>
+      <option value="N14">La caja NAP-ACA-14</option>
+      <option value="P3">El puerto PON 0/5/3</option>
+      <option value="T" selected>La tarjeta 5 de la OLT-NORTE-1</option>
+      <option value="B1">El BNG-NORTE-1</option>
+    </select></label>
+  <label><span><input type="checkbox" id="o10a-r" checked> Si cae el BNG principal, el BNG-NORTE-2 toma las sesiones</span></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o10a-svg" viewBox="0 -6 730 346" role="img" aria-label="Grafo de dependencias de Las Acacias: tarjeta, puertos, cajas, ONT, clientes y los dos BNG; en naranja lo caído y en ámbar lo degradado"></svg></div>
+<div class="legend"><span><i style="background:var(--warm)"></i>lo que falló</span><span><i style="background:var(--warm-soft);border:2px solid var(--warm)"></i>caído por dependencia</span><span><i style="background:var(--c-fis-s);border:2px dashed var(--c-fis)"></i>degradado: funciona con el respaldo</span></div>
+<div class="readout texto" id="o10a-out" aria-live="polite"></div>
+<p class="hint">Números de ejemplo: unas 205 casas con servicio en Las Acacias, 26 en el puerto 0/5/3 y 7 en la manzana 14; unos 12.500 clientes en toda la central Norte. Cada cliente tiene, en promedio, dos servicios (Internet y voz).</p></div></section>
+<section><h2>Calidad del servicio y acuerdos de nivel de servicio</h2><div class="prose"><p>Que el servicio funcione no basta: tiene que funcionar <b>bien</b>. La calidad de un servicio de Internet se mide con unos pocos números: la <b>disponibilidad</b> (<i>availability</i>), el porcentaje del tiempo en que funciona; la <b>latencia</b> (<i>latency</i>), cuánto tarda un paquete en ir y volver; la <b>variación de la latencia</b> (<i>jitter</i>), que arruina las llamadas y los videos; la <b>pérdida de paquetes</b> (<i>packet loss</i>), y la <b>velocidad</b> que efectivamente llega. El capítulo 26 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/26-calidad-de-servicio.html" target="_blank" rel="noopener">Calidad de servicio</a>, explica cómo la red reparte su capacidad para cuidar esos números.</p><p>Para un cliente residencial, esos números se miden como promedios del barrio. Para un <b>cliente empresa</b> (<i>business customer</i>), en cambio, se ponen por escrito. Un <b>acuerdo de nivel de servicio</b> (<i>Service Level Agreement</i>, <b>SLA</b>) es la parte del contrato que dice qué calidad promete el operador, cómo se mide y qué pasa si no la cumple. Un SLA típico de un enlace de empresa promete tres cosas:</p><ul><li><b>Disponibilidad mensual</b>: por ejemplo, 99,9 %.</li><li><b>Tiempo de reparación</b> (<i>time to repair</i>): por ejemplo, el servicio vuelve en menos de 4 horas desde que se abre el reclamo.</li><li><b>Parámetros de calidad</b>: latencia máxima hasta un punto acordado, pérdida de paquetes máxima.</li></ul><p>La industria separa tres palabras que se confunden. El <b>SLA</b> es el compromiso con el cliente, con consecuencias. El <b>SLO</b> (<i>Service Level Objective</i>, objetivo de nivel de servicio) es la meta interna, más exigente que el SLA, para tener margen. Y el <b>KPI</b> (<i>Key Performance Indicator</i>, indicador clave de desempeño) es lo que se mide: los minutos de caída, la latencia de cada hora. A los indicadores que miden la calidad como la siente el cliente (no como la ve el equipo) se les llama <b>KQI</b> (<i>Key Quality Indicator</i>, indicador clave de calidad).</p><p>Los porcentajes de disponibilidad engañan a la intuición: 99 % suena casi perfecto, pero en un mes de 30 días son más de 7 horas de caída. La cuenta es simple: un mes tiene 30 × 24 × 60 = 43.200 minutos, y lo que no está disponible es lo que se permite caer.</p></div><figure class="fig fig-comparacion" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 920 330" style="min-width:680px" role="img" aria-label="Minutos de caída permitidos en un mes de 30 días según el compromiso de disponibilidad: 99 por ciento, 432 minutos o 7,2 horas, típico de residencial sin compromiso escrito; 99,5 por ciento, 216 minutos, pyme; 99,9 por ciento, 43,2 minutos, empresa; 99,95 por ciento, 21,6 minutos, empresa con enlace de respaldo; 99,99 por ciento, 4,3 minutos, servicios críticos. Una línea vertical marca la caída del ejemplo, 340 minutos, que solo cabe en el compromiso de 99 por ciento.">
+<style>.o10c-s{font-size:12px}</style>
+<text x="20" y="28" class="t t-b">Compromiso</text><text x="180" y="28" class="t t-b">Minutos de caída permitidos en el mes (43.200 minutos)</text><text x="720" y="28" class="t t-b">Uso típico</text>
+<text x="20" y="71" class="t t-b t-mono">99 %</text>
+<rect x="180" y="54" width="380.0" height="24" rx="4" class="c-red"/>
+<text x="568.0" y="71" class="t o10c-s">432 min · 7,2 h</text>
+<text x="720" y="71" class="t t-m o10c-s">residencial, sin compromiso</text>
+<text x="20" y="121" class="t t-b t-mono">99,5 %</text>
+<rect x="180" y="104" width="190.0" height="24" rx="4" class="c-red"/>
+<text x="378.0" y="121" class="t o10c-s">216 min · 3,6 h</text>
+<text x="720" y="121" class="t t-m o10c-s">pyme</text>
+<text x="20" y="171" class="t t-b t-mono">99,9 %</text>
+<rect x="180" y="154" width="38.0" height="24" rx="4" class="c-red"/>
+<text x="226.0" y="171" class="t o10c-s">43,2 min</text>
+<text x="720" y="171" class="t t-m o10c-s">empresa</text>
+<text x="20" y="221" class="t t-b t-mono">99,95 %</text>
+<rect x="180" y="204" width="19.0" height="24" rx="4" class="c-red"/>
+<text x="207.0" y="221" class="t o10c-s">21,6 min</text>
+<text x="720" y="221" class="t t-m o10c-s">empresa con respaldo</text>
+<text x="20" y="271" class="t t-b t-mono">99,99 %</text>
+<rect x="180" y="254" width="3.8" height="24" rx="4" class="c-red"/>
+<text x="191.8" y="271" class="t o10c-s">4,3 min</text>
+<text x="720" y="271" class="t t-m o10c-s">servicios críticos</text>
+<line x1="479.1" y1="40" x2="479.1" y2="300" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:6 4"/>
+<text x="473.1" y="316" text-anchor="end" class="t t-b o10c-s" style="fill:var(--warm)">caída de la tarjeta 5: 340 min</text>
+<text x="720" y="316" class="t t-m o10c-s">cada «nueve» más divide por 10</text>
+</svg></div><figcaption><b>Cuánto se puede caer un servicio en un mes de 30 días.</b> Cinco barras horizontales, una por cada compromiso de disponibilidad: 99 % (432 minutos, 7,2 horas), 99,5 % (216 minutos, 3,6 horas), 99,9 % (43,2 minutos), 99,95 % (21,6 minutos) y 99,99 % (4,3 minutos). Cada «nueve» más divide el tiempo permitido por diez. A la derecha de cada barra, para qué tipo de servicio suele usarse: residencial sin compromiso escrito, pyme, empresa, empresa con enlace de respaldo y servicios críticos. La línea vertical marca la caída de la tarjeta 5 del ejemplo, de 5 horas y 40 minutos.</figcaption></figure><div class="prose"><p>En el ejemplo de este capítulo, la cuadrilla cambió la tarjeta y el servicio volvió a las 8:52: 340 minutos de caída. Para un cliente con un SLA de 99,9 % (43,2 minutos al mes), esa sola falla rompe el compromiso casi ocho veces. Para uno de 99,5 % (216 minutos), también lo rompe. Solo un compromiso de 99 % (432 minutos) la aguanta, y con poco margen para el resto del mes.</p></div></section>
+<section><h2>Reporte de cumplimiento y penalidades</h2><div class="prose"><p>Al cierre de cada mes, la gestión de servicio calcula para cada cliente con SLA si cumplió. La cuenta parece sencilla, pero los contratos tienen letra chica que el sistema tiene que conocer.</p><p><b>Qué cuenta como caída.</b> Lo normal es contar el tiempo desde que el servicio deja de funcionar hasta que vuelve. Pero ¿desde cuándo? Puede ser desde que el monitoreo lo detecta o desde que el cliente reclama, y el contrato lo tiene que decir. Un operador que mide con su propio monitoreo, y no con los reclamos, tiene números más honestos y discusiones más cortas.</p><p><b>Qué se excluye.</b> Casi todos los contratos descuentan el <b>mantenimiento programado</b> (<i>planned maintenance</i>), avisado con anticipación y en una ventana acordada; las fallas causadas por el cliente (desenchufó el equipo, cortó la fibra al remodelar) y las de <b>fuerza mayor</b> (<i>force majeure</i>), como un terremoto. Por eso la alarma estándar tiene un campo para marcar que la caída era planificada (<code>plannedOutageIndicator</code>).</p><p><b>Cuánto se paga.</b> La <b>penalidad</b> (<i>penalty</i>), que muchos contratos llaman <b>crédito de servicio</b> (<i>service credit</i>), suele ser un descuento en la factura siguiente, escalonado según cuánto faltó. Por ejemplo: si la disponibilidad queda hasta medio punto por debajo de lo prometido, 10 % de la mensualidad; hasta un punto, 25 %; más, 50 %. El descuento lo aplica el BSS, pero el número lo calcula el OSS.</p><p>El resultado es un <b>reporte de cumplimiento</b> (<i>SLA compliance report</i>) por cliente y por mes, con la disponibilidad medida, los incidentes que la bajaron, las exclusiones aplicadas y la penalidad. A los clientes grandes se les manda; a los de la gerencia, se les resume: cuántos acuerdos se cumplieron y cuánto se pagó en créditos.</p></div><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Calculadora de SLA</h3></div><p class="hint">El Colegio Los Álamos tiene un enlace de empresa en Las Acacias con un SLA mensual y una mensualidad de 450. Mueve los minutos de caída del mes, los minutos de mantenimiento programado y avisado, y el compromiso de disponibilidad. Mira la disponibilidad que resulta, si cumple y cuánto descuento le toca, con la escala de penalidades del contrato.</p><style>
+[id="10-lab-2"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="10-lab-2"] .o10b-tx{fill:var(--ink);font-size:12px}
+[id="10-lab-2"] .o10b-tm{fill:var(--muted);font-size:12px}
+[id="10-lab-2"] .o10b-tb{fill:var(--ink);font:700 12px var(--f-display)}
+[id="10-lab-2"] .o10b-perm{fill:var(--good-soft);stroke:var(--good);stroke-width:1.5}
+[id="10-lab-2"] .o10b-cont{fill:var(--accent)}
+[id="10-lab-2"] .o10b-cont.mal{fill:var(--warm)}
+[id="10-lab-2"] .o10b-excl{fill:var(--grid);stroke:var(--line)}
+[id="10-lab-2"] .o10b-tramo{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4}
+[id="10-lab-2"] .o10b-eje{stroke:var(--line);stroke-width:1}
+</style>
+<div class="opciones">
+  <label>Compromiso de disponibilidad
+    <select id="o10b-c">
+      <option value="99">99 %</option>
+      <option value="99.5">99,5 %</option>
+      <option value="99.9" selected>99,9 %</option>
+      <option value="99.95">99,95 %</option>
+    </select></label>
+  <label><span><input type="checkbox" id="o10b-rec"> El contrato cuenta la caída desde el reclamo del cliente, unos 40 minutos después de la alarma</span></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Minutos de caída en el mes <output id="o10b-mv">340</output><input type="range" id="o10b-m" min="0" max="900" step="5" value="340" aria-label="Minutos de caída en el mes"></label>
+  <label class="ctl">Cuántas caídas fueron <output id="o10b-nv">1</output><input type="range" id="o10b-n" min="1" max="6" step="1" value="1" aria-label="Cantidad de caídas en el mes"></label>
+  <label class="ctl">De esos minutos, mantenimiento avisado <output id="o10b-pv">0</output><input type="range" id="o10b-p" min="0" max="240" step="5" value="0" aria-label="Minutos de mantenimiento programado y avisado"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o10b-svg" viewBox="0 0 640 170" role="img" aria-label="Minutos de caída contados frente a los minutos permitidos por el acuerdo, con los tramos de penalidad"></svg></div>
+<div class="readout texto" id="o10b-out" aria-live="polite"></div>
+<p class="hint">Mes de 30 días: 43.200 minutos. Escala de penalidades de ejemplo, sobre la mensualidad de 450: hasta medio punto por debajo del compromiso, 10 %; hasta un punto, 25 %; más de un punto, 50 %.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región calculaba la disponibilidad de sus clientes empresa a partir de los tickets: la caída empezaba cuando el cliente llamaba. Un cliente con monitoreo propio le mostró que sus caídas empezaban, en promedio, cuarenta minutos antes de la llamada, el tiempo que tardaba alguien en darse cuenta y llamar. La discusión duró meses. El operador cambió de fuente: pasó a contar la caída desde la alarma del equipo, cruzada con el inventario de servicios, y a mandar el reporte mensual con el detalle de cada incidente. Los números de disponibilidad bajaron un poco, pero los reclamos por el SLA casi desaparecieron, porque ya no había dos versiones de la misma caída.</p></div></section>
+<section><h2>El estado del servicio en la pantalla de atención</h2><div class="prose"><p>Todo lo anterior sirve de poco si no llega a quien habla con el cliente. Cuando Carmen llama a las 7:50 del domingo, la agente Lucía no debería tener que abrir el NMS ni preguntarle al NOC: su pantalla del <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente) debería mostrarle el estado del servicio en una mirada.</p></div><figure class="fig fig-esquema" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 920 400" style="min-width:680px" role="img" aria-label="Maqueta de la ficha de Carmen en el CRM de atención. Arriba, Carmen Díaz, casa 214 de Las Acacias, producto Hogar 500 más Voz; este dato lo pone el CRM. En el centro, un recuadro naranja de falla en la zona: tarjeta 5 de la OLT-NORTE-1 desde las 3:12, cuadrilla trabajando, regreso estimado 9:00; lo pone la gestión de servicio. Debajo, el estado de los servicios: Internet caído, voz caída, y la ONT EJMP0002D214 en 0/5/3/5 sin señal desde las 3:12, con −21,4 dBm la última vez; la relación con la red la pone el inventario de servicios y la última señal, el NMS. Abajo, el botón para asociar la llamada al problema de servicio PS-3108, que ya tiene 41 llamadas asociadas.">
+  <style>.o10d-s{font-size:12px}</style>
+  <rect x="10" y="10" width="600" height="380" rx="12" class="caja"/>
+  <rect x="10" y="10" width="600" height="30" rx="12" class="d-sis"/>
+  <text x="26" y="30" class="t t-b o10d-s">CRM · Ficha del cliente</text><text x="594" y="30" text-anchor="end" class="t t-m o10d-s">Lucía · domingo 7:50</text>
+
+  
+  <text x="30" y="68" class="t t-b">Carmen Díaz</text>
+  <text x="30" y="88" class="t t-m o10d-s">Casa 214, manzana 14, Las Acacias · alta con la orden OS-77120</text>
+  <text x="30" y="106" class="t o10d-s">Producto: <tspan class="t-b">Hogar 500 + Voz</tspan> · línea (02) 555-0148</text>
+
+  
+  <rect x="30" y="122" width="560" height="78" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+  <text x="46" y="146" class="t t-b" style="fill:var(--warm)">Falla en la zona</text>
+  <text x="46" y="166" class="t o10d-s">Tarjeta 5 de la OLT-NORTE-1 fuera de servicio desde las 3:12 · 205 clientes afectados</text>
+  <text x="46" y="186" class="t o10d-s">Cuadrilla trabajando en la central · regreso estimado: <tspan class="t-b">9:00</tspan></text>
+
+  
+  <text x="30" y="226" class="t t-xs t-b t-m">SERVICIOS</text>
+  <line x1="30" y1="234" x2="590" y2="234" class="ln" style="stroke:var(--line)"/>
+  <text x="30" y="254" class="t o10d-s">Internet 500/250</text><text x="330" y="254" class="t t-b o10d-s" style="fill:var(--warm)">caído</text>
+  <text x="30" y="276" class="t o10d-s">Voz (02) 555-0148</text><text x="330" y="276" class="t t-b o10d-s" style="fill:var(--warm)">caído</text>
+  <text x="30" y="298" class="t o10d-s">ONT <tspan class="t-mono">EJMP0002D214</tspan> · <tspan class="t-mono">0/5/3/5</tspan></text><text x="330" y="298" class="t o10d-s">sin señal desde 3:12 (antes −21,4 dBm)</text>
+
+  
+  <rect x="30" y="322" width="300" height="34" rx="8" class="c-red"/>
+  <text x="180" y="344" text-anchor="middle" class="t t-b o10d-s">Asociar la llamada a PS-3108</text>
+  <text x="346" y="336" class="t t-m o10d-s">Problema de servicio abierto</text>
+  <text x="346" y="352" class="t t-m o10d-s">41 llamadas asociadas</text>
+
+  
+  <text x="650" y="30" class="t t-xs t-b t-m">DE DÓNDE SALE CADA DATO</text>
+  <g class="ln ln-d" style="stroke-width:1.4">
+    <path d="M600 86H640"/><path d="M600 160H640"/><path d="M600 262H640"/><path d="M600 298H640"/><path d="M600 338H640"/>
+  </g>
+  <rect x="644" y="66" width="266" height="40" rx="8" class="d-sis"/><text x="656" y="84" class="t t-b o10d-s">CRM (BSS)</text><text x="656" y="99" class="t t-m o10d-s">la ficha y el producto</text>
+  <rect x="644" y="140" width="266" height="40" rx="8" class="c-tra"/><text x="656" y="158" class="t t-b o10d-s">Gestión de servicio</text><text x="656" y="173" class="t t-m o10d-s">la falla, los afectados y la hora estimada</text>
+  <rect x="644" y="242" width="266" height="40" rx="8" class="c-tra"/><text x="656" y="260" class="t t-b o10d-s">Inventario de servicios (TMF638)</text><text x="656" y="275" class="t t-m o10d-s">qué servicios y qué ONT tiene</text>
+  <rect x="644" y="286" width="266" height="28" rx="8" class="c-enl"/><text x="656" y="305" class="t t-b o10d-s">NMS: la última señal</text>
+  <rect x="644" y="320" width="266" height="40" rx="8" class="c-tra"/><text x="656" y="338" class="t t-b o10d-s">Problema de servicio (TMF656)</text><text x="656" y="353" class="t t-m o10d-s">y los tickets asociados (TMF621)</text>
+</svg></div><figcaption><b>El estado del servicio en la pantalla de Lucía.</b> Una maqueta de la ficha de Carmen en el CRM. Arriba, los datos de la clienta y su producto, «Hogar 500 + Voz». En el centro, un recuadro naranja con la falla masiva: «Falla en la zona: tarjeta 5 de la OLT-NORTE-1, desde las 3:12; cuadrilla trabajando; regreso estimado 9:00». Debajo, el estado de cada servicio (Internet y voz caídos), la última señal de la ONT y el número del problema de servicio al que se asocia la llamada. A la derecha, de dónde sale cada dato: el CRM pone la ficha, el inventario de servicios pone la relación con la red, la gestión de servicio pone la falla y el estado, y el NMS, la última señal.</figcaption></figure><div class="prose"><p>Con esa pantalla, la llamada dura un minuto: «Carmen, hay una falla en su zona que estamos reparando, esperamos que vuelva a las 9:00». Lucía no abre un ticket nuevo: <b>asocia</b> la llamada al problema de servicio que ya existe. Eso tiene dos ventajas. La primera, que cuando el problema se cierra, todos los tickets asociados se cierran con él y cada cliente puede recibir un aviso. La segunda, que la cantidad de llamadas asociadas mide el impacto real: si a un problema de 205 clientes se asocian 90 llamadas, la falla dolió.</p><p>Muchos operadores van un paso más allá y muestran la falla <b>antes</b> de que el cliente llame: un mensaje automático en la respuesta de voz interactiva («detectamos una falla en su zona»), una notificación en la app o un aviso en la página. Cómo se arman esos avisos y cómo se miden las llamadas evitadas se ve en el curso <a href="https://aaramirez.github.io/call-center/temario.html" target="_blank" rel="noopener">Cómo funciona un call center</a>.</p><p>En la API, la pantalla de atención consulta el inventario de servicios con la <b>TMF638</b> (<i>Service Inventory</i>), que devuelve los servicios del cliente con su estado, y la gestión de servicio con la TMF656, que dice si hay un problema abierto que los afecta.</p></div></section>
+<section><h2>Pruebas de servicio de punta a punta</h2><div class="prose"><p>Hasta aquí, la gestión de servicio esperó a que algo fallara. Pero hay fallas que no producen alarmas: un enlace que pierde el 2 % de los paquetes, una ruta que se volvió lenta, un servidor de nombres que contesta tarde. El equipo está «arriba» y el cliente se queja igual. Para verlas, hay que <b>probar el servicio como lo usa el cliente</b>, de punta a punta.</p><p>Esas pruebas se llaman <b>pruebas activas</b> o <b>monitoreo sintético</b> (<i>synthetic monitoring</i>): el operador genera tráfico de prueba y mide lo que le pasa. Hay varias formas, todas basadas en normas públicas:</p><ul><li><b>Desde el equipo del cliente.</b> La norma <b>TR-143</b> del Broadband Forum define pruebas que la ONT puede hacer por orden del ACS: descargar y subir un archivo para medir la velocidad, o mandar paquetes de eco para medir la latencia. Así se mide la experiencia en la casa sin mandar a nadie. Cómo se ordenan esas pruebas está en el curso <a href="https://aaramirez.github.io/gestion-remota-de-equipos/temario.html" target="_blank" rel="noopener">Gestión remota de equipos</a>.</li><li><b>Entre puntos de la red.</b> El protocolo <b>TWAMP</b> (<i>Two-Way Active Measurement Protocol</i>, protocolo de medición activa de dos vías), de la <a href="https://www.rfc-editor.org/rfc/rfc5357" target="_blank" rel="noopener">RFC 5357</a>, mide latencia, variación y pérdida entre dos equipos de la red, todo el tiempo.</li><li><b>En enlaces Ethernet de empresa.</b> La norma UIT-T <b>Y.1731</b> agrega mediciones parecidas dentro de la propia red Ethernet.</li></ul><p>Las pruebas se usan de tres formas. <b>Al activar</b>: el capítulo 8 dijo que la orden se cierra cuando la red confirma; una prueba de velocidad al final del alta es la confirmación más fuerte. <b>Al atender un reclamo</b>: «me anda lento» se responde con una medición, no con una opinión. <b>Siempre</b>: pruebas periódicas en puntos elegidos detectan la degradación antes que los clientes.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Una prueba sintética desde tu computadora</h3></div><p>Vas a hacer, en pequeño, lo que hace una sonda de monitoreo sintético: medir cuánto tarda cada etapa de una visita a una página web y cuánto varía la latencia. Solo haces unas pocas consultas a sitios públicos.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -s -o NUL -w "dns %{time_namelookup} s | conexion %{time_connect} s | cifrado %{time_appconnect} s | primer byte %{time_starttransfer} s | total %{time_total} s\n" https://www.example.com</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl.exe -s -o NUL -w "dns %{time_namelookup} s | conexion %{time_connect} s | cifrado %{time_appconnect} s | primer byte %{time_starttransfer} s | total %{time_total} s\n" https://www.example.com</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>ping -n 20 1.1.1.1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -s -o /dev/null -w "dns %{time_namelookup} s | conexion %{time_connect} s | cifrado %{time_appconnect} s | primer byte %{time_starttransfer} s | total %{time_total} s\n" https://www.example.com</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -s -o /dev/null -w "dns %{time_namelookup} s | conexion %{time_connect} s | cifrado %{time_appconnect} s | primer byte %{time_starttransfer} s | total %{time_total} s\n" https://www.example.com</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>ping -c 20 1.1.1.1</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre la línea de <code>curl</code> dos veces y compara: la primera suele tardar más en <code>dns</code>, porque la segunda encuentra el nombre ya guardado.</span></li><li><span>Mira el <code>ping</code>: anota el mínimo, el promedio y el máximo, y si se perdió algún paquete.</span></li><li><span>Si quieres comparar con una prueba de velocidad completa, abre <code>https://speed.cloudflare.com/</code> en el navegador y mira la latencia, la variación (<i>jitter</i>) y la pérdida que reporta.</span></li></ol><p><b>Qué observar:</b> cada número es un indicador que la gestión de servicio podría vigilar. Los tiempos son acumulados: cada etapa incluye las anteriores. La diferencia entre el mínimo y el máximo del <code>ping</code> es la variación de la latencia, que una llamada de voz sufre más que una descarga. Tus valores dependen de tu conexión, de tu operador y de la hora: una sonda de verdad repite la misma prueba cada pocos minutos desde el mismo lugar, y lo que mira es el cambio.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en atención, antes de abrir un ticket mira si el cliente ya está dentro de un problema de servicio abierto: asociar la llamada ahorra trabajo y mide el impacto. Si trabajas con clientes empresa, conoce el SLA de cada uno, sobre todo la letra chica: desde cuándo cuenta la caída y qué se excluye. Si trabajas en el NOC, una alarma sin servicios asociados es una pregunta abierta: o no afecta a nadie, o el inventario de servicios está incompleto. Y si trabajas en finanzas, los créditos por SLA son un costo que se puede medir y bajar.</p></div><div class="prose"><p>Lo que te llevas de este capítulo cabe en una frase: <b>la red se mide por sus equipos; el cliente, por su servicio. El OSS une las dos miradas.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué le aporta la gestión de servicio a una alarma que ya correlacionó el NMS?</summary><p>La traduce a servicios, clientes y compromisos: cruza la alarma raíz con el inventario de servicios para saber qué servicios dependen del equipo, de qué clientes son y qué se les prometió.</p></details><details><summary>¿Qué diferencia hay entre una dependencia estricta y una con respaldo?</summary><p>En la estricta, si falla lo de abajo, falla lo de arriba (la ONT y su puerto PON). En la de respaldo, otro elemento cubre al que falló y el servicio queda degradado en lugar de caído (los dos BNG).</p></details><details><summary>¿Cuántos minutos puede caerse al mes un servicio con un SLA de 99,9 %, en un mes de 30 días?</summary><p>43,2 minutos: el 0,1 % de 43.200 minutos.</p></details><details><summary>¿Qué diferencia hay entre un SLA, un SLO y un KPI?</summary><p>El SLA es el compromiso con el cliente, con penalidades; el SLO es la meta interna, más exigente; el KPI es lo que se mide.</p></details><details><summary>¿Por qué Lucía debe asociar la llamada de Carmen al problema de servicio en lugar de abrir un ticket nuevo?</summary><p>Porque así, al cerrar el problema, se cierran todos los tickets asociados y se puede avisar a cada cliente, y porque la cantidad de llamadas asociadas mide el impacto real de la falla.</p></details><details><summary>¿Para qué sirven las pruebas activas si el NMS ya recibe las alarmas?</summary><p>Para ver las fallas que no producen alarmas, como la pérdida de paquetes o la lentitud, midiendo el servicio como lo usa el cliente.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué define la recomendación UIT-T X.733 y qué niveles de gravedad tiene una alarma?<small>Pista: busca «ITU-T X.733 perceived severity».</small></li><li>¿Qué es el MTTR y en qué se diferencia del MTBF?<small>Pista: busca «MTTR MTBF disponibilidad fórmula».</small></li><li>¿Cómo se calcula la disponibilidad de dos equipos en paralelo, cuando basta con que funcione uno?<small>Pista: busca «disponibilidad en serie y en paralelo».</small></li><li>¿Qué es un percentil 95 y por qué se usa para medir la latencia en lugar del promedio?<small>Pista: busca «percentile latency p95 p99».</small></li><li>¿Qué es el NPS y cómo se relaciona con la calidad que percibe el cliente?<small>Pista: busca «Net Promoter Score telecomunicaciones».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/nms/temario.html" target="_blank" rel="noopener">NMS: la gestión de red, el curso de las alarmas y el monitoreo <small>curso</small></a><a class="vid" href="https://aaramirez.github.io/telco/45-cuando-se-corta-la-fibra.html" target="_blank" rel="noopener">Cuando se corta la fibra: alarmas y monitoreo proactivo, capítulo 45 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF642_AlarmManagement" target="_blank" rel="noopener">TMF642 Alarm Management: especificación en GitHub (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc5357" target="_blank" rel="noopener">RFC 5357: Two-Way Active Measurement Protocol (inglés) <small>norma</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Service-level_agreement" target="_blank" rel="noopener">Service-level agreement (Wikipedia, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // nodo: [id, etiqueta, subtítulo, x, y, ancho, dependencias estrictas, alternativas, clientes]
+  const N=[
+    ['T','Tarjeta 5','OLT-NORTE-1',10,120,110,[],[],0],
+    ['P3','Puerto 0/5/3','4 manzanas',145,44,120,['T'],[],0],
+    ['P7','7 puertos más','0/5/0 a 0/5/7',145,196,120,['T'],[],0],
+    ['N14','NAP-ACA-14','manzana 14',290,10,120,['P3'],[],0],
+    ['N3','3 cajas más','manzanas 13, 15, 16',290,92,120,['P3'],[],0],
+    ['N28','28 cajas más','resto del barrio',290,214,120,['P7'],[],0],
+    ['OC','ONT de Carmen','0/5/3/5',435,0,130,['N14'],[],1],
+    ['OF','ONT farmacia','Pyme 500 · SLA',435,40,130,['N14'],[],1],
+    ['O5','5 ONT más','manzana 14',435,80,130,['N14'],[],5],
+    ['O19','19 ONT más','manzanas 13, 15, 16',435,120,130,['N3'],[],19],
+    ['OCO','ONT colegio','0/5/7 · SLA',435,186,130,['N28'],[],1],
+    ['O178','178 ONT más','resto del barrio',435,226,130,['N28'],[],178],
+    ['B1','BNG-NORTE-1','principal',10,290,120,[],[],0],
+    ['B2','BNG-NORTE-2','respaldo',145,290,120,[],[],0],
+    ['SES','Sesiones de Internet','toda la central Norte',290,290,275,[],['B1','B2'],0]
+  ];
+  const H=34, byId={};N.forEach(n=>byId[n[0]]=n);
+  const SLA={OF:'Farmacia Las Acacias (SLA 99,5 %, reparación en 8 h)',OCO:'Colegio Los Álamos (SLA 99,9 %, reparación en 4 h)'};
+  function estado(f,resp){
+    const st={};
+    const ev=id=>{if(st[id])return st[id];const n=byId[id];let s='ok';
+      if(id===f)s='origen';else if(id==='B2'&&!resp&&f==='B1')s='caido';
+      else{if(n[6].some(d=>{const x=ev(d);return x==='origen'||x==='caido';}))s='caido';
+        if(n[7].length){const c=n[7].filter(d=>{const x=ev(d);return x==='origen'||x==='caido';}).length;if(c===n[7].length)s='caido';else if(c>0&&s==='ok')s='degr';}}
+      return st[id]=s;};
+    N.forEach(n=>ev(n[0]));return st;
+  }
+  function pinta(){
+    const f=$('#o10a-f').value,resp=$('#o10a-r').checked,st=estado(f,resp);
+    const mal=s=>s==='origen'||s==='caido';
+    let h='';
+    N.forEach(n=>{n[6].concat(n[7]).forEach(d=>{const p=byId[d],alt=n[7].length>0;
+      const x1=alt?p[3]+p[5]/2:p[3]+p[5],y1=alt?p[4]:p[4]+H/2,x2=alt?n[3]+n[5]/2:n[3],y2=alt?n[4]:n[4]+H/2;
+      const path=alt?'M'+x1+' '+y1+'V'+(y1-14)+'H'+x2+'V'+y2:'M'+x1+' '+y1+'C'+(x1+14)+' '+y1+' '+(x2-14)+' '+y2+' '+x2+' '+y2;
+      h+='<path d="'+path+'" class="o10a-e'+(alt?' alt':'')+(mal(st[d])&&!alt?' caido':'')+'"/>';});});
+    N.forEach(n=>{const s=st[n[0]];h+='<g class="o10a-n '+(s==='ok'?'':s)+'"><rect x="'+n[3]+'" y="'+n[4]+'" width="'+n[5]+'" height="'+H+'" rx="6"/><text x="'+(n[3]+8)+'" y="'+(n[4]+14)+'">'+n[1]+'</text><text x="'+(n[3]+8)+'" y="'+(n[4]+28)+'" class="sub">'+n[2]+'</text></g>';});
+        N.filter(n=>n[8]).forEach(n=>{h+='<text x="585" y="'+(n[4]+22)+'" class="o10a-tm" style="'+(mal(st[n[0]])?'fill:var(--warm);font-weight:700':'')+'">'+n[8]+(n[8]===1?' cliente':' clientes')+(mal(st[n[0]])?' sin servicio':'')+'</text>';});
+    h+='<text x="585" y="312" class="o10a-tm" style="'+(mal(st.SES)?'fill:var(--warm);font-weight:700':st.SES==='degr'?'fill:var(--c-fis);font-weight:700':'')+'">≈12.500 clientes</text>';
+    $('#o10a-svg').innerHTML=h;
+    // lectura
+    let cli=0;N.forEach(n=>{if(n[8]&&mal(st[n[0]]))cli+=n[8];});
+    const slas=Object.keys(SLA).filter(k=>mal(st[k])||mal(st.SES)||st.SES==='degr').map(k=>SLA[k]+(mal(st[k])||mal(st.SES)?' · caído':' · degradado'));
+    let r='';
+    if(mal(st.SES)){r+='<span class="warn">Unos 12.500 clientes de la central Norte sin Internet: no hay BNG que levante sus sesiones.</span><span>Servicios afectados: las sesiones de Internet de toda la central. La red de fibra está sana: las ONT tienen luz, pero no navegan.</span>';}
+    else if(st.SES==='degr'){r+='<span class="big">0 clientes caídos, unos 12.500 degradados</span><span>Las sesiones se rearman en el BNG-NORTE-2: cada cliente ve un corte de segundos a un minuto y vuelve a navegar. El servicio queda sin respaldo hasta que vuelva el principal, y eso también es un riesgo que la gestión de servicio registra.</span>';}
+    else{r+='<span class="'+(cli>1?'warn':'big')+'">'+cli+(cli===1?' cliente':' clientes')+' sin servicio · unos '+(cli*2)+' servicios caídos</span>';}
+    r+='<span>'+(!slas.length?'Ningún acuerdo de nivel de servicio comprometido.':st.SES==='degr'?'Acuerdos en riesgo: '+slas.join('; ')+'. Siguen funcionando con el respaldo: solo cuenta el corte breve.':'Acuerdos de nivel de servicio comprometidos: '+slas.join('; ')+'. Empieza a correr su reloj.')+'</span>';
+    const masivo=cli>=5||mal(st.SES);
+    r+='<span>Qué hace el OSS: '+(f==='OC'?'un ticket individual y, si no se resuelve a distancia, una visita a la casa (capítulo 9).':masivo?'un solo problema de servicio con la lista de afectados, aviso a atención antes de que llamen y cuadrilla a la causa raíz.':st.SES==='degr'?'registra la degradación, avisa al NOC y no abre tickets de clientes: nadie quedó sin servicio.':'un problema de servicio pequeño, asociado a los afectados.')+'</span>';
+    $('#o10a-out').innerHTML=r;
+  }
+  $('#o10a-f').addEventListener('change',pinta);$('#o10a-r').addEventListener('change',pinta);
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const MES=43200, CUOTA=450, MAX=900;
+  const f=(x,d)=>x.toLocaleString('es',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+  function calc(){
+    const comp=+$('#o10b-c').value, m=+$('#o10b-m').value, n=+$('#o10b-n').value, rec=$('#o10b-rec').checked;
+    const pIn=$('#o10b-p'); pIn.max=Math.min(240,m); const p=Math.min(+pIn.value,m);
+    $('#o10b-mv').textContent=f(m);$('#o10b-nv').textContent=n;$('#o10b-pv').textContent=f(p);
+    const noRec=rec?Math.min(m-p,40*n):0;
+    const cont=Math.max(0,m-p-noRec);
+    const perm=MES*(100-comp)/100;
+    const disp=100*(MES-cont)/MES;
+    const def=comp-disp;
+    const pen=def<=1e-9?0:def<=0.5?10:def<=1?25:50;
+    // gráfico
+    const X=v=>20+Math.min(v,MAX)/MAX*600;
+    let h='';
+    for(let v=0;v<=MAX;v+=100)h+='<line x1="'+X(v)+'" y1="30" x2="'+X(v)+'" y2="128" class="o10b-eje"/><text x="'+X(v)+'" y="144" text-anchor="middle" class="o10b-tm">'+v+'</text>';
+    h+='<text x="20" y="162" class="o10b-tm">minutos en el mes</text>';
+    h+='<text x="20" y="22" class="o10b-tb">Permitido por el SLA</text>';
+    h+='<rect x="20" y="30" width="'+Math.max(2,X(perm)-20)+'" height="26" rx="3" class="o10b-perm"/><text x="'+(X(perm)+6)+'" y="48" class="o10b-tx">'+f(perm,perm<100?1:0)+' min</text>';
+    h+='<line x1="'+X(perm)+'" y1="62" x2="'+X(perm)+'" y2="128" class="o10b-tramo"/><text x="'+(X(perm)+4)+'" y="74" class="o10b-tm">10 %</text>';
+    [[0.5,'25 %'],[1,'50 %']].forEach(t=>{const v=perm+MES*t[0]/100;if(v<=MAX)h+='<line x1="'+X(v)+'" y1="62" x2="'+X(v)+'" y2="128" class="o10b-tramo"/><text x="'+(X(v)+4)+'" y="74" class="o10b-tm">'+t[1]+'</text>';});
+    h+='<text x="620" y="74" text-anchor="end" class="o10b-tm">penalidad desde cada línea</text>';
+    h+='<text x="20" y="96" class="o10b-tb">Contado</text>';
+    h+='<rect x="20" y="102" width="'+Math.max(2,X(cont)-20)+'" height="26" rx="3" class="o10b-cont'+(cont>perm?' mal':'')+'"/>';
+    if(p+noRec>0)h+='<rect x="'+X(cont)+'" y="102" width="'+(X(cont+p+noRec)-X(cont))+'" height="26" rx="3" class="o10b-excl"/>';
+    h+='<text x="'+Math.min(X(m)+6,560)+'" y="120" class="o10b-tx">'+f(cont)+' min'+(p+noRec>0?' (+'+f(p+noRec)+' no contados)':'')+'</text>';
+    $('#o10b-svg').innerHTML=h;
+    let r='<span class="'+(pen?'warn':'ok')+'">Disponibilidad del mes: '+f(disp,3)+' % · '+(pen?'no cumple el '+String(comp).replace('.',',')+' %':'cumple el '+String(comp).replace('.',',')+' %')+'</span>';
+    r+='<span>Minutos contados: '+f(cont)+' de '+f(perm,perm<100?1:0)+' permitidos'+(p?' · '+f(p)+' de mantenimiento avisado excluidos':'')+(noRec?' · '+f(noRec)+' antes del reclamo, que el contrato no cuenta':'')+'</span>';
+    r+='<span>'+(pen?'Faltan '+f(def,3)+' puntos: penalidad del '+pen+' %, un crédito de '+f(CUOTA*pen/100)+' en la próxima factura.':'Sin penalidad. Margen que queda en el mes: '+f(perm-cont,perm-cont<100?1:0)+' minutos.')+'</span>';
+    $('#o10b-out').innerHTML=r;
+  }
+  ['#o10b-c','#o10b-m','#o10b-n','#o10b-p','#o10b-rec'].forEach(s=>$(s).addEventListener('input',calc));
+  $('#o10b-c').addEventListener('change',calc);$('#o10b-rec').addEventListener('change',calc);
+  calc();
+})();
+</script>
+</body>
+</html>

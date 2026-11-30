@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Activación · OSS: los sistemas que operan la red · OSS: los sistemas que operan la red</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador convierte una venta en un servicio funcionando y lo mantiene vivo: producto, servicio y recurso, inventario físico y lógico, factibilidad y asignación de recursos, la orden de servicio, la orquestación, la activación, la fuerza de campo, la gestión de servicio y el camino hacia la red autónoma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="activacion">
+<header class="topbar"><a class="brand" href="index.html"><b>OSS</b>: los sistemas que operan la red</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 12</span><h1>Activación: hablarle a la OLT, al ACS y al RADIUS</h1><p class="lede">Al final de la cadena, alguien tiene que escribirle a cada equipo de la red en su propio idioma. Este capítulo muestra cómo una orden genérica se vuelve comandos de cada fabricante, por qué protocolos viajan, a qué tres sistemas llega un alta de fibra y cómo se comprueba que el cambio quedó.</p></header>
+<section><div class="prose"><p>El jueves a las 10:58:14, el orquestador le entrega a la activación una tarea de cinco líneas: activar la ONT con serie <code>EJMP0002D214</code> como número 5 del puerto <code>0/5/3</code> de la <code>OLT-NORTE-1</code>, con el perfil de 500/250 megas y sus servicios de Internet, voz y gestión. La activación no sabe nada de Carmen ni de su pedido. Sabe otra cosa, igual de importante: que la <code>OLT-NORTE-1</code> es de la marca A, que esa marca se configura por consola, cómo se llama allí el perfil de 500/250 y qué contesta cuando algo sale mal.</p><p>Dos segundos después la OLT contesta «hecho». La activación no le cree del todo: le pregunta enseguida si la ONT está en línea, con qué serie y con cuánta luz. Recién cuando la OLT dice «en línea, <code>EJMP0002D214</code>, −21,4 dBm», el paso se da por cumplido.</p><p>Este capítulo trata de esa última pieza del OSS, la que finalmente toca la red: cómo se separa preparar de encender, cómo un mismo pedido se traduce al idioma de cada fabricante, por qué protocolos viajan esos pedidos, qué se le pide a cada uno de los tres destinos de un alta de fibra y cómo se comprueba que el cambio quedó. Lo que pasa dentro de cada equipo es de sus propios cursos; aquí se ve la conversación desde el lado del OSS.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una empresa que tiene que dar la misma instrucción a tres fábricas de tres países: una en Brasil, una en Alemania y una en Japón. Nadie en la oficina central habla los tres idiomas, así que hay tres intérpretes, uno por fábrica. La oficina escribe la instrucción una sola vez, en su idioma, y cada intérprete la traduce, con los nombres y las costumbres de su fábrica. Y una buena oficina no se queda con el «entendido» de cada intérprete: a la hora pide una foto de la línea de producción para comprobar que el cambio se hizo.</p></div></section>
+<section><h2>Aprovisionar y activar: preparar y encender</h2><div class="prose"><p>En el lenguaje de los operadores se usan dos verbos que parecen sinónimos y no lo son.</p><p><b>Aprovisionar</b> (<i>to provision</i>) es <b>preparar</b>: dejar en la red todo lo que un servicio va a necesitar, cargado pero todavía sin efecto. Para Carmen, el aprovisionamiento ocurrió el martes por la noche, apenas se reservaron los recursos: la <code>OLT-NORTE-1</code> recibió el <b>pre-registro</b> de la ONT número 5 del puerto <code>0/5/3</code>, con la serie que todavía nadie conocía y el perfil de velocidad, a la espera de un equipo que se presentara.</p><p><b>Activar</b> (<i>to activate</i>) es <b>encender</b>: el cambio que hace que el servicio empiece a funcionar. Para Carmen, la activación fue el jueves a las 10:58, cuando el técnico ya había conectado la ONT y la activación le dio a la OLT la serie real, le habilitó los servicios y avisó al RADIUS y al ACS.</p><p>La separación tiene dos ventajas. La primera es que <b>reparte el riesgo</b>: lo que puede fallar por datos (un perfil que no existe, un número ocupado) falla el martes, cuando hay tiempo de corregirlo, y no el jueves con el técnico en la sala. La segunda es que <b>acorta la visita</b>: el día de la instalación solo queda encender lo que ya estaba listo, y eso tarda segundos.</p><p>Llevada al extremo, la separación permite la <b>instalación sin contacto</b> (<i>zero-touch provisioning</i>): si el pre-registro trae todo, incluida la serie de la ONT que se va a llevar, la OLT activa el servicio sola en cuanto el equipo se conecta, sin que nadie del OSS mueva un dedo. El capítulo 40 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/40-una-instalacion-sin-tocar-nada.html" target="_blank" rel="noopener">Una instalación sin tocar nada</a>, recorre ese camino desde el lado de la red. En Fibra Ejemplo la serie la decide el técnico en la casa, al tomar una ONT cualquiera de su camioneta, así que la activación necesita ese último dato del cierre de campo.</p></div><figure class="fig fig-esquema" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 330" style="min-width:760px" role="img" aria-label="Línea de tiempo de aprovisionar y activar en el alta de Carmen. El martes por la noche, el aprovisionamiento: pre-registro de la ONT 5 en el puerto 0/5/3 sin serie y reserva del perfil, todo cargado e inactivo. El jueves por la mañana, la instalación: Jorge conecta la ONT y la app devuelve la serie EJMP0002D214. Después, la activación: la OLT recibe la serie y habilita los servicios, el ACS prepara el perfil y el RADIUS crea la cuenta; al final, la verificación. Debajo de cada etapa, qué puede fallar y cuánto tiempo hay para corregirlo">
+  <defs>
+    <marker id="o81-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <line x1="20" y1="60" x2="940" y2="60" class="ln" style="stroke-width:2" marker-end="url(#o81-fl)"/>
+  <text x="30" y="44" class="t t-b t-m" style="font-size:12px">martes 20:05</text>
+  <text x="340" y="44" class="t t-b t-m" style="font-size:12px">jueves 10:40 a 10:58</text>
+  <text x="640" y="44" class="t t-b t-m" style="font-size:12px">jueves 10:58 a 11:04</text>
+
+  <rect x="20" y="80" width="290" height="150" rx="10" class="c-tra"/>
+  <text x="34" y="104" class="t t-b">Aprovisionar: preparar</text>
+  <text x="34" y="128" class="t" style="font-size:12px">pre-registro de la ONT 5 en 0/5/3,</text>
+  <text x="34" y="146" class="t" style="font-size:12px">sin serie todavía</text>
+  <text x="34" y="168" class="t" style="font-size:12px">perfil acceso-500-250 asignado</text>
+  <text x="34" y="190" class="t" style="font-size:12px">número (02) 555-0148 reservado</text>
+  <text x="34" y="216" class="t t-b k-tra" style="font-size:12px">cargado e inactivo</text>
+
+  <rect x="330" y="80" width="290" height="150" rx="10" class="c-enl"/>
+  <text x="344" y="104" class="t t-b">Instalar</text>
+  <text x="344" y="128" class="t" style="font-size:12px">Jorge tiende la acometida al</text>
+  <text x="344" y="146" class="t" style="font-size:12px">puerto 6 de la NAP-ACA-14</text>
+  <text x="344" y="168" class="t" style="font-size:12px">conecta la ONT y mide −21,4 dBm</text>
+  <text x="344" y="190" class="t" style="font-size:12px">la app devuelve la serie</text>
+  <text x="344" y="216" class="t t-b t-mono" style="font-size:12px">EJMP0002D214</text>
+
+  <rect x="640" y="80" width="300" height="150" rx="10" class="d-oper"/>
+  <text x="654" y="104" class="t t-b">Activar: encender</text>
+  <text x="654" y="128" class="t" style="font-size:12px">OLT: serie real y servicios</text>
+  <text x="654" y="146" class="t" style="font-size:12px">en las VLAN 100, 30 y 50</text>
+  <text x="654" y="168" class="t" style="font-size:12px">ACS: perfil hogar-500-voz</text>
+  <text x="654" y="190" class="t" style="font-size:12px">RADIUS: cuenta con PLAN-500</text>
+  <text x="654" y="216" class="t t-b k-oper" style="font-size:12px">y después, verificar</text>
+
+  <text x="20" y="262" class="t t-b" style="font-size:12px">Qué puede fallar</text>
+  <text x="20" y="282" class="t t-m" style="font-size:12px">un perfil que no existe, un número</text>
+  <text x="20" y="300" class="t t-m" style="font-size:12px">ocupado: hay días para corregirlo</text>
+  <text x="330" y="282" class="t t-m" style="font-size:12px">la luz, la acometida, la serie mal</text>
+  <text x="330" y="300" class="t t-m" style="font-size:12px">tecleada: se corrige en la visita</text>
+  <text x="640" y="282" class="t t-m" style="font-size:12px">un equipo lento o que no responde:</text>
+  <text x="640" y="300" class="t t-m" style="font-size:12px">hay minutos, con el técnico en la sala</text>
+  <text x="20" y="324" class="t t-m" style="font-size:12px">Lo que se prepara antes no se juega el día de la visita: el jueves solo queda encender.</text>
+</svg></div><figcaption><b>Aprovisionar y activar en el alta de Carmen.</b> Una línea de tiempo de izquierda a derecha. A la izquierda, el martes por la noche, en violeta, el aprovisionamiento: el pre-registro de la ONT 5 en el puerto <code>0/5/3</code>, sin serie, y la reserva del perfil; todo cargado e inactivo. En el medio, el jueves por la mañana, en verde, la instalación: Jorge conecta la ONT y la app devuelve la serie <code>EJMP0002D214</code>. A la derecha, en azul, la activación: la OLT recibe la serie y habilita los servicios, el ACS prepara el perfil del equipo y el RADIUS crea la cuenta; después, la verificación. Debajo de cada etapa, qué puede fallar en ella y cuánto tiempo hay para corregirlo: días en el aprovisionamiento, minutos en la activación.</figcaption></figure></section>
+<section><h2>Adaptadores por fabricante: una orden y muchas formas de ejecutarla</h2><div class="prose"><p>Fibra Ejemplo tiene OLT de dos marcas, A y B, y algunas de la marca A son de una generación vieja. Las tres hacen lo mismo: dan de alta una ONT en un puerto y le habilitan servicios. Pero cada una lo pide distinto: con otros comandos, otros nombres para los puertos, otros nombres para los perfiles y otras respuestas cuando algo falla.</p><p>Si el orquestador tuviera que saber todo eso, cada fabricante nuevo obligaría a cambiar los flujos. Para evitarlo, entre el orquestador y los equipos hay <b>adaptadores</b> (<i>adapters</i>), uno por fabricante o por familia de equipos: programas pequeños que reciben una <b>orden genérica</b>, escrita en el idioma del OSS, y la traducen al idioma del equipo. La orden genérica de Carmen es esta:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">accion:  activar-acceso</span>
+<span class="ln">olt:     OLT-NORTE-1        puerto: 0/5/3      onu: 5</span>
+<span class="ln">serie:   EJMP0002D214</span>
+<span class="ln">perfil:  acceso-500-250</span>
+<span class="ln">servicios:</span>
+<span class="ln">  - internet  vlan 100</span>
+<span class="ln">  - voz       vlan 30</span>
+<span class="ln">  - gestion   vlan 50</span>
+<span class="ln">orden:   OS-77120</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Un adaptador hace mucho más que traducir comandos. Sus tareas son cinco:</p><ul><li><b>Traducir nombres.</b> El OSS dice <code>0/5/3</code>; una OLT lo llama así, otra <code>1-1-5-3</code> y otra le pone un nombre de interfaz. El perfil <code>acceso-500-250</code> del catálogo existe en cada OLT con un nombre local distinto.</li><li><b>Traducir operaciones.</b> Una sola orden genérica puede ser un comando, diez comandos o un documento con toda la configuración.</li><li><b>Manejar la sesión.</b> Conectarse, autenticarse, respetar cuántas conexiones admite el equipo a la vez y cerrar bien.</li><li><b>Traducir respuestas.</b> Cada equipo informa los errores a su manera. El adaptador los convierte a la lista común del OSS, y sobre todo dice si un error es <b>pasajero</b> (el equipo está ocupado) o <b>definitivo</b> (la serie ya está registrada en otro puerto), la distinción de la que depende todo lo que hace el orquestador (capítulo 7).</li><li><b>Conocer las versiones.</b> El mismo modelo de OLT puede cambiar de comandos con una actualización de su software interno, el <b>firmware</b>. El adaptador sabe qué versión tiene cada equipo y habla en consecuencia.</li></ul><p>Lo que hace que la arquitectura funcione es que <b>el contrato entre el orquestador y los adaptadores no cambia</b>. Agregar la marca C es escribir y probar un adaptador; el catálogo, los flujos y el BSS no se enteran. Esa misma idea de una orden de recurso genérica es la que estandariza la API <b>TMF702</b> (<i>Resource Activation</i>, activación de recursos) del TM Forum, del lado de arriba de los adaptadores.</p></div><figure class="fig fig-esquema" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 1000 480" style="min-width:800px" role="img" aria-label="Una orden genérica, tres dialectos. A la izquierda, la orden genérica de activación de Carmen. En el medio, tres adaptadores. A la derecha, lo que sale de cada uno: comandos de consola para la marca A, un documento XML por NETCONF para la marca B y una línea de TL1 para la marca A vieja. Debajo de cada salida, la respuesta del equipo en su formato y, a la derecha, la misma respuesta traducida a la lista común del OSS: hecho, error pasajero o error definitivo. Los comandos son ilustrativos">
+  <defs>
+    <marker id="o82-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+  </defs>
+  <rect x="10" y="140" width="220" height="190" rx="10" class="c-tra"/>
+  <text x="22" y="162" class="t t-b" style="font-size:12px">Orden genérica (OSS)</text>
+  <g class="t t-mono" style="font-size:12px">
+    <text x="22" y="186">activar-acceso</text>
+    <text x="22" y="206">OLT-NORTE-1 0/5/3</text>
+    <text x="22" y="226">onu 5</text>
+    <text x="22" y="246">EJMP0002D214</text>
+    <text x="22" y="266">acceso-500-250</text>
+    <text x="22" y="286">vlan 100 · 30 · 50</text>
+    <text x="22" y="306">OS-77120</text>
+  </g>
+  <g class="ln s-tra" style="stroke-width:2">
+    <path d="M232 220C250 220 250 80 266 80" marker-end="url(#o82-fl)"/>
+    <path d="M232 235H266" marker-end="url(#o82-fl)"/>
+    <path d="M232 250C250 250 250 390 266 390" marker-end="url(#o82-fl)"/>
+  </g>
+  <rect x="270" y="50" width="130" height="60" rx="9" class="caja" style="stroke:var(--c-tra);stroke-width:2"/><text x="335" y="76" text-anchor="middle" class="t t-b" style="font-size:12px">Adaptador</text><text x="335" y="94" text-anchor="middle" class="t t-b" style="font-size:12px">marca A (CLI)</text>
+  <rect x="270" y="205" width="130" height="60" rx="9" class="caja" style="stroke:var(--c-tra);stroke-width:2"/><text x="335" y="231" text-anchor="middle" class="t t-b" style="font-size:12px">Adaptador</text><text x="335" y="249" text-anchor="middle" class="t t-b" style="font-size:12px">marca B (NETCONF)</text>
+  <rect x="270" y="360" width="130" height="60" rx="9" class="caja" style="stroke:var(--c-tra);stroke-width:2"/><text x="335" y="386" text-anchor="middle" class="t t-b" style="font-size:12px">Adaptador</text><text x="335" y="404" text-anchor="middle" class="t t-b" style="font-size:12px">marca A vieja (TL1)</text>
+  <g class="ln" style="stroke-width:1.6"><line x1="400" y1="80" x2="420" y2="80"/><line x1="400" y1="235" x2="420" y2="235"/><line x1="400" y1="390" x2="420" y2="390"/></g>
+
+  <rect x="420" y="14" width="370" height="130" rx="8" class="d-oper"/>
+  <g class="t t-mono" style="font-size:12px">
+    <text x="432" y="36">olt-port 0/5/3</text>
+    <text x="432" y="54">  onu 5 serial EJMP0002D214</text>
+    <text x="432" y="72">  onu 5 profile LINEA-500M</text>
+    <text x="432" y="90">  onu 5 service internet vlan 100</text>
+    <text x="432" y="108">  ... voz vlan 30, gestion vlan 50</text>
+    <text x="432" y="132" class="t-m">respuesta: «% Error: ONU busy»</text>
+  </g>
+  <rect x="420" y="164" width="370" height="140" rx="8" class="d-oper"/>
+  <g class="t t-mono" style="font-size:12px">
+    <text x="432" y="186">&lt;edit-config&gt; &lt;target&gt;candidate</text>
+    <text x="432" y="204">&lt;interface&gt; ont-0-5-3-5</text>
+    <text x="432" y="222">  &lt;expected-serial-number&gt;</text>
+    <text x="432" y="240">    EJMP0002D214</text>
+    <text x="432" y="258">  &lt;profile&gt; prf_500_250 ...</text>
+    <text x="432" y="276">&lt;commit/&gt;</text>
+    <text x="432" y="294" class="t-m">respuesta: &lt;ok/&gt;</text>
+  </g>
+  <rect x="420" y="324" width="370" height="130" rx="8" class="d-oper"/>
+  <g class="t t-mono" style="font-size:12px">
+    <text x="432" y="348">ENT-ONT::ONT-1-1-5-3-5:OS77120::::</text>
+    <text x="432" y="366">  SERNUM=EJMP0002D214,PROF=A500;</text>
+    <text x="432" y="396" class="t-m">respuesta: «DENY IIDT</text>
+    <text x="432" y="414" class="t-m">  serial ya en ONT-1-1-2-7-9»</text>
+    <text x="432" y="442" class="t-m">(comandos ilustrativos)</text>
+  </g>
+
+  <g class="ln s-tra" style="stroke-width:2">
+    <line x1="792" y1="79" x2="826" y2="79" marker-end="url(#o82-fl)"/>
+    <line x1="792" y1="234" x2="826" y2="234" marker-end="url(#o82-fl)"/>
+    <line x1="792" y1="389" x2="826" y2="389" marker-end="url(#o82-fl)"/>
+  </g>
+  <text x="910" y="24" text-anchor="middle" class="t t-b k-tra" style="font-size:12px">LISTA COMÚN DEL OSS</text>
+  <rect x="830" y="54" width="160" height="50" rx="8" class="c-fis"/><text x="910" y="76" text-anchor="middle" class="t t-b" style="font-size:12px">error pasajero</text><text x="910" y="93" text-anchor="middle" class="t" style="font-size:12px">reintentar en 2 s</text>
+  <rect x="830" y="209" width="160" height="50" rx="8" class="c-enl"/><text x="910" y="231" text-anchor="middle" class="t t-b" style="font-size:12px">hecho</text><text x="910" y="248" text-anchor="middle" class="t" style="font-size:12px">pasar a verificar</text>
+  <rect x="830" y="364" width="160" height="50" rx="8" class="c-apl"/><text x="910" y="386" text-anchor="middle" class="t t-b" style="font-size:12px">error definitivo</text><text x="910" y="403" text-anchor="middle" class="t" style="font-size:12px">serie en otro puerto</text>
+  <text x="20" y="472" class="t t-m" style="font-size:12px">El puerto 0/5/3 se llama distinto en cada equipo, y el perfil acceso-500-250 tiene un nombre local en cada OLT.</text>
+</svg></div><figcaption><b>Una orden, tres dialectos.</b> A la izquierda, en violeta, la orden genérica de activación de Carmen, la misma para todas las OLT. En el medio, tres adaptadores. A la derecha, lo que sale de cada uno: para la marca A, unas líneas de comandos de consola; para la marca B, un documento XML que viaja por NETCONF; para la marca A vieja, una sola línea de TL1 con sus campos separados por dos puntos. Debajo de cada salida, la respuesta del equipo en su propio formato y, a la derecha de todo, la misma respuesta traducida por el adaptador a la lista común del OSS: «hecho» o «error pasajero» o «error definitivo».</figcaption></figure><div class="prose"><p>En muchos operadores, sobre todo medianos y pequeños, una parte de este trabajo la hace un <b>gestor de OLT</b> (<i>OLT management platform</i>): un software que ya habla con varias marcas de OLT y ofrece hacia arriba una sola API. En ese caso, el adaptador del OSS le habla al gestor y no a cada OLT. Esos productos (SmartOLT es un ejemplo conocido en la región, junto con las plataformas de los propios fabricantes) se estudian en el curso <a href="https://aaramirez.github.io/gestores-de-olt/temario.html" target="_blank" rel="noopener">Gestores de OLT</a>.</p></div><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un pedido, tres marcas</h3></div><p class="hint">Elige una operación (el alta de Carmen, un cambio de plan de 200 a 500 megas o una baja) y una de las tres OLT. Mira lo que genera el adaptador para cada una, cómo cambian los nombres del puerto y del perfil, y qué responde el equipo. Después elige una respuesta de error y mira cómo la traduce el adaptador a la lista común del OSS.</p><style>
+[id="08-lab-1"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="08-lab-1"] .o8a-b rect{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+[id="08-lab-1"] .o8a-b.on rect{fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:3}
+[id="08-lab-1"] .o8a-b.olt rect{fill:var(--paper);stroke:var(--line)}
+[id="08-lab-1"] .o8a-b.olt.on rect{fill:var(--d-oper-s);stroke:var(--d-oper);stroke-width:3}
+[id="08-lab-1"] .o8a-b text{fill:var(--ink);font-size:12px;font-weight:600}
+[id="08-lab-1"] .o8a-b .m{fill:var(--muted);font-weight:500;font-family:var(--f-mono)}
+[id="08-lab-1"] .o8a-l{stroke:var(--line);stroke-width:1.6;fill:none}
+[id="08-lab-1"] .o8a-l.on{stroke:var(--c-tra);stroke-width:3}
+[id="08-lab-1"] .o8a-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+[id="08-lab-1"] .o8a-cols h4{margin:0 0 4px;font:700 .82rem var(--f-display);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+[id="08-lab-1"] pre.o8a-pre{margin:0;font:500 .8rem/1.45 var(--f-mono);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-x:auto;white-space:pre}
+[id="08-lab-1"] .o8a-res{display:inline-block;font:700 .8rem var(--f-mono);padding:2px 9px;border-radius:9px}
+[id="08-lab-1"] .o8a-res.ok{background:var(--good-soft);color:var(--good)}
+[id="08-lab-1"] .o8a-res.pas{background:var(--c-fis-s);color:var(--c-fis)}
+[id="08-lab-1"] .o8a-res.def{background:var(--warm-soft);color:var(--warm)}
+</style>
+<div class="opciones">
+  <label>Operación
+    <select id="o8a-op">
+      <option value="alta">Alta de Carmen (ONT 5)</option>
+      <option value="cambio">Cambio de plan 200 → 500 (Elena, ONT 1)</option>
+      <option value="baja">Baja (Carmen, un año después)</option>
+    </select></label>
+  <label>OLT de destino
+    <select id="o8a-olt">
+      <option value="a">Marca A, por consola (CLI)</option>
+      <option value="b">Marca B, por NETCONF</option>
+      <option value="v">Marca A vieja, por TL1</option>
+    </select></label>
+  <label>Respuesta del equipo
+    <select id="o8a-r">
+      <option value="ok">Todo bien</option>
+      <option value="ocup">El equipo está ocupado</option>
+      <option value="dup">La serie ya está en otro puerto</option>
+      <option value="perf">El perfil no existe en esta OLT</option>
+      <option value="con">No contesta (sin conexión)</option>
+    </select></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o8a-svg" viewBox="0 0 620 170" role="img" aria-label="La orden genérica pasa por uno de los tres adaptadores hacia su OLT; el camino elegido se resalta"></svg></div>
+<div class="o8a-cols">
+  <div><h4>Orden genérica del OSS</h4><pre class="o8a-pre" id="o8a-gen"></pre></div>
+  <div><h4 id="o8a-th">Lo que sale del adaptador</h4><pre class="o8a-pre" id="o8a-cmd"></pre></div>
+</div>
+<div class="readout texto" id="o8a-out" aria-live="polite"></div>
+<p class="hint">Los comandos y los mensajes de los equipos son ilustrativos: imitan estilos comunes, pero no son los de un fabricante real.</p></div></section>
+<section><h2>Cómo se habla con los equipos: consola, NETCONF y YANG, APIs REST y protocolos viejos</h2><div class="prose"><p>Los adaptadores usan cuatro familias de protocolos para hablar con los equipos, que conviven en casi cualquier red porque los equipos duran muchos años.</p><h3>La consola (CLI)</h3><p>La <b>CLI</b> (<i>Command Line Interface</i>, interfaz de línea de comandos) es la pantalla de texto donde un ingeniero escribe comandos y lee respuestas. Se accede por <b>SSH</b> (<i>Secure Shell</i>, intérprete seguro), un protocolo que cifra la conexión; su antecesor, <b>Telnet</b>, mandaba todo sin cifrar, contraseñas incluidas, y hoy no debería usarse.</p><p>Un adaptador por CLI hace lo mismo que el ingeniero: escribe comandos y lee la pantalla. Es lo más universal, porque casi todo equipo tiene consola, y lo más frágil, porque la consola está hecha para personas. El adaptador tiene que reconocer en el texto de la respuesta si el comando funcionó, lo que se llama, con desdén, <b>raspado de pantalla</b> (<i>screen scraping</i>). Si el fabricante cambia una coma en un mensaje con una actualización, el adaptador puede dejar de entender.</p><h3>NETCONF y YANG</h3><p>Para resolver esa fragilidad, la <b>IETF</b> (<i>Internet Engineering Task Force</i>, el grupo que publica las normas de Internet) creó <b>NETCONF</b> (<i>Network Configuration Protocol</i>, protocolo de configuración de red), descrito en la <a href="https://www.rfc-editor.org/rfc/rfc6241" target="_blank" rel="noopener">RFC 6241</a>. NETCONF habla con el equipo por SSH, pero en lugar de texto para personas intercambia documentos <b>XML</b> (<i>Extensible Markup Language</i>, lenguaje de marcado extensible) con una estructura fija, pensados para programas.</p><p>La estructura la fija <b>YANG</b> (<i>Yet Another Next Generation</i>, «otra más de nueva generación», un nombre con humor), el lenguaje de la <a href="https://www.rfc-editor.org/rfc/rfc7950" target="_blank" rel="noopener">RFC 7950</a> para describir <b>modelos de datos</b> (<i>data models</i>): qué se puede configurar en un equipo, con qué nombre, de qué tipo y con qué reglas. Un modelo YANG dice, por ejemplo, que una ONT tiene una «serie esperada» de tal formato y un «número de ONU» entre 0 y 253. Los modelos pueden ser de la IETF (interfaces, rutas), del <b>Broadband Forum</b> (el consorcio de banda ancha, que publicó en su TR-385 los modelos de las redes ópticas pasivas) o de cada fabricante.</p><p>NETCONF trae tres ideas que la CLI no tiene:</p><ul><li><b>Varios almacenes de configuración</b> (<i>datastores</i>): la configuración en uso (<code>running</code>) y un borrador (<code>candidate</code>). Los cambios se escriben en el borrador, se <b>validan</b> contra el modelo y recién después se <b>confirman</b> (<code>commit</code>) de una sola vez.</li><li><b>Todo o nada.</b> Si un cambio de diez partes tiene una mala, no se aplica ninguna. Es la transacción que en el capítulo 7 no existía entre sistemas, pero que sí existe dentro de un equipo con NETCONF.</li><li><b>Confirmación con vuelta atrás</b> (<i>confirmed commit</i>): se confirma un cambio «a prueba»; si nadie lo vuelve a confirmar en unos minutos, el equipo vuelve solo a la configuración anterior. Es el seguro contra el cambio que deja al equipo sin gestión.</li></ul></div><figure class="fig fig-flujo" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 594" style="min-width:740px" role="img" aria-label="Flujo de una sesión NETCONF entre el adaptador y una OLT de la marca B. Apertura: conexión SSH e intercambio de hello con las capacidades y modelos YANG de cada lado. Cambio: lock sobre el borrador, edit-config con el XML de la ONT 5, validate, commit y unlock, cada uno con su respuesta ok. Lectura: get del estado de la ONT y respuesta con onu-presence-state y la serie detectada. Cierre: close-session">
+<defs><marker id="o83-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="o83-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<rect x="110" y="14" width="180" height="46" rx="9" class="c-tra"/><text x="200" y="43" text-anchor="middle" class="t t-b">Adaptador</text>
+<rect x="550" y="14" width="180" height="46" rx="9" class="d-oper"/><text x="640" y="34" text-anchor="middle" class="t t-b">OLT marca B</text><text x="640" y="51" text-anchor="middle" class="t t-m" style="font-size:12px">servidor NETCONF</text>
+<g class="vida"><line x1="200" y1="60" x2="200" y2="540"/><line x1="640" y1="60" x2="640" y2="540"/></g>
+<line x1="200" y1="96" x2="636" y2="96" class="ln ln-d" style="stroke-width:1.8;stroke:var(--muted)"/><text x="420" y="88" text-anchor="middle" class="t t-m" style="font-size:12px">conexión SSH, puerto 830</text>
+<line x1="200" y1="130" x2="636" y2="130" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o83-fl)"/><text x="210" y="123" class="t" style="font-size:12px">① <tspan class="t-mono">&lt;hello&gt; · mis capacidades</tspan></text>
+<line x1="640" y1="164" x2="204" y2="164" class="ln s-tra ln-d" style="stroke-width:2.2" marker-end="url(#o83-fl)"/><text x="210" y="157" class="t" style="font-size:12px">② <tspan class="t-mono">&lt;hello&gt; · capacidades y modelos YANG</tspan></text>
+<line x1="200" y1="208" x2="636" y2="208" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o83-fl)"/><text x="210" y="201" class="t" style="font-size:12px">③ <tspan class="t-mono">&lt;lock&gt; candidate</tspan></text>
+<line x1="640" y1="224" x2="204" y2="224" class="ln s-enl ln-d" style="stroke-width:1.6" marker-end="url(#o83-ok)"/><text x="620" y="220" text-anchor="end" class="t k-enl t-mono" style="font-size:12px">&lt;ok/&gt;</text>
+<line x1="200" y1="256" x2="636" y2="256" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o83-fl)"/><text x="210" y="249" class="t" style="font-size:12px">④ <tspan class="t-mono">&lt;edit-config&gt; ONT 5, serie, perfil, VLAN</tspan></text>
+<line x1="640" y1="272" x2="204" y2="272" class="ln s-enl ln-d" style="stroke-width:1.6" marker-end="url(#o83-ok)"/><text x="620" y="268" text-anchor="end" class="t k-enl t-mono" style="font-size:12px">&lt;ok/&gt;</text>
+<line x1="200" y1="304" x2="636" y2="304" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o83-fl)"/><text x="210" y="297" class="t" style="font-size:12px">⑤ <tspan class="t-mono">&lt;validate&gt; candidate</tspan></text>
+<line x1="640" y1="320" x2="204" y2="320" class="ln s-enl ln-d" style="stroke-width:1.6" marker-end="url(#o83-ok)"/><text x="620" y="316" text-anchor="end" class="t k-enl t-mono" style="font-size:12px">&lt;ok/&gt;</text>
+<line x1="200" y1="352" x2="636" y2="352" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o83-fl)"/><text x="210" y="345" class="t" style="font-size:12px">⑥ <tspan class="t-mono">&lt;commit/&gt; · todo o nada</tspan></text>
+<line x1="640" y1="368" x2="204" y2="368" class="ln s-enl ln-d" style="stroke-width:1.6" marker-end="url(#o83-ok)"/><text x="620" y="364" text-anchor="end" class="t k-enl t-mono" style="font-size:12px">&lt;ok/&gt;</text>
+<line x1="200" y1="400" x2="636" y2="400" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o83-fl)"/><text x="210" y="393" class="t" style="font-size:12px">⑦ <tspan class="t-mono">&lt;unlock&gt; candidate</tspan></text>
+<line x1="640" y1="416" x2="204" y2="416" class="ln s-enl ln-d" style="stroke-width:1.6" marker-end="url(#o83-ok)"/><text x="620" y="412" text-anchor="end" class="t k-enl t-mono" style="font-size:12px">&lt;ok/&gt;</text>
+<line x1="200" y1="458" x2="636" y2="458" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o83-fl)"/><text x="210" y="451" class="t" style="font-size:12px">⑧ <tspan class="t-mono">&lt;get&gt; estado de ont-0-5-3-5</tspan></text>
+<line x1="640" y1="492" x2="204" y2="492" class="ln s-tra ln-d" style="stroke-width:2.2" marker-end="url(#o83-fl)"/><text x="210" y="485" class="t" style="font-size:12px">⑨ <tspan class="t-mono">presente · detected-serial EJMP0002D214</tspan></text>
+<line x1="200" y1="536" x2="636" y2="536" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o83-fl)"/><text x="210" y="529" class="t" style="font-size:12px">⑩ <tspan class="t-mono">&lt;close-session&gt;</tspan></text>
+<path d="M780 116V186" class="ln s-tra" style="stroke-width:3"/><text x="792" y="158" class="t t-b k-tra" style="font-size:12px">APERTURA</text><text x="792" y="174" class="t t-m" style="font-size:12px">2 mensajes</text>
+<path d="M780 194V436" class="ln s-tra" style="stroke-width:3"/><text x="792" y="322" class="t t-b k-tra" style="font-size:12px">CAMBIO</text><text x="792" y="338" class="t t-m" style="font-size:12px">5 idas y vueltas</text>
+<path d="M780 444V514" class="ln s-tra" style="stroke-width:3"/><text x="792" y="486" class="t t-b k-tra" style="font-size:12px">LECTURA</text><text x="792" y="502" class="t t-m" style="font-size:12px">1 ida y vuelta</text>
+<path d="M780 522V550" class="ln s-tra" style="stroke-width:3"/><text x="792" y="543" class="t t-b k-tra" style="font-size:12px">CIERRE</text><text x="792" y="559" class="t t-m" style="font-size:12px"></text>
+<text x="20" y="580" class="t t-m" style="font-size:12px">Escribir en el borrador, validar y confirmar de una vez; después, leer el estado para comprobar.</text>
+</svg></div><figcaption><b>Una sesión NETCONF para activar la ONT de Carmen.</b> Dos participantes, el adaptador y la OLT de la marca B; el tiempo corre hacia abajo. En la apertura, la conexión SSH y ① ② el intercambio de <code>hello</code>, donde cada lado dice qué capacidades y modelos YANG conoce. En el cambio: ③ <code>lock</code> sobre el borrador para que nadie más lo toque; ④ <code>edit-config</code> con el XML de la ONT 5; ⑤ <code>validate</code>; ⑥ <code>commit</code>, y ⑦ <code>unlock</code>; cada uno con su respuesta <code>ok</code>. En la lectura: ⑧ <code>get</code> del estado de la ONT y ⑨ la respuesta con <code>onu-presence-state</code> y la serie detectada. Al final, ⑩ <code>close-session</code>. A la derecha, las fases y cuántas idas y vueltas cuesta cada una.</figcaption></figure><div class="prose"><p>Sobre la misma base existe <b>RESTCONF</b> (<a href="https://www.rfc-editor.org/rfc/rfc8040" target="_blank" rel="noopener">RFC 8040</a>), que lleva los mismos modelos YANG por HTTP, con <b>JSON</b> (<i>JavaScript Object Notation</i>, un formato de texto con campos con nombre) en lugar de XML, y en los equipos más nuevos aparece <b>gNMI</b> (<i>gRPC Network Management Interface</i>), una alternativa más rápida pensada para la telemetría, que es tema del curso NMS.</p><h3>APIs REST de los fabricantes y de los gestores</h3><p>Muchos sistemas no exponen NETCONF sino su propia <b>API REST</b>: pedidos HTTP con datos en JSON, con la forma que decidió su fabricante. Es el caso de casi todos los ACS, de los RADIUS modernos, de las plataformas de voz y de los gestores de OLT. Son fáciles de usar desde cualquier lenguaje de programación, pero cada una es distinta: el adaptador vuelve a ser imprescindible.</p><h3>Los protocolos viejos: TL1 y SNMP</h3><p>Dos protocolos de otra época siguen vivos en equipos que nadie reemplazó. <b>TL1</b> (<i>Transaction Language 1</i>, lenguaje de transacciones 1), creado en los años ochenta para las redes telefónicas, manda comandos de una sola línea con campos separados por dos puntos y termina cada uno con punto y coma; es rígido y antiguo, pero muy predecible. <b>SNMP</b> (<i>Simple Network Management Protocol</i>, protocolo simple de gestión de red) es sobre todo para leer el estado de los equipos, que es trabajo del NMS; su operación de escritura (<code>SET</code>) se usó para configurar, pero hoy se evita.</p><div class="tbl"><table><thead><tr><th>Familia</th><th>Cómo viaja</th><th>Para quién está hecho</th><th>Fuerte en</th><th>Débil en</th></tr></thead><tbody><tr><td>CLI</td><td>Texto por SSH</td><td>Personas</td><td>Está en todos los equipos</td><td>Leer respuestas pensadas para humanos</td></tr><tr><td>NETCONF y YANG</td><td>XML por SSH</td><td>Programas</td><td>Modelos, validación, todo o nada</td><td>No todos los equipos lo tienen completo</td></tr><tr><td>RESTCONF y APIs REST</td><td>JSON por HTTP</td><td>Programas</td><td>Fácil de programar</td><td>Cada API REST es distinta</td></tr><tr><td>TL1</td><td>Texto rígido</td><td>Programas y personas</td><td>Predecible</td><td>Antiguo, cada vez menos equipos</td></tr><tr><td>SNMP</td><td>UDP</td><td>Programas</td><td>Leer estado y contadores</td><td>Configurar: no se recomienda</td></tr></tbody></table></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Lee el modelo YANG de una ONT</h3></div><p>El Broadband Forum publica en GitHub, gratis y sin registro, los modelos YANG de las redes ópticas pasivas. Vas a descargar el que describe la representación de una ONT dentro de la OLT y buscar en él lo que el OSS escribe y lo que después lee. Solo descargas un archivo de texto a tu carpeta actual.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -sL -o v-ani.yang https://raw.githubusercontent.com/BroadbandForum/yang/master/standard/interface/bbf-xponvani-v-ani-body.yang</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Select-String -Path v-ani.yang -Pattern "grouping "</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Select-String -Path v-ani.yang -Pattern "leaf expected-serial-number","leaf onu-id","leaf onu-presence-state","leaf detected-serial-number"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Select-String -Path v-ani.yang -Pattern "For G-PON, range"</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -sL -o v-ani.yang https://raw.githubusercontent.com/BroadbandForum/yang/master/standard/interface/bbf-xponvani-v-ani-body.yang</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -n "grouping " v-ani.yang</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -n "leaf expected-serial-number\|leaf onu-id\|leaf onu-presence-state\|leaf detected-serial-number" v-ani.yang</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -n "For G-PON, range" v-ani.yang</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira los dos grupos (<code>grouping</code>) del archivo: uno termina en <code>config-data</code>, los datos que se escriben, y otro en <code>state-data</code>, los que se leen.</span></li><li><span>Ubica en qué grupo está cada hoja (<code>leaf</code>): <code>expected-serial-number</code>, la serie que la OLT espera, y <code>onu-id</code>, el número de la ONT, están en el de configuración; <code>onu-presence-state</code> y <code>detected-serial-number</code>, la serie que la OLT realmente ve, en el de estado.</span></li><li><span>Lee el rango del número de ONU en GPON. Abre el archivo con un editor de texto y lee la descripción de <code>expected-serial-number</code>: dice cómo se forma una serie. Borra el archivo cuando termines.</span></li></ol><p><b>Qué observar:</b> el modelo separa lo que se <b>escribe</b> de lo que se <b>lee</b>, y esa separación es la base de la verificación de este capítulo: el OSS escribe la serie esperada y después lee la serie detectada; si no coinciden, la ONT instalada no es la de la orden. El rango de 0 a 253 es el del ONU-ID de Carmen, el 5. La descripción de la serie dice que tiene una parte que identifica al fabricante y otra propia de cada equipo, como la <code>EJMP0002D214</code> de Carmen. Los números de línea pueden cambiar con versiones nuevas del modelo.</p></div></section>
+<section><h2>Los tres destinos de un alta FTTH</h2><div class="prose"><p>Un alta de fibra en Fibra Ejemplo termina en tres sistemas de la red, más la plataforma de voz. A cada uno el OSS le pide algo distinto, y cada uno tiene un curso propio donde se explica qué hace con eso.</p><p><b>La OLT</b> (<i>Optical Line Terminal</i>, terminal de línea óptica), en la central. El OSS le pide: «habilita la ONT con serie <code>EJMP0002D214</code> como número 5 del puerto <code>0/5/3</code>, con el perfil de 500/250 y tres servicios: Internet por la VLAN 100, voz por la 30 y gestión por la 50». La OLT reserva para ella los canales por los que viaja su tráfico dentro de la fibra, la configura a distancia por el canal de gestión de la ONT y desde ese momento la deja hablar. Cómo lo hace por dentro está en el curso <a href="https://aaramirez.github.io/olt/temario.html" target="_blank" rel="noopener">OLT: la cabecera de la red de fibra</a>, y lo que pasa del lado de la casa, en <a href="https://aaramirez.github.io/ont/temario.html" target="_blank" rel="noopener">ONT: el equipo en casa del cliente</a>.</p><p><b>El RADIUS</b> (<i>Remote Authentication Dial-In User Service</i>, servicio de autenticación remota de usuarios) junto con el <b>BNG</b> (<i>Broadband Network Gateway</i>, puerta de enlace de banda ancha). El OSS le pide al RADIUS: «crea la cuenta de este acceso con la política <code>PLAN-500</code>». En las sesiones IPoE de Fibra Ejemplo, la cuenta no lleva el nombre de la clienta: lleva el de su línea, <code>OLT-NORTE-1 xpon 0/5/3:5</code>, el mismo identificador de circuito que la OLT le agrega a cada pedido de la casa. Cuando la ONT de Carmen intente conectarse a Internet, el <code>BNG-NORTE-1</code> le preguntará al RADIUS si la deja pasar y con qué velocidad, y el RADIUS contestará con esa política. Si más adelante el plan cambia con la sesión abierta, el RADIUS le avisa al BNG con un mensaje de cambio de autorización. Todo eso está en los cursos <a href="https://aaramirez.github.io/radius-y-aaa/temario.html" target="_blank" rel="noopener">RADIUS y AAA</a> y <a href="https://aaramirez.github.io/bng/temario.html" target="_blank" rel="noopener">BNG: la puerta de banda ancha</a>, y la automatización del lado del BNG, en <a href="https://aaramirez.github.io/automatizacion-del-bng/temario.html" target="_blank" rel="noopener">Automatizar el BNG</a>.</p><p><b>El ACS</b> (<i>Auto Configuration Server</i>, servidor de autoconfiguración). El OSS le pide: «cuando se presente el equipo con serie <code>EJMP0002D214</code>, aplícale el perfil <code>hogar-500-voz</code>»: el nombre y la clave de su Wi-Fi, y los datos de la línea <code>(02) 555-0148</code> para el puerto de teléfono. El ACS no empuja nada: espera a que la ONT lo llame por la VLAN de gestión y, en esa llamada, le entrega la configuración. Cómo es esa conversación, con TR-069 o con su sucesor USP, se cuenta en <a href="https://aaramirez.github.io/gestion-remota-de-equipos/temario.html" target="_blank" rel="noopener">Gestión remota de equipos</a>.</p><p><b>La plataforma de voz</b>, en una línea: el OSS habilita el número <code>(02) 555-0148</code> y le asocia las credenciales con las que el equipo de Carmen se va a registrar para hacer y recibir llamadas.</p></div><figure class="fig fig-arquitectura" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:760px" role="img" aria-label="Los destinos de la activación. Arriba, la activación del OSS con sus adaptadores. En la franja de la red del operador, cuatro destinos con lo que el OSS le pide a cada uno: a la OLT-NORTE-1, habilitar la ONT 5 en 0/5/3 con 500/250 y VLAN 100, 30 y 50; al RADIUS con el BNG-NORTE-1, la cuenta con política PLAN-500; al ACS, el perfil hogar-500-voz para la serie EJMP0002D214; a la plataforma de voz, el número (02) 555-0148. Abajo, en la franja de la casa, la ONT de Carmen unida a la OLT por fibra; líneas punteadas muestran cómo la ONT llega después al BNG y al ACS. Bajo cada destino, el curso que lo explica a fondo">
+  <defs>
+    <marker id="o84-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+  </defs>
+  <rect x="300" y="10" width="360" height="50" rx="10" class="c-tra"/>
+  <text x="480" y="32" text-anchor="middle" class="t t-b">Activación del OSS</text><text x="480" y="50" text-anchor="middle" class="t t-m" style="font-size:12px">adaptadores · orden OS-77120</text>
+  <g class="ln s-tra" style="stroke-width:2">
+    <path d="M340 60V84H125V102" marker-end="url(#o84-fl)"/><path d="M420 60V84H360V102" marker-end="url(#o84-fl)"/>
+    <path d="M540 60V84H595V102" marker-end="url(#o84-fl)"/><path d="M620 60V84H832V102" marker-end="url(#o84-fl)"/>
+  </g>
+  <rect x="8" y="80" width="944" height="210" rx="12" class="d-oper" style="opacity:.35"/>
+  <text x="18" y="98" class="t t-b k-oper" style="font-size:12px">RED DEL OPERADOR</text>
+
+  <rect x="20" y="106" width="210" height="150" rx="9" class="caja" style="stroke:var(--d-oper);stroke-width:2"/>
+  <text x="125" y="128" text-anchor="middle" class="t t-b t-mono" style="font-size:12px">OLT-NORTE-1</text>
+  <text x="32" y="152" class="t" style="font-size:12px">habilita la ONT 5 en 0/5/3</text>
+  <text x="32" y="170" class="t" style="font-size:12px">serie EJMP0002D214</text>
+  <text x="32" y="188" class="t" style="font-size:12px">500/250 · VLAN 100, 30, 50</text>
+  <text x="32" y="222" class="t t-m" style="font-size:12px">cursos OLT, ONT y</text>
+  <text x="32" y="240" class="t t-m" style="font-size:12px">Gestores de OLT</text>
+
+  <rect x="255" y="106" width="210" height="150" rx="9" class="caja" style="stroke:var(--d-oper);stroke-width:2"/>
+  <text x="360" y="128" text-anchor="middle" class="t t-b" style="font-size:12px">RADIUS y BNG-NORTE-1</text>
+  <text x="267" y="152" class="t" style="font-size:12px">crea la cuenta del acceso</text>
+  <text x="267" y="170" class="t" style="font-size:12px">con la política PLAN-500;</text>
+  <text x="267" y="188" class="t" style="font-size:12px">el BNG la aplica</text>
+  <text x="267" y="222" class="t t-m" style="font-size:12px">cursos RADIUS y AAA,</text>
+  <text x="267" y="240" class="t t-m" style="font-size:12px">BNG y Automatizar el BNG</text>
+
+  <rect x="490" y="106" width="210" height="150" rx="9" class="caja" style="stroke:var(--d-oper);stroke-width:2"/>
+  <text x="595" y="128" text-anchor="middle" class="t t-b" style="font-size:12px">ACS</text>
+  <text x="502" y="152" class="t" style="font-size:12px">perfil hogar-500-voz</text>
+  <text x="502" y="170" class="t" style="font-size:12px">para la serie EJMP0002D214:</text>
+  <text x="502" y="188" class="t" style="font-size:12px">Wi-Fi y línea de voz</text>
+  <text x="502" y="222" class="t t-m" style="font-size:12px">curso Gestión remota</text>
+  <text x="502" y="240" class="t t-m" style="font-size:12px">de equipos</text>
+
+  <rect x="725" y="106" width="215" height="150" rx="9" class="caja" style="stroke:var(--d-oper);stroke-width:2"/>
+  <text x="832" y="128" text-anchor="middle" class="t t-b" style="font-size:12px">Plataforma de voz</text>
+  <text x="737" y="152" class="t" style="font-size:12px">habilita el número</text>
+  <text x="737" y="170" class="t t-mono" style="font-size:12px">(02) 555-0148</text>
+  <text x="737" y="188" class="t" style="font-size:12px">y sus credenciales</text>
+
+  <rect x="8" y="320" width="944" height="110" rx="12" class="d-casa" style="opacity:.35"/>
+  <text x="18" y="338" class="t t-b k-casa" style="font-size:12px">CASA DE CARMEN</text>
+  <rect x="40" y="350" width="170" height="56" rx="9" class="d-casa"/>
+  <text x="125" y="374" text-anchor="middle" class="t t-b" style="font-size:12px">ONT marca A</text><text x="125" y="392" text-anchor="middle" class="t t-mono" style="font-size:12px">EJMP0002D214</text>
+  <line x1="125" y1="350" x2="125" y2="258" class="ln s-fis" style="stroke-width:3"/>
+  <text x="133" y="302" class="t k-fis" style="font-size:12px">fibra, 4,1 km</text>
+  <path d="M210 370H360V258" class="ln ln-d" style="stroke-width:1.8"/>
+  <path d="M210 390H595V258" class="ln ln-d" style="stroke-width:1.8"/>
+  <text x="370" y="310" class="t t-m" style="font-size:12px">sesión de Internet, VLAN 100</text>
+  <text x="605" y="310" class="t t-m" style="font-size:12px">llamada al ACS, VLAN 50</text>
+</svg></div><figcaption><b>Los tres destinos de la activación.</b> Arriba, en violeta, la activación del OSS con sus adaptadores. Debajo, sobre la franja azul de la red del operador, sus destinos, cada uno con lo que el OSS le pide en una línea: la <code>OLT-NORTE-1</code> («habilita la ONT 5 en <code>0/5/3</code> con 500/250 y VLAN 100, 30 y 50»), el RADIUS junto al <code>BNG-NORTE-1</code> («cuenta con política <code>PLAN-500</code>»), el ACS («perfil <code>hogar-500-voz</code> para la serie <code>EJMP0002D214</code>») y la plataforma de voz («número <code>(02) 555-0148</code>»). Abajo, en la franja verde azulada de la casa, la ONT de Carmen, unida a la OLT por la fibra naranja; las líneas punteadas muestran cómo la ONT llega después al BNG y al ACS. Bajo cada destino, el curso que lo explica a fondo.</figcaption></figure><div class="prose"><p>El orden también importa aquí. La OLT va primero, porque sin ella la ONT no puede hablar con nadie. El RADIUS y el ACS pueden ir a la vez, porque no se necesitan entre sí: la ONT llama al ACS por la VLAN de gestión y abre la sesión de Internet por la VLAN 100, dos caminos separados. La verificación va al final, cuando los tres contestaron.</p></div></section>
+<section><h2>Verificar después de activar: leer lo que se escribió</h2><div class="prose"><p>Que un equipo conteste «hecho» quiere decir que aceptó el pedido, no que el servicio funcione. La ONT puede estar mal conectada, la luz puede no alcanzar, el equipo puede ser otro. Por eso la activación termina con una <b>verificación</b> (<i>verification</i>): <b>leer el estado real de la red y compararlo con lo que se pidió</b>. Es lo que en el capítulo 7 se llamó observar y comparar, aplicado a un solo servicio y una sola vez.</p><p>Para Carmen, la verificación lee cinco cosas:</p><div class="tbl"><table><thead><tr><th>Qué se lee</th><th>Dónde</th><th>Qué se espera</th><th>Qué leyó</th></tr></thead><tbody><tr><td>Estado de la ONT 5 en <code>0/5/3</code></td><td><code>OLT-NORTE-1</code></td><td>En línea</td><td>En línea</td></tr><tr><td>Serie detectada</td><td><code>OLT-NORTE-1</code></td><td><code>EJMP0002D214</code></td><td><code>EJMP0002D214</code></td></tr><tr><td>Luz que recibe la ONT</td><td><code>OLT-NORTE-1</code></td><td>Entre −8 y −27 dBm (ONT GPON clase B+)</td><td>−21,4 dBm</td></tr><tr><td>Sesión de Internet</td><td><code>BNG-NORTE-1</code></td><td>Activa, con política <code>PLAN-500</code></td><td>Activa, <code>PLAN-500</code>, con dirección IP</td></tr><tr><td>Equipo configurado</td><td>ACS</td><td>Se presentó y aplicó <code>hogar-500-voz</code></td><td>Se presentó a las 11:02 y aplicó el perfil</td></tr></tbody></table></div><p>Con todo en verde, la orden se cierra y el gestor avisa al BSS. Si algo no coincide, la verificación no adivina: decide entre tres salidas según qué falló.</p><ul><li><b>Esperar y volver a leer.</b> Algunas cosas tardan: la ONT puede demorar un par de minutos en llamar al ACS después de encenderse. La verificación tiene un plazo y lee varias veces antes de rendirse.</li><li><b>Corregir y repetir un paso.</b> Si la sesión levantó con una política vieja, porque la ONT se conectó antes de que el RADIUS tuviera la cuenta nueva, se repite el paso del RADIUS y se pide al BNG que renueve la sesión.</li><li><b>Mandar a la bandeja o a campo.</b> Si la serie detectada no es la esperada, o la luz está fuera de rango, no hay nada que el software pueda arreglar: hay un error de datos o un problema físico, y lo resuelve una persona.</li></ul></div><figure class="fig fig-flujo" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 560" style="min-width:760px" role="img" aria-label="Flujo de la verificación: la activación pregunta a la OLT-NORTE-1 por la ONT 5 y recibe en línea, serie EJMP0002D214, menos 21,4 dBm; pregunta al BNG-NORTE-1 por la sesión y recibe activa con PLAN-500; pregunta al ACS por el equipo y recibe que se presentó y aplicó el perfil; compara todo con la orden y le contesta al orquestador verificado. Abajo, el rombo de decisión con las tres salidas cuando algo no coincide: esperar y volver a leer, repetir un paso o mandar a la bandeja o a campo">
+  <defs>
+    <marker id="o85-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="o85-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+  </defs>
+  <rect x="30" y="14" width="160" height="46" rx="9" class="c-tra"/><text x="110" y="43" text-anchor="middle" class="t t-b">Activación</text>
+  <rect x="270" y="14" width="160" height="46" rx="9" class="d-oper"/><text x="350" y="43" text-anchor="middle" class="t t-b t-mono" style="font-size:12px">OLT-NORTE-1</text>
+  <rect x="490" y="14" width="160" height="46" rx="9" class="d-oper"/><text x="570" y="43" text-anchor="middle" class="t t-b t-mono" style="font-size:12px">BNG-NORTE-1</text>
+  <rect x="710" y="14" width="160" height="46" rx="9" class="d-oper"/><text x="790" y="43" text-anchor="middle" class="t t-b">ACS</text>
+  <g class="vida"><line x1="110" y1="60" x2="110" y2="350"/><line x1="350" y1="60" x2="350" y2="350"/><line x1="570" y1="60" x2="570" y2="350"/><line x1="790" y1="60" x2="790" y2="350"/></g>
+
+  <line x1="110" y1="96" x2="346" y2="96" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o85-fl)"/>
+  <text x="120" y="88" class="t" style="font-size:12px">① ¿ONT 5 en 0/5/3?</text>
+  <line x1="350" y1="132" x2="114" y2="132" class="ln s-enl ln-d" style="stroke-width:2.2" marker-end="url(#o85-ok)"/>
+  <text x="120" y="124" class="t" style="font-size:12px">② en línea · EJMP0002D214 · −21,4 dBm</text>
+  <line x1="110" y1="174" x2="566" y2="174" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o85-fl)"/>
+  <text x="120" y="166" class="t" style="font-size:12px">③ ¿sesión de este acceso?</text>
+  <line x1="570" y1="210" x2="114" y2="210" class="ln s-enl ln-d" style="stroke-width:2.2" marker-end="url(#o85-ok)"/>
+  <text x="120" y="202" class="t" style="font-size:12px">④ activa · PLAN-500 · con dirección IP</text>
+  <line x1="110" y1="252" x2="786" y2="252" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o85-fl)"/>
+  <text x="120" y="244" class="t" style="font-size:12px">⑤ ¿se presentó la serie EJMP0002D214?</text>
+  <line x1="790" y1="288" x2="114" y2="288" class="ln s-enl ln-d" style="stroke-width:2.2" marker-end="url(#o85-ok)"/>
+  <text x="120" y="280" class="t" style="font-size:12px">⑥ sí, a las 11:02 · perfil hogar-500-voz aplicado</text>
+  <rect x="40" y="306" width="140" height="40" rx="8" class="c-tra"/>
+  <text x="110" y="331" text-anchor="middle" class="t t-b" style="font-size:12px">⑦ compara</text>
+
+  <path d="M110 348V380" class="ln s-tra" style="stroke-width:2" marker-end="url(#o85-fl)"/>
+  <path d="M110 384L170 424L110 464L50 424Z" class="caja" style="stroke:var(--c-tra);stroke-width:2"/>
+  <text x="110" y="420" text-anchor="middle" class="t t-b" style="font-size:12px">¿todo</text><text x="110" y="436" text-anchor="middle" class="t t-b" style="font-size:12px">coincide?</text>
+  <path d="M110 464V500H200" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o85-ok)"/>
+  <text x="120" y="486" class="t k-enl t-b" style="font-size:12px">sí</text>
+  <rect x="204" y="482" width="260" height="38" rx="8" class="c-enl"/>
+  <text x="334" y="506" text-anchor="middle" class="t t-b" style="font-size:12px">⑧ al orquestador: «verificado»</text>
+  <path d="M170 424H300" class="ln s-apl" style="stroke-width:2"/>
+  <text x="180" y="416" class="t k-apl t-b" style="font-size:12px">no</text>
+  <path d="M300 424V386H330M300 424H330M300 424V462H330" class="ln s-apl" style="stroke-width:2"/>
+  <rect x="334" y="368" width="300" height="34" rx="7" class="caja"/><text x="346" y="390" class="t" style="font-size:12px">algo tarda (el ACS): esperar y volver a leer</text>
+  <rect x="334" y="408" width="300" height="34" rx="7" class="caja"/><text x="346" y="430" class="t" style="font-size:12px">dato a corregir (perfil viejo): repetir el paso</text>
+  <rect x="334" y="448" width="300" height="34" rx="7" class="caja"/><text x="346" y="470" class="t" style="font-size:12px">serie o luz mal: a la bandeja o a campo</text>
+  <text x="20" y="548" class="t t-m" style="font-size:12px">Que un equipo conteste «hecho» quiere decir que aceptó el pedido; la verificación lee si el servicio funciona.</text>
+</svg></div><figcaption><b>La verificación, mensaje por mensaje.</b> Cuatro participantes: la activación, la <code>OLT-NORTE-1</code>, el <code>BNG-NORTE-1</code> y el ACS; el tiempo corre hacia abajo. ① La activación pregunta a la OLT por la ONT 5 y ② recibe «en línea, serie <code>EJMP0002D214</code>, −21,4 dBm». ③ Pregunta al BNG por la sesión de ese acceso y ④ recibe «activa, <code>PLAN-500</code>». ⑤ Pregunta al ACS por el equipo y ⑥ recibe «se presentó, perfil aplicado». ⑦ Compara todo con la orden y ⑧ le contesta al orquestador «verificado». Abajo, el rombo de decisión con las tres salidas cuando algo no coincide: esperar y volver a leer, repetir un paso o mandar a la bandeja.</figcaption></figure><div class="prose"><p>La regla de fondo es la que da título a esta sección: <b>lo que se escribe, se lee</b>. Un OSS que activa sin verificar convierte cada error silencioso en una llamada del cliente unos días después, y en un inventario que dice algo que no es cierto.</p></div><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Activa y verifica</h3></div><p class="hint">Elige un caso y aprieta «Activar». Lee lo que contestan la OLT, el BNG y el ACS cuando la verificación les pregunta, y decide: cerrar la orden, esperar y volver a leer, repetir un paso o mandarla a la bandeja o a campo. Después de cada decisión verás si era la correcta y qué habría pasado con las otras.</p><style>
+[id="08-lab-2"] svg{min-width:540px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="08-lab-2"] .o8b-c{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+[id="08-lab-2"] .o8b-t{fill:var(--ink);font-size:13px;font-weight:700}
+[id="08-lab-2"] .o8b-x{fill:var(--ink);font-size:12px}
+[id="08-lab-2"] .o8b-m{fill:var(--muted);font-size:12px}
+[id="08-lab-2"] .o8b-ok{fill:var(--good)}
+[id="08-lab-2"] .o8b-mal{fill:var(--warm)}
+[id="08-lab-2"] .o8b-esp{fill:var(--c-fis)}
+[id="08-lab-2"] .o8b-gris{fill:var(--line)}
+[id="08-lab-2"] .o8b-ops button.bien{border-color:var(--good);background:var(--good-soft)}
+[id="08-lab-2"] .o8b-ops button.malo{border-color:var(--warm);background:var(--warm-soft)}
+</style>
+<div class="opciones">
+  <label>Caso
+    <select id="o8b-caso">
+      <option value="0">Carmen, casa 214 (OS-77120)</option>
+      <option value="1">Casa 231 (OS-77141)</option>
+      <option value="2">Casa 235 (OS-77160)</option>
+      <option value="3">Carmen, otro jueves posible</option>
+      <option value="4">Casa 198 (OS-77144)</option>
+    </select></label>
+</div>
+<div class="btns"><button type="button" id="o8b-act" class="primary">Activar y leer la red</button></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o8b-svg" viewBox="0 0 640 200" role="img" aria-label="Lo que contestan la OLT, el BNG y el ACS cuando la verificación les pregunta, con una luz verde, roja, naranja o gris en cada uno"></svg></div>
+<div class="btns o8b-ops" id="o8b-ops"></div>
+<div class="readout texto" id="o8b-out" aria-live="polite"></div></div></section>
+<section><h2>Activaciones masivas y migraciones de tecnología</h2><div class="prose"><p>Hasta aquí, la activación toca un servicio por vez. Pero hay trabajos que tocan miles: cambiar el perfil de todos los clientes del plan de 200 megas cuando el operador decide subirlo, mover a todos los clientes de una OLT vieja a una nueva o pasar un barrio entero a una tecnología más rápida. Son <b>activaciones masivas</b> (<i>bulk activations</i>), y se hacen con las mismas piezas, más cuidado.</p><p>Las reglas que separan una activación masiva tranquila de una noche de crisis son pocas:</p><ul><li><b>Por lotes</b> (<i>batches</i>), no todo de una vez: cien, mil, un puerto PON, una tarjeta. Si algo sale mal, sale mal en un lote.</li><li><b>Con un lote de prueba</b> primero, a veces llamado <b>canario</b> (<i>canary</i>), como los pájaros que los mineros bajaban a la mina: unos pocos clientes elegidos, que se verifican con lupa antes de seguir.</li><li><b>A un ritmo controlado</b> (<i>throttling</i>): una OLT que recibe mil cambios por minuto puede dejar de atender a sus clientes. El adaptador limita cuántos pedidos manda por segundo a cada equipo.</li><li><b>Dentro de una ventana de mantenimiento</b> (<i>maintenance window</i>), las horas de madrugada en que un corte afecta a menos gente, cuando el cambio puede cortar el servicio.</li><li><b>Con vuelta atrás preparada</b> (<i>rollback plan</i>): antes de empezar, se sabe cómo volver al estado anterior y cuánto tarda. Con NETCONF, la confirmación con vuelta atrás ayuda; con la CLI, hay que escribirla.</li><li><b>Con verificación en cada lote</b>, igual que en un alta, y un umbral de errores que detiene todo: si más del 2 % de un lote falla la verificación, se para y se mira.</li></ul><p>Una <b>migración de tecnología</b> es el caso más grande. Mover los 26 clientes del puerto <code>0/5/3</code> de una OLT de la marca A a una de la marca B, por ejemplo, es, para el OSS, desactivar en un equipo y activar en otro, cliente por cliente, sin cambiar sus servicios. La intención de cada servicio (capítulo 7) queda igual; cambian los recursos y, con ellos, el adaptador que habla. Si el inventario y el catálogo están bien separados en producto, servicio y recurso, como en el capítulo 2, la migración es un trabajo de recursos que el cliente ni nota. El paso de clientes de GPON a XGS-PON por lotes, visto desde el ciclo de vida del servicio, se recorre en el capítulo 11, y la automatización de cambios masivos en la red, en el capítulo 30 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/30-automatizacion-de-red.html" target="_blank" rel="noopener">Automatización de red</a>.</p></div></section>
+<section><h2>Credenciales, permisos y registro de cada comando</h2><div class="prose"><p>La activación tiene las llaves de toda la red. Un adaptador que puede habilitar una ONT también podría, con otro comando, apagar una tarjeta entera con 205 clientes. Por eso esta pieza se cuida como la caja fuerte del operador, con cuatro prácticas.</p><p><b>Cuentas de servicio, una por adaptador.</b> Cada adaptador entra a los equipos con su propia <b>cuenta de servicio</b> (<i>service account</i>), un usuario que no es de ninguna persona. Nunca con la cuenta de un ingeniero ni con la del administrador del equipo. Así se sabe siempre quién hizo qué.</p><p><b>Mínimo privilegio</b> (<i>least privilege</i>). Cada cuenta puede hacer solo lo que su trabajo necesita: el adaptador de activación puede dar de alta, cambiar y dar de baja ONT, pero no puede tocar los enlaces de la OLT hacia la red central ni cambiar sus contraseñas. Los equipos de red delegan esa decisión en un servidor central de autorización, muchas veces con <b>TACACS+</b> (<i>Terminal Access Controller Access-Control System Plus</i>), un protocolo descrito en la <a href="https://www.rfc-editor.org/rfc/rfc8907" target="_blank" rel="noopener">RFC 8907</a> que autentica a quien entra a un equipo y autoriza comando por comando.</p><p><b>Secretos guardados, no escritos.</b> Las claves de las cuentas de servicio no viven en el código del adaptador ni en un archivo de texto: se guardan en una <b>bóveda de secretos</b> (<i>secrets vault</i>), un sistema que las entrega solo a quien corresponde, registra cada entrega y permite cambiarlas con frecuencia sin tocar los programas.</p><p><b>Registro de cada comando.</b> Todo lo que la activación le dice a un equipo queda registrado: la hora, la cuenta, el equipo, el comando o el documento enviado, la respuesta y, sobre todo, <b>el número de orden</b> que lo originó. Con ese registro, la pregunta «¿quién cambió el perfil de esta ONT y por qué?» tiene respuesta en segundos: fue la orden <code>OS-77120</code>, a las 10:58:16, pedida por el BSS el martes por la noche. Y un cambio en un equipo que no aparece en el registro de ninguna orden es, por definición, un cambio a mano, que hay que investigar.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región activaba sus altas con un programa que entraba a las OLT por consola con la cuenta de administrador, la misma que usaban los ingenieros. Funcionaba, pero tenía tres problemas que salieron a la luz el mismo mes. Una actualización de firmware cambió un mensaje de respuesta y el programa empezó a dar por buenas activaciones que habían fallado; los clientes llamaban días después. Una auditoría no pudo saber qué cambios en las OLT eran del programa y cuáles de las personas. Y cuando un ingeniero se fue de la empresa, hubo que cambiar la clave de administrador en todas las OLT a la vez, con el riesgo de dejar al programa sin acceso. La corrección tomó varios meses: una cuenta de servicio con permisos acotados por adaptador, la clave en una bóveda, el número de orden en cada comando registrado y, lo más importante, una verificación que lee el estado de la ONT después de cada activación, en lugar de confiar en el texto de la respuesta.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en atención y un cliente dice «me instalaron y no navego», pregunta primero si la orden pasó la verificación: si la pasó, el problema empezó después; si no, la respuesta está en la bandeja. Si trabajas en la red, cada vez que configures a mano algo que normalmente hace la activación, avisa y registra el número de orden o de incidente: lo que no está registrado no existe para el OSS. Y si te toca una migración, desconfía de cualquier plan sin lote de prueba, sin ritmo limitado y sin una vuelta atrás que alguien ya probó.</p></div><div class="prose"><p>A las 11:04 la verificación leyó lo que había escrito: la ONT 5 en línea con su serie, −21,4 dBm, la sesión en el <code>BNG-NORTE-1</code> con <code>PLAN-500</code> y el perfil aplicado por el ACS. Solo entonces la orden <code>OS-77120</code> se cerró. Lo que te llevas de este capítulo: <b>activar sin verificar es suponer; la orden se cierra cuando la red confirma.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre aprovisionar y activar?</summary><p>Aprovisionar es preparar: dejar cargado en la red lo que el servicio necesitará, todavía sin efecto (como el pre-registro de la ONT en la OLT). Activar es encender: el cambio que hace que el servicio empiece a funcionar.</p></details><details><summary>¿Qué hace un adaptador además de traducir comandos?</summary><p>Traduce los nombres de puertos y perfiles, maneja la sesión con el equipo, traduce las respuestas a la lista común de errores del OSS (diciendo si son pasajeros o definitivos) y conoce las versiones de firmware de cada equipo.</p></details><details><summary>¿Qué tres ventajas trae NETCONF frente a la consola?</summary><p>Intercambia datos estructurados según modelos YANG en lugar de texto para personas; aplica los cambios en un borrador que se valida y se confirma todo o nada; y permite confirmar «a prueba», con vuelta atrás automática si nadie lo vuelve a confirmar.</p></details><details><summary>¿Qué le pide el OSS a cada uno de los tres destinos del alta de Carmen?</summary><p>A la OLT, habilitar la ONT <code>EJMP0002D214</code> como número 5 del puerto <code>0/5/3</code> con el perfil 500/250 y las VLAN 100, 30 y 50; al RADIUS, crear la cuenta con la política <code>PLAN-500</code> que aplicará el BNG; al ACS, aplicar el perfil <code>hogar-500-voz</code> cuando se presente esa serie.</p></details><details><summary>Si la verificación encuentra que la serie detectada no es la esperada, ¿qué debe hacer?</summary><p>Mandar la orden a la bandeja o a campo: es un error de datos (la ONT instalada no es la de la orden, como en la casa 231) que el software no puede arreglar reintentando.</p></details><details><summary>¿Por qué cada adaptador entra a los equipos con su propia cuenta de servicio y permisos mínimos?</summary><p>Para saber siempre quién hizo cada cambio, para que un error o un ataque en un adaptador no pueda hacer más de lo que su trabajo necesita y para poder cambiar sus claves sin afectar a las personas ni a otros adaptadores.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es SSH y cómo comprueba el cliente que el equipo al que se conecta es el verdadero y no un impostor?<small>Pista: busca «SSH host key fingerprint».</small></li><li>¿Qué es un T-CONT y un puerto GEM en GPON, y por qué la OLT reserva uno para cada servicio de una ONT?<small>Pista: busca «GPON T-CONT GEM port».</small></li><li>¿Qué es OMCI y cómo configura la OLT a la ONT a distancia?<small>Pista: busca «OMCI ITU-T G.988».</small></li><li>¿Qué es gRPC y por qué gNMI lo usa para la telemetría de los equipos?<small>Pista: busca «gNMI OpenConfig telemetry».</small></li><li>¿Qué es OpenConfig y en qué se diferencian sus modelos YANG de los de la IETF y los del Broadband Forum?<small>Pista: busca «OpenConfig YANG models».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.rfc-editor.org/rfc/rfc6241" target="_blank" rel="noopener">RFC 6241: Network Configuration Protocol, NETCONF (IETF, inglés) <small>norma</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc7950" target="_blank" rel="noopener">RFC 7950: The YANG 1.1 Data Modeling Language (IETF, inglés) <small>norma</small></a><a class="vid" href="https://github.com/BroadbandForum/yang" target="_blank" rel="noopener">Modelos YANG del Broadband Forum en GitHub (inglés) <small>referencia</small></a><a class="vid" href="https://aaramirez.github.io/telco/40-una-instalacion-sin-tocar-nada.html" target="_blank" rel="noopener">Una instalación sin tocar nada, capítulo 40 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/telco/30-automatizacion-de-red.html" target="_blank" rel="noopener">Automatización de red, capítulo 30 de Cómo funciona un telco <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const OP={
+    alta:{acc:'activar-acceso',onu:5,serie:'EJMP0002D214',perfil:'acceso-500-250',orden:'OS-77120'},
+    cambio:{acc:'cambiar-perfil',onu:1,serie:'EJMP0001A2B3',perfil:'acceso-500-250',antes:'acceso-200-100',orden:'OS-80455'},
+    baja:{acc:'desactivar-acceso',onu:5,serie:'EJMP0002D214',perfil:'',orden:'OS-91802'}
+  };
+  const LOC={a:{'acceso-500-250':'LINEA-500M','acceso-200-100':'LINEA-200M'},b:{'acceso-500-250':'prf_500_250','acceso-200-100':'prf_200_100'},v:{'acceso-500-250':'A500','acceso-200-100':'A200'}};
+  const PU={a:o=>'0/5/3 onu '+o,b:o=>'ont-0-5-3-'+o,v:o=>'ONT-1-1-5-3-'+o};
+  function gen(op){const o=OP[op];let t='accion:  '+o.acc+'\nolt:     OLT-NORTE-1\npuerto:  0/5/3    onu: '+o.onu+'\nserie:   '+o.serie;
+    if(o.perfil)t+='\nperfil:  '+o.perfil+(o.antes?'   (antes: '+o.antes+')':'');
+    if(op==='alta')t+='\nservicios: internet vlan 100\n           voz vlan 30\n           gestion vlan 50';
+    return t+'\norden:   '+o.orden;}
+  function cmd(op,olt){const o=OP[op],p=LOC[olt][o.perfil]||'',id=o.orden.replace('-','');
+    if(olt==='a'){
+      if(op==='alta')return 'configure\nolt-port 0/5/3\n  onu '+o.onu+' serial '+o.serie+'\n  onu '+o.onu+' profile '+p+' name '+o.orden+'\n  onu '+o.onu+' service internet vlan 100\n  onu '+o.onu+' service voz vlan 30\n  onu '+o.onu+' service gestion vlan 50\n  exit\ncommit';
+      if(op==='cambio')return 'configure\nolt-port 0/5/3\n  onu '+o.onu+' profile '+p+' name '+o.orden+'\n  exit\ncommit';
+      return 'configure\nolt-port 0/5/3\n  no onu '+o.onu+'\n  exit\ncommit';}
+    if(olt==='b'){
+      const cab='<rpc message-id="'+id+'">\n <edit-config>\n  <target><candidate/></target>\n  <config>\n   <interfaces>\n    <interface';
+      if(op==='alta')return cab+'>\n     <name>'+PU.b(o.onu)+'</name>\n     <expected-serial-number>'+o.serie+'</expected-serial-number>\n     <onu-id>'+o.onu+'</onu-id>\n     <profile>'+p+'</profile>\n     <vlans>100 30 50</vlans>\n    </interface>\n   </interfaces>\n  </config>\n </edit-config>\n</rpc>\n<rpc><commit/></rpc>';
+      if(op==='cambio')return cab+'>\n     <name>'+PU.b(o.onu)+'</name>\n     <profile>'+p+'</profile>\n    </interface>\n   </interfaces>\n  </config>\n </edit-config>\n</rpc>\n<rpc><commit/></rpc>';
+      return cab+' operation="delete">\n     <name>'+PU.b(o.onu)+'</name>\n    </interface>\n   </interfaces>\n  </config>\n </edit-config>\n</rpc>\n<rpc><commit/></rpc>';}
+    if(op==='alta')return 'ENT-ONT::'+PU.v(o.onu)+':'+id+'::::SERNUM='+o.serie+',PROF='+p+';\nENT-SRV::'+PU.v(o.onu)+'-1:'+id+'::::VLAN=100;\nENT-SRV::'+PU.v(o.onu)+'-2:'+id+'::::VLAN=30;\nENT-SRV::'+PU.v(o.onu)+'-3:'+id+'::::VLAN=50;';
+    if(op==='cambio')return 'ED-ONT::'+PU.v(o.onu)+':'+id+'::::PROF='+p+';';
+    return 'DLT-ONT::'+PU.v(o.onu)+':'+id+';';}
+  const RES={
+    a:{ok:'OK',ocup:'% Error: ONU busy, try again later',dup:'% Error: serial already bound to 0/2/7 onu 9',perf:'% Error: profile LINEA-500M not found',con:'(sin respuesta: la sesión SSH no abre)'},
+    b:{ok:'<rpc-reply><ok/></rpc-reply>',ocup:'<rpc-error> error-tag: in-use · lock held by another session',dup:'<rpc-error> error-tag: data-exists · serial in ont-0-2-7-9',perf:'<rpc-error> error-tag: invalid-value · profile prf_500_250',con:'(sin respuesta: la sesión NETCONF no abre)'},
+    v:{ok:'M '+'0 COMPLD',ocup:'M 0 DENY  SROF  equipo ocupado',dup:'M 0 DENY  IIDT  serial ya en ONT-1-1-2-7-9',perf:'M 0 DENY  IDNV  PROF A500',con:'(sin respuesta: el puerto TL1 no contesta)'}
+  };
+  const TRAD={ok:['ok','hecho','El paso se cumplió. Ahora toca verificar: «hecho» quiere decir que el equipo aceptó el pedido, no que el servicio funcione.'],
+    ocup:['pas','error pasajero','El equipo está atendiendo otra sesión. El adaptador lo marca como pasajero y el orquestador reintenta en unos segundos, con espera creciente.'],
+    dup:['def','error definitivo','Esa serie ya está dada de alta en otro puerto: reintentar daría lo mismo. La orden va a la bandeja con el motivo traducido, para que alguien revise si la ONT se movió o si la serie está mal.'],
+    perf:['def','error definitivo','El nombre local del perfil no existe en esa OLT: un error de configuración del catálogo o del adaptador. Reintentar no sirve; hay que corregir el mapeo.'],
+    con:['pas','error pasajero','No se pudo conectar. Puede ser un microcorte de la red de gestión: se reintenta, y si dura más de lo previsto, pasa a definitivo y se avisa a la operación de red.']};
+  function dibujar(olt){
+    const ys={a:20,b:68,v:116},nom={a:['Adaptador A','CLI'],b:['Adaptador B','NETCONF'],v:['Adaptador A vieja','TL1']},eq={a:'OLT-NORTE-1',b:'OLT marca B',v:'OLT marca A vieja'};
+    let h='<g class="o8a-b on"><rect x="10" y="62" width="130" height="46" rx="8"/><text x="75" y="82" text-anchor="middle">Orden genérica</text><text x="75" y="99" text-anchor="middle" class="m">OSS</text></g>';
+    ['a','b','v'].forEach(k=>{const y=ys[k],on=k===olt;
+      h+='<path class="o8a-l'+(on?' on':'')+'" d="M140 85C170 85 170 '+(y+17)+' 200 '+(y+17)+'"/>';
+      h+='<g class="o8a-b'+(on?' on':'')+'"><rect x="200" y="'+y+'" width="170" height="34" rx="7"/><text x="210" y="'+(y+21)+'">'+nom[k][0]+'</text><text x="362" y="'+(y+21)+'" text-anchor="end" class="m">'+nom[k][1]+'</text></g>';
+      h+='<path class="o8a-l'+(on?' on':'')+'" d="M370 '+(y+17)+'H420"/>';
+      h+='<g class="o8a-b olt'+(on?' on':'')+'"><rect x="420" y="'+y+'" width="190" height="34" rx="7"/><text x="430" y="'+(y+21)+'">'+eq[k]+'</text></g>';});
+    $('#o8a-svg').innerHTML=h;
+  }
+  function calc(){
+    const op=$('#o8a-op').value,olt=$('#o8a-olt').value,r=$('#o8a-r').value;
+    dibujar(olt);
+    $('#o8a-gen').textContent=gen(op);
+    $('#o8a-th').textContent='Lo que sale del adaptador ('+({a:'consola',b:'NETCONF',v:'TL1'})[olt]+')';
+    $('#o8a-cmd').textContent=cmd(op,olt)+'\n\n# respuesta del equipo:\n'+RES[olt][r];
+    const t=TRAD[r],o=OP[op];
+    let x='<span>Puerto en el idioma de este equipo: <b>'+PU[olt](o.onu)+'</b>'+(o.perfil?' · perfil <b>'+o.perfil+'</b> se llama aquí <b>'+LOC[olt][o.perfil]+'</b>':'')+'.</span>';
+    x+='<span>Traducción del adaptador: <span class="o8a-res '+t[0]+'">'+t[1]+'</span></span><span>'+t[2]+'</span>';
+    if(op==='cambio')x+='<span>En la OLT el cambio de plan es un cambio de perfil. La velocidad de la sesión la cambia además el RADIUS, que le avisa al BNG con la sesión abierta (curso BNG).</span>';
+    if(op==='baja')x+='<span>Después de la baja, el inventario libera el puerto 6, el ONU-ID 5 y pone el número (02) 555-0148 en cuarentena (capítulos 5 y 11).</span>';
+    $('#o8a-out').innerHTML=x;
+  }
+  ['#o8a-op','#o8a-olt','#o8a-r'].forEach(s=>$(s).addEventListener('change',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const OPS=['Cerrar la orden','Esperar y volver a leer','Repetir un paso','Mandar a la bandeja o a campo'];
+  const C=[
+    {olt:['ok','ONT 5 en 0/5/3: en línea','serie EJMP0002D214 · −21,4 dBm'],bng:['ok','sesión activa','PLAN-500 · con dirección IP'],acs:['ok','se presentó 11:02','perfil hogar-500-voz aplicado'],ok:0,
+     ex:['Todo coincide con la orden: serie, luz dentro de −8 a −27 dBm, sesión con su política y equipo configurado. Se cierra y el gestor avisa al BSS.','No hay nada que esperar: las cinco lecturas ya coinciden.','No hay ningún paso que repetir.','Mandar a la bandeja una orden sana solo agrega trabajo a otra persona.']},
+    {olt:['mal','ONT 27 en 0/5/3: no se presenta','esperada EJMP0002E351 · ve EJMP0002E531'],bng:['gris','sin sesión','nada que autorizar'],acs:['gris','sin contacto','la ONT no está en línea'],ok:3,
+     ex:['Cerrar dejaría al cliente sin servicio y al BSS cobrando.','Esperar no cambia la serie: la OLT espera un equipo que no está en la casa.','Repetir la activación con la misma serie da el mismo resultado.','La ONT instalada es la EJMP0002E531 y la orden tiene la EJMP0002E351: dígitos invertidos. Una persona corrige la serie con la foto del cierre de campo y la orden se reactiva. Es el error de inventario de la casa 231.']},
+    {olt:['mal','ONT 28 en 0/5/3: en línea, intermitente','serie correcta · −28,1 dBm'],bng:['esp','sesión activa','se reconectó 4 veces en 10 min'],acs:['ok','se presentó','perfil aplicado'],ok:3,
+     ex:['La luz está fuera del rango de una ONT GPON clase B+ (−8 a −27 dBm): el servicio va a cortarse. Cerrar es fabricar el próximo reclamo.','Esperar no mejora la luz: el problema es físico.','Ningún paso de software arregla una fibra con un empalme o un conector sucio.','Se deriva a planta o a campo: hay que revisar la fibra entre la caja y la casa. Es un problema físico, no de datos.']},
+    {olt:['ok','ONT 5 en 0/5/3: en línea','serie EJMP0002D214 · −21,4 dBm'],bng:['mal','sesión activa','política por defecto: portal de activación'],acs:['ok','se presentó 11:02','perfil aplicado'],ok:2,
+     ex:['Carmen vería solo la página de activación del operador, sin Internet.','La sesión ya está abierta con la política equivocada: esperar no la cambia.','La ONT abrió la sesión antes de que el RADIUS tuviera la cuenta con PLAN-500. Se repite el paso del RADIUS y se pide al BNG que renueve la sesión con la política correcta (curso BNG). Después, se vuelve a leer.','No hace falta una persona: el sistema sabe qué paso repetir.']},
+    {olt:['ok','ONT 29 en 0/5/3: en línea','serie correcta · −20,8 dBm'],bng:['ok','sesión activa','PLAN-500'],acs:['esp','sin contacto todavía','activada hace 2 min'],ok:1,
+     ex:['Cerrar sin saber si el equipo recibió su Wi-Fi y su línea de voz deja dos servicios sin comprobar.','Es normal: la ONT tarda unos minutos en llamar al ACS después de encender. La verificación vuelve a leer, por ejemplo cada minuto, hasta un plazo; si el plazo vence, recién entonces va a la bandeja.','No hay nada mal hecho todavía: repetir el perfil en el ACS no hace que el equipo llame antes.','Es prematuro: dos minutos están dentro de lo esperado.']}
+  ];
+  let leido=false;
+  function luz(k){return {ok:'o8b-ok',mal:'o8b-mal',esp:'o8b-esp',gris:'o8b-gris'}[k];}
+  function dibujar(c){
+    const P=[['OLT-NORTE-1',c&&c.olt],['BNG-NORTE-1',c&&c.bng],['ACS',c&&c.acs]];let h='';
+    P.forEach((p,i)=>{const x=10+i*210;h+='<rect x="'+x+'" y="10" width="200" height="150" rx="10" class="o8b-c"/><text x="'+(x+12)+'" y="34" class="o8b-t">'+p[0]+'</text>';
+      if(p[1]){h+='<circle cx="'+(x+180)+'" cy="29" r="9" class="'+luz(p[1][0])+'"/><text x="'+(x+12)+'" y="70" class="o8b-x">'+p[1][1]+'</text><text x="'+(x+12)+'" y="94" class="o8b-m">'+p[1][2].split(' · ')[0]+'</text>'+(p[1][2].split(' · ')[1]?'<text x="'+(x+12)+'" y="114" class="o8b-m">'+p[1][2].split(' · ')[1]+'</text>':'');}
+      else h+='<circle cx="'+(x+180)+'" cy="29" r="9" class="o8b-gris"/><text x="'+(x+12)+'" y="70" class="o8b-m">sin leer</text>';});
+    h+='<text x="10" y="186" class="o8b-m">Verde: coincide · rojo: no coincide · naranja: dudoso o en espera · gris: no aplica</text>';
+    $('#o8b-svg').innerHTML=h;
+  }
+  function opciones(c){
+    $('#o8b-ops').innerHTML=OPS.map((t,k)=>'<button type="button" data-k="'+k+'">'+t+'</button>').join('');
+    $('#o8b-ops').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+      const k=+b.dataset.k;$('#o8b-ops').querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===c.ok)x.classList.add('bien');else if(j===k)x.classList.add('malo');});
+      $('#o8b-out').innerHTML='<span class="'+(k===c.ok?'ok':'warn')+'">'+(k===c.ok?'Bien decidido.':'No era lo mejor. Lo correcto: '+OPS[c.ok].toLowerCase()+'.')+'</span><span>'+c.ex[k]+'</span>'+(k!==c.ok?'<span>'+c.ex[c.ok]+'</span>':'');
+    }));
+  }
+  function reset(){leido=false;dibujar(null);$('#o8b-ops').innerHTML='';$('#o8b-out').innerHTML='<span>Aprieta «Activar y leer la red».</span>';}
+  $('#o8b-act').addEventListener('click',()=>{const c=C[+$('#o8b-caso').value];dibujar(c);opciones(c);$('#o8b-out').innerHTML='<span>La activación terminó y la verificación leyó la red. ¿Qué hace la orden ahora?</span>';});
+  $('#o8b-caso').addEventListener('change',reset);
+  reset();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Factibilidad y asignación · OSS: los sistemas que operan la red · OSS: los sistemas que operan la red</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador convierte una venta en un servicio funcionando y lo mantiene vivo: producto, servicio y recurso, inventario físico y lógico, factibilidad y asignación de recursos, la orden de servicio, la orquestación, la activación, la fuerza de campo, la gestión de servicio y el camino hacia la red autónoma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="factibilidad-y-asignacion">
+<header class="topbar"><a class="brand" href="index.html"><b>OSS</b>: los sistemas que operan la red</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 12</span><h1>Factibilidad, reserva y asignación de recursos</h1><p class="lede">Antes de que Carmen apriete «Contratar», el OSS ya contestó si en su casa se puede instalar. Este capítulo abre esa respuesta pieza por pieza y muestra cómo se aparta un puerto para que dos ventas no lo prometan a la vez, y cómo se libera cuando la venta se cae.</p></header>
+<section><div class="prose"><p>Un martes por la noche, Carmen Díaz escribe en la página de Fibra Ejemplo «Las Acacias, manzana 14, casa 214» y aprieta «Ver planes». En menos de dos segundos la página le muestra tres opciones: 200, 500 y 1.000 megas. Elige «Hogar 500 + Voz». Ese mismo martes, a la misma hora, Andrés, vendedor de la tienda del centro, atiende a un vecino de la casa 219 que quiere lo mismo. Los dos pedidos caen en la misma caja de la misma manzana, y los dos se quedan con un puerto distinto, sin que nadie se entere de que estuvieron a un segundo de chocar.</p><p>Detrás de esos dos segundos hay tres preguntas que el OSS responde sin que nadie las vea. La primera, <b>¿se puede?</b>: si en esa dirección hay red, una caja con lugar y un puerto de la central con capacidad. La segunda, <b>¿para quién?</b>: apartar lo que se va a usar para que la venta siguiente no lo prometa otra vez. La tercera, <b>¿hasta cuándo?</b>: devolver lo apartado si la venta se cae, porque un puerto guardado para nadie es una venta que no se podrá hacer.</p><p>Este capítulo recorre las tres. Usa el inventario físico y el lógico de los capítulos 3 y 4, y deja el puerto de Carmen listo para que la orden de servicio del capítulo 6 lo use.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en la venta de entradas de un cine por Internet. Primero eliges la función y la página te muestra qué butacas están libres: eso es la factibilidad. Cuando tocas una butaca, la página la pinta de gris para todos los demás y te da diez minutos para pagar: eso es la reserva. Si pagas, la butaca es tuya y el día de la función te sientas en ella: eso es la asignación. Si no pagas a tiempo, la butaca vuelve a estar libre para otro: eso es la liberación. Y si la página fuera descuidada, dos personas podrían comprar la misma butaca al mismo tiempo y descubrirlo en la sala, a oscuras.</p></div><div class="prose"><p>La analogía tiene un límite: la butaca se libera sola al terminar la función; el puerto de Carmen, solo cuando alguien avisa que ella se fue (capítulo 11).</p></div></section>
+<section><h2>Factibilidad: dirección, cobertura, caja con puerto libre y capacidad del puerto PON</h2><div class="prose"><p><b>Factibilidad</b> (<i>feasibility</i>, también llamada viabilidad técnica o calificación del servicio, <i>service qualification</i>) es la respuesta del OSS a una pregunta concreta: <b>¿se puede dar este servicio en esta dirección?</b> No es lo mismo que la <b>cobertura</b> (<i>coverage</i>), que es el mapa general de las zonas donde hay red. Que la fibra pase por el barrio no garantiza que la casa 214 tenga dónde conectarse.</p><p>El capítulo 36 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/36-oss.html" target="_blank" rel="noopener">OSS: del pedido al servicio funcionando</a>, presenta las tres condiciones de una dirección factible en fibra, y el 37, <a href="https://aaramirez.github.io/telco/37-la-planta-en-el-mapa.html" target="_blank" rel="noopener">La planta en el mapa</a>, muestra cómo las responde un <b>GIS</b> (<i>Geographic Information System</i>, sistema de información geográfica), el mapa donde se dibuja la planta, incluido el problema de convertir una dirección escrita en un punto del mapa. Aquí se abre la respuesta completa, eslabón por eslabón, tal como la arma el OSS.</p><h3>La cadena de la factibilidad</h3><p>La respuesta para la casa de Carmen recorre la red al revés, desde la casa hasta la central, y en cada eslabón hace una pregunta:</p><ol class="steps"><li><span><b>¿La dirección existe y es única?</b> El sistema <b>normaliza</b> (<i>normalizes</i>) lo que escribió Carmen: la convierte en una dirección del catálogo de direcciones del operador, con su código, y la ubica en el mapa. «Las Acacias, mz 14, casa 214» y «Urb. Las Acacias casa 214» tienen que terminar en el mismo registro. Si la dirección no se encuentra o tiene dos candidatas, la respuesta no es «no», sino «no sé»: hay que pedir más datos.</span></li><li><span><b>¿Está en la zona servida?</b> Las Acacias es una <b>zona construida</b> (<i>built area</i>): sus 512 casas ya tienen la red pasando por delante. A cada una de esas casas la industria la llama <b>hogar pasado</b> (<i>home passed</i>): una casa a la que se le puede instalar sin obra en la calle.</span></li><li><span><b>¿Hay una caja cerca, con un puerto libre?</b> La caja de la manzana 14 es la <b>NAP-ACA-14</b>; NAP es <i>Network Access Point</i>, punto de acceso a la red, la caja en la calle donde se conecta la <b>acometida</b> (<i>drop cable</i>), el cable de fibra que llega hasta la casa. Tiene 16 puertos, uno por cada casa de la manzana. El sistema revisa dos cosas: que la casa esté dentro del largo máximo de acometida que acepta el operador (Fibra Ejemplo usa 250 metros por recorrido real, no en línea recta) y que la caja tenga un puerto en estado «libre».</span></li><li><span><b>¿La cadena hacia atrás tiene lugar?</b> La caja cuelga de un <b>splitter</b> (divisor óptico) del armario <code>ARM-ACA-01</code>, a la entrada del barrio, y ese splitter cuelga del puerto <b>PON</b> (<i>Passive Optical Network</i>, red óptica pasiva) <code>0/5/3</code> de la <code>OLT-NORTE-1</code>, en la central Norte. Un puerto PON es una salida de la <b>OLT</b> (<i>Optical Line Terminal</i>, terminal de línea óptica), el equipo de la central que atiende a todas las casas de una zona por una misma fibra. En Las Acacias cada puerto tiene un tope de 64 casas, por el diseño de la planta. Si ya tuviera 64 equipos, no habría dónde.</span></li><li><span><b>¿El puerto PON aguanta el plan pedido?</b> Un puerto <b>GPON</b> (<i>Gigabit-capable Passive Optical Network</i>, red óptica pasiva con capacidad de gigabits) reparte unos 2,5 gigabits por segundo de bajada entre todas las casas que cuelgan de él. Fibra Ejemplo tiene una regla de venta: el plan de 1.000 megas solo se ofrece si el uso del puerto en la hora de más tráfico está por debajo del 60 %. Los planes de 200 y 500 se venden mientras haya lugar.</span></li><li><span><b>¿Llega luz suficiente?</b> El presupuesto óptico de Las Acacias se calculó al diseñar la planta, y la casa más lejana del barrio queda dentro del rango que acepta una <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica), el equipo donde termina la fibra en la casa: de −8 a −27 dBm para una ONT GPON clase B+. El OSS no recalcula la luz en cada venta; usa la distancia estimada y marca las casas que el diseño dejó al límite. El cálculo completo está en el curso <a href="https://aaramirez.github.io/gpon/temario.html" target="_blank" rel="noopener">GPON: la red óptica pasiva</a>.</span></li></ol></div><figure class="fig fig-esquema" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 1000 430" style="min-width:820px" role="img" aria-label="Cadena de la factibilidad para la casa 214 de Las Acacias: de la casa, por la acometida de hasta 250 metros, a la caja NAP-ACA-14 de 16 puertos; por la distribución al splitter del armario ARM-ACA-01; por la troncal de unos 3 kilómetros al puerto PON 0/5/3 de la OLT-NORTE-1, con tope de 64 casas y unos 2,5 gigabits por segundo compartidos. Debajo de cada eslabón, la pregunta que hace el OSS y el dato que mira. A la derecha, las tres respuestas posibles: calificado, alternativa y no calificado, siempre con motivo">
+  <defs>
+    <marker id="o51-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+  </defs>
+
+  
+  <rect x="10" y="20" width="160" height="66" rx="10" class="d-casa"/>
+  <text x="90" y="46" text-anchor="middle" class="t t-b">Casa 214</text>
+  <text x="90" y="66" text-anchor="middle" class="t t-m" style="font-size:12px">manzana 14</text>
+
+  <rect x="230" y="20" width="160" height="66" rx="10" class="d-oper"/>
+  <text x="310" y="46" text-anchor="middle" class="t t-b t-mono" style="font-size:12px">NAP-ACA-14</text>
+  <text x="310" y="66" text-anchor="middle" class="t t-m" style="font-size:12px">caja de 16 puertos</text>
+
+  <rect x="450" y="20" width="160" height="66" rx="10" class="d-oper"/>
+  <text x="530" y="46" text-anchor="middle" class="t t-b t-mono" style="font-size:12px">ARM-ACA-01</text>
+  <text x="530" y="66" text-anchor="middle" class="t t-m" style="font-size:12px">splitter 1:8 del puerto</text>
+
+  <rect x="670" y="20" width="160" height="66" rx="10" class="d-oper"/>
+  <text x="750" y="46" text-anchor="middle" class="t t-b t-mono" style="font-size:12px">OLT-NORTE-1</text>
+  <text x="750" y="66" text-anchor="middle" class="t t-m" style="font-size:12px">puerto PON 0/5/3</text>
+
+  
+  <line x1="170" y1="53" x2="230" y2="53" class="ln s-fis" style="stroke-width:3"/>
+  <line x1="390" y1="53" x2="450" y2="53" class="ln s-fis" style="stroke-width:3"/>
+  <line x1="610" y1="53" x2="670" y2="53" class="ln s-fis" style="stroke-width:3"/>
+  <text x="200" y="108" text-anchor="middle" class="t k-fis" style="font-size:12px">acometida</text>
+  <text x="420" y="108" text-anchor="middle" class="t k-fis" style="font-size:12px">distribución</text>
+  <text x="640" y="108" text-anchor="middle" class="t k-fis" style="font-size:12px">troncal ~3 km</text>
+
+  
+  <g>
+    <rect x="10" y="126" width="160" height="200" rx="8" class="caja"/>
+    <text x="20" y="150" class="t t-b" style="font-size:12px">① ¿La dirección</text>
+    <text x="20" y="166" class="t t-b" style="font-size:12px">existe y es única?</text>
+    <text x="20" y="184" class="t t-m" style="font-size:12px">catálogo de direcciones</text>
+    <text x="20" y="222" class="t t-b" style="font-size:12px">② ¿Está en la</text>
+    <text x="20" y="238" class="t t-b" style="font-size:12px">zona servida?</text>
+    <text x="20" y="256" class="t t-m" style="font-size:12px">hogar pasado: sí</text>
+    <text x="20" y="300" class="t t-m" style="font-size:12px">si no aparece:</text>
+    <text x="20" y="316" class="t t-m" style="font-size:12px">«no sé», pedir datos</text>
+  </g>
+  <g>
+    <rect x="230" y="126" width="160" height="200" rx="8" class="caja"/>
+    <text x="240" y="150" class="t t-b" style="font-size:12px">③ ¿Está al alcance</text>
+    <text x="240" y="166" class="t t-b" style="font-size:12px">y tiene un puerto</text>
+    <text x="240" y="182" class="t t-b" style="font-size:12px">libre?</text>
+    <text x="240" y="204" class="t t-m" style="font-size:12px">recorrido ≤ 250 m</text>
+    <text x="240" y="222" class="t t-m" style="font-size:12px">puertos: 5 en uso,</text>
+    <text x="240" y="238" class="t t-m" style="font-size:12px">11 libres</text>
+    <text x="240" y="300" class="t t-m" style="font-size:12px">inventario físico</text>
+    <text x="240" y="316" class="t t-m" style="font-size:12px">(capítulo 3)</text>
+  </g>
+  <g>
+    <rect x="450" y="126" width="160" height="200" rx="8" class="caja"/>
+    <text x="460" y="150" class="t t-b" style="font-size:12px">④ ¿La salida del</text>
+    <text x="460" y="166" class="t t-b" style="font-size:12px">splitter que va a la</text>
+    <text x="460" y="182" class="t t-b" style="font-size:12px">caja está sana?</text>
+    <text x="460" y="204" class="t t-m" style="font-size:12px">sin daño ni obra</text>
+    <text x="460" y="222" class="t t-m" style="font-size:12px">en curso</text>
+    <text x="460" y="300" class="t t-m" style="font-size:12px">inventario físico</text>
+    <text x="460" y="316" class="t t-m" style="font-size:12px">y planta (GIS)</text>
+  </g>
+  <g>
+    <rect x="670" y="126" width="160" height="200" rx="8" class="caja"/>
+    <text x="680" y="150" class="t t-b" style="font-size:12px">⑤ ¿Hay lugar en el</text>
+    <text x="680" y="166" class="t t-b" style="font-size:12px">puerto PON?</text>
+    <text x="680" y="184" class="t t-m" style="font-size:12px">26 de 64 casas</text>
+    <text x="680" y="222" class="t t-b" style="font-size:12px">⑥ ¿Aguanta el plan?</text>
+    <text x="680" y="240" class="t t-m" style="font-size:12px">uso en hora pico: 48 %</text>
+    <text x="680" y="256" class="t t-m" style="font-size:12px">1.000 megas: &lt; 60 %</text>
+    <text x="680" y="300" class="t t-m" style="font-size:12px">inventario + datos</text>
+    <text x="680" y="316" class="t t-m" style="font-size:12px">de uso del NMS</text>
+  </g>
+
+  
+  <path d="M830 53H866V120" class="ln s-tra" style="stroke-width:2" marker-end="url(#o51-fl)"/>
+  <text x="915" y="40" text-anchor="middle" class="t t-b k-tra" style="font-size:12px">RESPUESTA</text>
+  <rect x="852" y="126" width="140" height="58" rx="8" class="c-enl"/>
+  <text x="922" y="150" text-anchor="middle" class="t t-b">Calificado</text>
+  <text x="922" y="170" text-anchor="middle" class="t" style="font-size:12px">tal como se pidió</text>
+  <rect x="852" y="196" width="140" height="58" rx="8" class="c-fis"/>
+  <text x="922" y="220" text-anchor="middle" class="t t-b">Alternativa</text>
+  <text x="922" y="240" text-anchor="middle" class="t" style="font-size:12px">otro plan u obra</text>
+  <rect x="852" y="266" width="140" height="58" rx="8" class="c-apl"/>
+  <text x="922" y="290" text-anchor="middle" class="t t-b">No calificado</text>
+  <text x="922" y="310" text-anchor="middle" class="t" style="font-size:12px">no se puede</text>
+
+  <text x="500" y="366" text-anchor="middle" class="t t-m" style="font-size:12px">La respuesta recorre la red al revés, de la casa a la central. Si un eslabón falla, la respuesta dice cuál y por qué:</text>
+  <text x="500" y="386" text-anchor="middle" class="t t-m" style="font-size:12px">«caja NAP-ACA-14 con 16 de 16 puertos en uso» sirve a ventas y a planificación; «no hay cobertura», a nadie.</text>
+  <text x="500" y="414" text-anchor="middle" class="t t-m" style="font-size:12px">Valores del ejemplo de Fibra Ejemplo en el momento de la venta de Carmen.</text>
+</svg></div><figcaption><b>La cadena de la factibilidad para la casa 214.</b> De izquierda a derecha, el camino que recorre la respuesta: la casa de Carmen, la acometida hasta la caja <code>NAP-ACA-14</code> de la manzana 14 (16 puertos), la fibra de distribución hasta el splitter del armario <code>ARM-ACA-01</code>, la troncal de unos 3 km y el puerto PON <code>0/5/3</code> de la <code>OLT-NORTE-1</code> (tope de 64 casas, unos 2,5 Gbit/s de bajada compartidos). Debajo de cada eslabón, la pregunta que el OSS le hace y el dato que mira en el inventario. A la derecha, las tres respuestas posibles: sí, sí con otra opción, o no, siempre con el motivo.</figcaption></figure><div class="prose"><h3>Tres respuestas, siempre con motivo</h3><p>El resultado no es un «sí» o un «no» a secas. La industria lo ordena en tres respuestas, y las <b>APIs abiertas</b> (<i>Open APIs</i>) del TM Forum, la asociación de operadores que publica contratos comunes entre sistemas, las fijan en la <b>TMF645</b> (<i>Service Qualification</i>, calificación del servicio):</p><ul><li><b>Calificado</b> (<i>qualified</i>): se puede, tal como se pidió.</li><li><b>Alternativa</b> (<i>alternate</i>): no se puede lo pedido, pero sí otra cosa. Por ejemplo, 1.000 megas no, porque el puerto PON va cargado, pero 500 sí. O sí se puede, pero con una obra que tarda tres semanas.</li><li><b>No calificado</b> (<i>unqualified</i>): no se puede. La casa está fuera de la zona, la caja está llena y no hay obra prevista, o la dirección no aparece.</li></ul><p>En los tres casos la respuesta trae el <b>motivo</b>. «No hay cobertura» es lo que escucha el cliente; «caja NAP-ACA-14 con 16 de 16 puertos ocupados» es lo que necesitan saber ventas, el área que planifica la red y el gerente que decide si se amplía. Una respuesta sin motivo no se puede discutir ni corregir.</p><p>Pruébalo en un mapa de las cuatro manzanas que cuelgan del puerto PON de Carmen, más una calle vecina.</p></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Hay puerto?</h3></div><p class="hint">Toca una casa del mapa y elige un plan. Mira la cadena de preguntas que recorre la factibilidad, cuál falla y qué respuesta recibe el vendedor: calificado, alternativa o no calificado, con el motivo. Prueba la casa 214 de Carmen, una casa de la calle de atrás, una de la manzana con la caja llena y pide 1.000 megas en el puerto más cargado.</p><style>
+[id="05-lab-1"] svg{min-width:560px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="05-lab-1"] .o5a-mz{fill:var(--paper);stroke:var(--line);stroke-width:1}
+[id="05-lab-1"] .o5a-mzt{fill:var(--muted);font-size:12px;font-weight:600}
+[id="05-lab-1"] .o5a-c rect{fill:var(--card);stroke:var(--muted);stroke-width:1;cursor:pointer}
+[id="05-lab-1"] .o5a-c.cli rect{fill:var(--d-oper-s);stroke:var(--d-oper)}
+[id="05-lab-1"] .o5a-c.fuera rect{fill:var(--d-inet-s);stroke:var(--d-inet);stroke-dasharray:3 2}
+[id="05-lab-1"] .o5a-c.sel rect{stroke:var(--accent);stroke-width:3}
+[id="05-lab-1"] .o5a-c:focus{outline:none}
+[id="05-lab-1"] .o5a-c:focus rect{stroke:var(--accent);stroke-width:3}
+[id="05-lab-1"] .o5a-c text{fill:var(--ink);font-size:10px;pointer-events:none}
+[id="05-lab-1"] .o5a-nap{fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.5}
+[id="05-lab-1"] .o5a-napt{fill:var(--c-tra);font:700 11px var(--f-mono)}
+[id="05-lab-1"] .o5a-pon{fill:var(--muted);font-size:12px}
+[id="05-lab-1"] .o5a-calle{fill:var(--muted);font-size:12px;font-style:italic}
+[id="05-lab-1"] .o5a-pasos{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+[id="05-lab-1"] .o5a-pasos li{display:grid;grid-template-columns:26px 1fr;gap:6px;font:500 .9rem var(--f-display)}
+[id="05-lab-1"] .o5a-pasos b{font-family:var(--f-mono)}
+[id="05-lab-1"] .o5a-pasos .ok b{color:var(--good)}
+[id="05-lab-1"] .o5a-pasos .no b{color:var(--warm)}
+[id="05-lab-1"] .o5a-pasos .na{color:var(--muted)}
+[id="05-lab-1"] .o5a-res{display:inline-block;font:700 .85rem var(--f-mono);padding:3px 10px;border-radius:10px}
+[id="05-lab-1"] .o5a-res.q{background:var(--good-soft);color:var(--good)}
+[id="05-lab-1"] .o5a-res.a{background:var(--accent-soft);color:var(--accent)}
+[id="05-lab-1"] .o5a-res.u{background:var(--warm-soft);color:var(--warm)}
+</style>
+<div class="opciones">
+  <label>Casa
+    <select id="o5a-casa">
+      <option value="214">Casa 214 (Carmen, manzana 14)</option>
+      <option value="219">Casa 219 (manzana 14)</option>
+      <option value="252">Casa 252 (manzana 16)</option>
+      <option value="183">Casa 183 (manzana 12)</option>
+      <option value="R3">Calle Los Robles 3 (fuera del barrio)</option>
+      <option value="R7">Calle Los Robles 7 (fuera del barrio)</option>
+      <option value="221">Casa 221 (ya es cliente)</option>
+    </select></label>
+  <label>Plan pedido
+    <select id="o5a-plan">
+      <option value="200">Hogar 200</option>
+      <option value="500" selected>Hogar 500 + Voz</option>
+      <option value="1000">Hogar 1000</option>
+    </select></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o5a-svg" viewBox="0 0 660 420" role="img" aria-label="Mapa de seis manzanas de Las Acacias, de la 11 a la 16, y de la calle Los Robles, fuera del barrio. Cada casa es un cuadrado que se puede tocar; las azules ya son clientes"></svg></div>
+<div class="legend"><span><i style="background:var(--d-oper)"></i>ya es cliente</span><span><i style="background:var(--card);border:1px solid var(--muted)"></i>sin servicio</span><span><i style="background:var(--d-inet-s);border:1px dashed var(--d-inet)"></i>fuera de la zona servida</span><span><i style="background:var(--c-tra)"></i>caja NAP</span></div>
+<div class="readout texto" id="o5a-out" aria-live="polite"></div>
+<p class="hint">Valores de ejemplo. La regla de Fibra Ejemplo para vender 1.000 megas es un uso del puerto PON menor al 60 % en la hora de más tráfico.</p></div><div class="prose"><p>Una consulta de factibilidad no aparta nada: es una pregunta. Entre el «sí» que leyó Carmen y el momento en que apretó «Contratar» pasaron tres minutos, y en esos tres minutos el puerto pudo dejar de estar libre. Por eso la factibilidad tiene una fecha de vencimiento corta y, cuando la venta se concreta, el OSS vuelve a preguntar justo antes de reservar.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Lee el contrato de una consulta de factibilidad</h3></div><p>El TM Forum publica en GitHub, gratis y sin registro, la especificación de la API de factibilidad, TMF645. Vas a descargarla y buscar las tres respuestas posibles y los estados por los que pasa un servicio. Solo descargas un archivo de texto a tu carpeta actual.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -sL -o tmf645.json https://raw.githubusercontent.com/tmforum-apis/TMF645_ServiceQualification/main/TMF645-ServiceQualification-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d = Get-Content tmf645.json -Raw | ConvertFrom-Json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.definitions.CheckServiceQualification.properties.qualificationResult.description</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.definitions.ServiceStateType.enum</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.paths.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -sL -o tmf645.json https://raw.githubusercontent.com/tmforum-apis/TMF645_ServiceQualification/main/TMF645-ServiceQualification-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -m 1 -A 2 '"qualificationResult": {' tmf645.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -A 10 '"ServiceStateType": {' tmf645.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -o '"/[a-zA-Z]*ServiceQualification[a-zA-Z/{}]*"' tmf645.json</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Lee la descripción de <code>qualificationResult</code> y ubica las tres respuestas de esta sección: <code>qualified</code>, <code>alternate</code> y <code>unqualified</code>.</span></li><li><span>Mira la lista de estados de un servicio. Busca los dos primeros: <code>feasibilityChecked</code> (factibilidad revisada) y <code>reserved</code> (reservado). ¿Qué estados vienen después?</span></li><li><span>Mira las direcciones de la API: hay una para comprobar una dirección concreta (<code>checkServiceQualification</code>) y otra para preguntar qué servicios hay en un lugar (<code>queryServiceQualification</code>). Borra el archivo cuando termines.</span></li></ol><p><b>Qué observar:</b> la especificación separa <b>revisar</b> de <b>reservar</b>: son dos estados distintos en la vida de un servicio, como la consulta y la butaca gris del cine. También distingue entre «¿puedo dar esto aquí?» y «¿qué puedo dar aquí?», que son las dos preguntas que hace ventas. Si los nombres cambian, puede ser que el TM Forum haya publicado otra versión; el archivo 4.0.0 sigue en el mismo repositorio.</p></div></section>
+<section><h2>Reservar al vender, asignar al instalar y liberar si la venta se cae</h2><div class="prose"><p>Cuando Carmen aprieta «Contratar», el OSS ya no pregunta: <b>aparta</b>. Toma los recursos que el servicio va a necesitar y los saca de la lista de disponibles, a nombre de su pedido. Esa es la <b>reserva</b> (<i>reservation</i>). Unos días después, cuando el técnico conecta la fibra en su casa, la reserva se convierte en <b>asignación</b> (<i>assignment</i>): el recurso deja de estar «guardado para Carmen» y pasa a estar «en uso por el servicio de Carmen». Si la venta se cae antes, la reserva se <b>libera</b> (<i>release</i>) y el recurso vuelve a estar disponible.</p><p>¿Por qué dos pasos y no uno? Porque entre la venta y la instalación pasan días, y en esos días pueden pasar muchas cosas: Carmen puede arrepentirse, el área de crédito puede rechazar el contrato o el técnico puede encontrar que el puerto 6 de la caja está roto y conectarla en el 7. Reservar compromete el recurso sin darlo por usado; asignar lo da por usado cuando la calle lo confirma.</p><h3>Qué se reserva para Carmen</h3><p>Una venta de «Hogar 500 + Voz» reserva más que un puerto. Para Carmen, el OSS apartó:</p><div class="tbl"><table><thead><tr><th>Recurso</th><th>Qué le tocó</th><th>Dónde vive</th></tr></thead><tbody><tr><td>Puerto de la caja</td><td>puerto 6 de la <code>NAP-ACA-14</code></td><td>inventario físico (capítulo 3)</td></tr><tr><td>Lugar en el puerto PON</td><td><code>0/5/3</code> de la <code>OLT-NORTE-1</code>, ONT número 5 (<code>0/5/3/5</code>)</td><td>inventario físico y lógico</td></tr><tr><td>Número de teléfono</td><td><code>(02) 555-0148</code></td><td>inventario lógico (capítulo 4)</td></tr><tr><td>Perfil de velocidad</td><td>500 de bajada y 250 de subida</td><td>catálogo de servicios (capítulo 2)</td></tr><tr><td>Equipo</td><td>una ONT de la marca A, sin número de serie todavía</td><td>bodega: el número de serie llega cuando el técnico la instala</td></tr></tbody></table></div><p>Las <b>VLAN</b> (<i>Virtual LAN</i>, red local virtual), los carriles separados por donde viaja cada servicio, no se reservan una por cliente: en Fibra Ejemplo son las mismas para todos (100 para Internet, 30 para voz, 50 para gestión y 40 para televisión), así que el servicio de Carmen las usa sin quitárselas a nadie. Un recurso compartido no se reserva; uno exclusivo, sí.</p><p>La ONT número 5 merece una nota. Cada equipo que cuelga de un puerto PON lleva un número dentro de ese puerto, el <b>ONU-ID</b> (<i>Optical Network Unit identifier</i>, identificador de la unidad óptica), que en GPON va de 0 a 253. A Carmen le tocó el 5 porque era el más bajo libre: un vecino que tenía el 5 se dio de baja el mes anterior y el inventario lo liberó a tiempo.</p><h3>Los estados de un recurso</h3><p>Todo recurso que se puede reservar recorre una vida corta de estados, y el inventario guarda en cuál está cada uno:</p><ul><li><b>Libre</b> (<i>available</i>): se puede ofrecer.</li><li><b>Reservado</b> (<i>reserved</i>): apartado para un pedido, con fecha de vencimiento.</li><li><b>Asignado</b> o <b>en uso</b> (<i>assigned</i>, <i>in use</i>): lo usa un servicio activo.</li><li><b>En cuarentena</b> (<i>quarantine</i>): recién liberado, pero todavía no se ofrece. Se usa sobre todo con los números de teléfono: si el <code>(02) 555-0148</code> se le diera a otro cliente al día siguiente de una baja, el nuevo dueño recibiría las llamadas del anterior.</li><li><b>Bloqueado</b> (<i>blocked</i>): no se puede usar por otra razón, como un puerto roto o una caja en obra.</li></ul></div><figure class="fig fig-esquema" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 380" style="min-width:760px" role="img" aria-label="Estados de un recurso que se puede reservar: libre pasa a reservado cuando se vende, con un plazo; reservado pasa a asignado cuando el técnico confirma la instalación, o vuelve a libre si la venta se cae o la reserva vence; asignado pasa a en cuarentena con la baja del servicio, y en cuarentena vuelve a libre cuando pasa el plazo. Aparte, bloqueado, al que se llega desde cualquier estado por daño u obra. Las flechas que devuelven recursos están en verde">
+  <defs>
+    <marker id="o52-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="o52-fl-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+  </defs>
+
+  
+  <rect x="20" y="110" width="160" height="56" rx="28" class="caja" style="stroke-width:2"/>
+  <text x="100" y="136" text-anchor="middle" class="t t-b">Libre</text>
+  <text x="100" y="154" text-anchor="middle" class="t t-m t-mono" style="font-size:12px">available</text>
+
+  <rect x="360" y="110" width="160" height="56" rx="28" class="c-tra"/>
+  <text x="440" y="136" text-anchor="middle" class="t t-b">Reservado</text>
+  <text x="440" y="154" text-anchor="middle" class="t t-m t-mono" style="font-size:12px">reserved</text>
+
+  <rect x="700" y="110" width="160" height="56" rx="28" class="d-oper"/>
+  <text x="780" y="136" text-anchor="middle" class="t t-b">Asignado</text>
+  <text x="780" y="154" text-anchor="middle" class="t t-m t-mono" style="font-size:12px">in use</text>
+
+  <rect x="700" y="250" width="160" height="56" rx="28" class="c-fis"/>
+  <text x="780" y="276" text-anchor="middle" class="t t-b">En cuarentena</text>
+  <text x="780" y="294" text-anchor="middle" class="t t-m t-mono" style="font-size:12px">quarantine</text>
+
+  <rect x="360" y="236" width="160" height="70" rx="10" class="caja ln-d" style="stroke-width:1.6"/>
+  <text x="440" y="262" text-anchor="middle" class="t t-b">Bloqueado</text>
+  <text x="440" y="280" text-anchor="middle" class="t t-m" style="font-size:12px">daño u obra, desde</text>
+  <text x="440" y="296" text-anchor="middle" class="t t-m" style="font-size:12px">cualquier estado</text>
+
+  
+  <line x1="182" y1="126" x2="356" y2="126" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o52-fl)"/>
+  <text x="270" y="88" text-anchor="middle" class="t t-b" style="font-size:12px">se vende</text>
+  <text x="270" y="106" text-anchor="middle" class="t t-m" style="font-size:12px">reserva con plazo</text>
+
+  <line x1="358" y1="152" x2="184" y2="152" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o52-fl-ok)"/>
+  <text x="270" y="184" text-anchor="middle" class="t t-b k-enl" style="font-size:12px">la venta se cae</text>
+  <text x="270" y="202" text-anchor="middle" class="t k-enl" style="font-size:12px">o la reserva vence</text>
+
+  <line x1="522" y1="138" x2="696" y2="138" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o52-fl)"/>
+  <text x="610" y="104" text-anchor="middle" class="t t-b" style="font-size:12px">el técnico confirma</text>
+  <text x="610" y="122" text-anchor="middle" class="t t-m" style="font-size:12px">la instalación</text>
+
+  <line x1="780" y1="168" x2="780" y2="246" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#o52-fl)"/>
+  <text x="792" y="204" class="t t-b" style="font-size:12px">baja del servicio</text>
+  <text x="792" y="222" class="t t-m" style="font-size:12px">orden de liberación</text>
+
+  <path d="M780 308V346H100V172" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o52-fl-ok)"/>
+  <text x="440" y="338" text-anchor="middle" class="t t-b k-enl" style="font-size:12px">pasa el plazo de cuarentena (sobre todo, números de teléfono)</text>
+
+  <text x="20" y="30" class="t t-b" style="font-size:12px">Cada recurso exclusivo (puerto de caja, ONU-ID, número de teléfono) está siempre en uno de estos estados.</text>
+  <text x="20" y="50" class="t t-m" style="font-size:12px">Las flechas verdes devuelven recursos: son las que más se olvidan y las que fabrican puertos fantasma.</text>
+  <text x="20" y="370" class="t t-m" style="font-size:12px">Algunos inventarios agregan «planificado», para lo que todavía no se construyó, y «retirado», para lo que se sacó de la red.</text>
+</svg></div><figcaption><b>La vida de un recurso reservable.</b> Cinco estados como cajas, unidos por flechas con el evento que provoca cada cambio. De «libre» a «reservado», cuando se vende; de «reservado» a «asignado», cuando el técnico confirma la instalación; de «reservado» de vuelta a «libre», cuando la venta se cancela o la reserva vence. De «asignado» a «en cuarentena», con la baja del servicio, y de «en cuarentena» a «libre», cuando pasa el plazo. Abajo, aparte, «bloqueado», al que se llega desde cualquier estado por daño u obra. Las flechas que devuelven recursos están en verde: son las que más se olvidan.</figcaption></figure><div class="prose"><h3>Liberar a tiempo</h3><p>Liberar parece lo más fácil de los tres pasos, y es el que más falla. Una venta puede caerse por muchas puertas: el cliente no contesta para agendar, el área de crédito la rechaza, se cancela por teléfono, el técnico encuentra que la casa está deshabitada. Cada una de esas puertas tiene que terminar en el mismo lugar: <b>una orden de liberación al inventario</b>. Si una sola puerta se olvida de hacerlo, el puerto queda reservado para nadie. La última sección del capítulo trata esos puertos.</p><p>En la industria, este trabajo tiene sus propios contratos. La API <b>TMF685</b> (<i>Resource Pool Management</i>, gestión de grupos de recursos) del TM Forum define cómo pedir una reserva sobre un grupo de recursos, como los puertos de una caja o un bloque de números, y cómo consultarla y cancelarla; la <b>TMF716</b> (<i>Resource Reservation</i>, reserva de recursos) la refina en versiones más nuevas, y la <b>TMF652</b> (<i>Resource Ordering</i>, órdenes de recursos) pide la asignación cuando el servicio se construye. Lo importante no es el número de cada una, sino que reservar, asignar y liberar son tres operaciones separadas, cada una con su pedido y su respuesta.</p></div></section>
+<section><h2>Reglas de asignación: el primer libre, el más cercano o el más balanceado</h2><div class="prose"><p>Cuando hay más de un recurso posible, alguien tiene que elegir. Las <b>reglas de asignación</b> (<i>assignment rules</i>) son esa decisión escrita, para que no dependa del vendedor ni del día. Hay tres familias, y casi todos los operadores las combinan.</p><p><b>El primer libre</b> (<i>first available</i>). Se toma el recurso libre con el número más bajo: el puerto 6 si del 1 al 5 están ocupados, el ONU-ID 5 si es el más bajo libre. Es simple, predecible y deja los recursos ordenados: los ocupados juntos al principio y los libres juntos al final. Su defecto es que no mira nada más.</p><p><b>El más cercano</b> (<i>nearest</i>). Entre varias cajas posibles, se elige la que queda más cerca de la casa por recorrido real. Ahorra cable, horas de técnico y pérdida de luz. En Las Acacias casi siempre hay una sola caja posible, la de la manzana, pero en un edificio con dos cajas por piso o en una calle entre dos barrios la regla decide.</p><p><b>El más balanceado</b> (<i>load balanced</i>). Entre varias opciones que sirven igual, se elige la que tiene más holgura: el puerto PON menos cargado, el splitter con más salidas libres, la tarjeta de la OLT con menos clientes. Reparte el tráfico y deja margen para crecer, a costa de que los recursos queden salpicados.</p></div><figure class="fig fig-comparacion" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:780px" role="img" aria-label="Comparación de tres reglas de asignación sobre el mismo caso: un edificio nuevo con tres cajas posibles. NAP-EDI-01 a 150 metros, con su puerto PON al 60 por ciento; NAP-EDI-02 a 40 metros, con su puerto al 72 por ciento; NAP-EDI-03 a 110 metros, con su puerto al 35 por ciento. La regla del primer libre elige la 01, la del más cercano la 02 y la del más balanceado la 03. Debajo de cada una, lo que gana y lo que arriesga">
+  
+  <rect x="10" y="12" width="300" height="372" rx="12" class="caja"/>
+  <text x="160" y="40" text-anchor="middle" class="t t-b">El primer libre</text>
+  <text x="160" y="60" text-anchor="middle" class="t t-m" style="font-size:12px">el número más bajo de la lista</text>
+  <rect x="22" y="84" width="48" height="140" rx="4" class="d-casa"/><text x="46" y="160" text-anchor="middle" class="t" style="font-size:12px">edif.</text>
+  <line x1="70" y1="104" x2="92" y2="104" class="ln"/><line x1="70" y1="154" x2="92" y2="154" class="ln"/><line x1="70" y1="204" x2="92" y2="204" class="ln"/>
+  <rect x="92" y="84" width="206" height="40" rx="6" class="c-tra" style="stroke-width:2.6"/>
+  <text x="102" y="100" class="t t-b t-mono" style="font-size:12px">NAP-EDI-01 · 150 m</text><text x="102" y="117" class="t" style="font-size:12px">PON al 60 %</text><text x="286" y="110" text-anchor="end" class="t t-b k-tra">✓</text>
+  <rect x="92" y="134" width="206" height="40" rx="6" class="caja"/>
+  <text x="102" y="150" class="t t-mono" style="font-size:12px">NAP-EDI-02 · 40 m</text><text x="102" y="167" class="t t-m" style="font-size:12px">PON al 72 %</text>
+  <rect x="92" y="184" width="206" height="40" rx="6" class="caja"/>
+  <text x="102" y="200" class="t t-mono" style="font-size:12px">NAP-EDI-03 · 110 m</text><text x="102" y="217" class="t t-m" style="font-size:12px">PON al 35 %</text>
+  <text x="24" y="262" class="t t-b k-enl" style="font-size:12px">Gana</text>
+  <text x="24" y="280" class="t" style="font-size:12px">simple y predecible; los recursos</text>
+  <text x="24" y="296" class="t" style="font-size:12px">quedan ordenados</text>
+  <text x="24" y="328" class="t t-b k-apl" style="font-size:12px">Arriesga</text>
+  <text x="24" y="346" class="t" style="font-size:12px">no mira distancia ni carga:</text>
+  <text x="24" y="362" class="t" style="font-size:12px">acometida larga</text>
+
+  
+  <rect x="330" y="12" width="300" height="372" rx="12" class="caja"/>
+  <text x="480" y="40" text-anchor="middle" class="t t-b">El más cercano</text>
+  <text x="480" y="60" text-anchor="middle" class="t t-m" style="font-size:12px">la menor distancia por recorrido real</text>
+  <rect x="342" y="84" width="48" height="140" rx="4" class="d-casa"/><text x="366" y="160" text-anchor="middle" class="t" style="font-size:12px">edif.</text>
+  <line x1="390" y1="104" x2="412" y2="104" class="ln"/><line x1="390" y1="154" x2="412" y2="154" class="ln"/><line x1="390" y1="204" x2="412" y2="204" class="ln"/>
+  <rect x="412" y="84" width="206" height="40" rx="6" class="caja"/>
+  <text x="422" y="100" class="t t-mono" style="font-size:12px">NAP-EDI-01 · 150 m</text><text x="422" y="117" class="t t-m" style="font-size:12px">PON al 60 %</text>
+  <rect x="412" y="134" width="206" height="40" rx="6" class="c-tra" style="stroke-width:2.6"/>
+  <text x="422" y="150" class="t t-b t-mono" style="font-size:12px">NAP-EDI-02 · 40 m</text><text x="422" y="167" class="t" style="font-size:12px">PON al 72 %</text><text x="606" y="160" text-anchor="end" class="t t-b k-tra">✓</text>
+  <rect x="412" y="184" width="206" height="40" rx="6" class="caja"/>
+  <text x="422" y="200" class="t t-mono" style="font-size:12px">NAP-EDI-03 · 110 m</text><text x="422" y="217" class="t t-m" style="font-size:12px">PON al 35 %</text>
+  <text x="344" y="262" class="t t-b k-enl" style="font-size:12px">Gana</text>
+  <text x="344" y="280" class="t" style="font-size:12px">menos cable, menos horas de</text>
+  <text x="344" y="296" class="t" style="font-size:12px">técnico y menos pérdida de luz</text>
+  <text x="344" y="328" class="t t-b k-apl" style="font-size:12px">Arriesga</text>
+  <text x="344" y="346" class="t" style="font-size:12px">carga más un puerto que ya</text>
+  <text x="344" y="362" class="t" style="font-size:12px">va lleno</text>
+
+  
+  <rect x="650" y="12" width="300" height="372" rx="12" class="caja"/>
+  <text x="800" y="40" text-anchor="middle" class="t t-b">El más balanceado</text>
+  <text x="800" y="60" text-anchor="middle" class="t t-m" style="font-size:12px">el puerto PON con más holgura</text>
+  <rect x="662" y="84" width="48" height="140" rx="4" class="d-casa"/><text x="686" y="160" text-anchor="middle" class="t" style="font-size:12px">edif.</text>
+  <line x1="710" y1="104" x2="732" y2="104" class="ln"/><line x1="710" y1="154" x2="732" y2="154" class="ln"/><line x1="710" y1="204" x2="732" y2="204" class="ln"/>
+  <rect x="732" y="84" width="206" height="40" rx="6" class="caja"/>
+  <text x="742" y="100" class="t t-mono" style="font-size:12px">NAP-EDI-01 · 150 m</text><text x="742" y="117" class="t t-m" style="font-size:12px">PON al 60 %</text>
+  <rect x="732" y="134" width="206" height="40" rx="6" class="caja"/>
+  <text x="742" y="150" class="t t-mono" style="font-size:12px">NAP-EDI-02 · 40 m</text><text x="742" y="167" class="t t-m" style="font-size:12px">PON al 72 %</text>
+  <rect x="732" y="184" width="206" height="40" rx="6" class="c-tra" style="stroke-width:2.6"/>
+  <text x="742" y="200" class="t t-b t-mono" style="font-size:12px">NAP-EDI-03 · 110 m</text><text x="742" y="217" class="t" style="font-size:12px">PON al 35 %</text><text x="926" y="210" text-anchor="end" class="t t-b k-tra">✓</text>
+  <text x="664" y="262" class="t t-b k-enl" style="font-size:12px">Gana</text>
+  <text x="664" y="280" class="t" style="font-size:12px">reparte el tráfico y deja margen</text>
+  <text x="664" y="296" class="t" style="font-size:12px">para vender planes grandes</text>
+  <text x="664" y="328" class="t t-b k-apl" style="font-size:12px">Arriesga</text>
+  <text x="664" y="346" class="t" style="font-size:12px">recursos salpicados y algo</text>
+  <text x="664" y="362" class="t" style="font-size:12px">más de cable</text>
+</svg></div><figcaption><b>Tres reglas, tres elecciones distintas.</b> Tres columnas con el mismo caso: un edificio nuevo al lado de Las Acacias con tres cajas posibles. La <code>NAP-EDI-01</code> está a 150 m y su puerto PON va al 60 %; la <code>NAP-EDI-02</code>, a 40 m y al 72 %; la <code>NAP-EDI-03</code>, a 110 m y al 35 %. La regla del primer libre elige la primera de la lista, la 01; la del más cercano, la 02; la del más balanceado, la 03. Debajo de cada columna, lo que gana y lo que arriesga: orden, cable o margen de tráfico.</figcaption></figure><div class="prose"><p>Los operadores suelen encadenarlas: primero filtran por distancia (solo cajas a menos de 250 metros), luego por capacidad (solo puertos PON con lugar y con holgura para el plan pedido), y al final, entre los que quedan, toman el primer libre. El orden de los filtros es una decisión del negocio, y vive en el OSS como una regla escrita, no en la cabeza de cada vendedor.</p><p>Las mismas tres familias valen para los recursos lógicos. Una dirección IP se toma del primer libre de un <b>pool</b> (grupo de direcciones) del <b>BNG</b> (<i>Broadband Network Gateway</i>, puerta de enlace de banda ancha), el equipo que conecta a cada cliente con Internet; un número de teléfono, del primer libre de un bloque que ya pasó la cuarentena; y entre dos pools, el más balanceado.</p></div></section>
+<section><h2>Dos vendedores y el mismo puerto: la concurrencia</h2><div class="prose"><p>Volvamos al martes por la noche. La web de Carmen y la tienda de Andrés hicieron lo mismo con dos segundos de diferencia: preguntaron cuál era el primer puerto libre de la <code>NAP-ACA-14</code> y recibieron la misma respuesta, el 6. Si cada uno hubiera escrito después, al terminar de llenar el contrato, «el puerto 6 es mío», el inventario habría guardado la última escritura y borrado la primera sin avisar. Las dos órdenes habrían salido con el puerto 6, y uno de los dos técnicos lo habría encontrado ocupado.</p><p>Ese problema tiene nombre: <b>condición de carrera</b> (<i>race condition</i>). Ocurre cuando dos procesos leen el mismo dato, deciden algo con lo que leyeron y escriben, y el resultado depende de quién llega primero. Cada proceso hizo bien su parte; el error está en el hueco entre leer y escribir. A la posibilidad de que varios procesos trabajen sobre los mismos datos al mismo tiempo se la llama <b>concurrencia</b> (<i>concurrency</i>).</p><p>El hueco se cierra de dos maneras, y las dos están en todos los sistemas de inventario serios:</p><ul><li><b>Bloqueo</b> (<i>lock</i>), también llamado bloqueo pesimista. Quien va a reservar «toma la llave» de la caja: mientras la tiene, nadie más puede reservar en ella. El segundo vendedor espera una fracción de segundo y, cuando le toca, lee la caja ya actualizada y recibe el puerto 7. Es seguro y simple; su costo es que en las cajas muy pedidas se forma una fila.</li><li><b>Escritura condicional</b> (<i>conditional update</i>), también llamada control optimista. No se bloquea nada; cada uno escribe «el puerto 6 es mío <b>solo si todavía está libre</b>». La base de datos hace la comprobación y la escritura en un solo movimiento que no se puede partir, una operación <b>atómica</b> (<i>atomic</i>). El primero gana; al segundo la base le contesta «no cambió nada», y el sistema vuelve a buscar y toma el 7.</li></ul></div><figure class="fig fig-flujo" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 700" style="min-width:780px" role="img" aria-label="Flujo de dos ventas que buscan el mismo puerto. Arriba, sin cuidado: la venta web de Carmen y la venta de Andrés en la tienda preguntan al inventario por el primer puerto libre, las dos reciben el 6, las dos escriben que el 6 es suyo y el inventario se queda con la última escritura sin avisar. Abajo, con escritura condicional: las mismas preguntas y respuestas; las dos escriben el 6 si sigue libre; Carmen recibe listo y Andrés recibe no cambió nada; Andrés pide el 7 si sigue libre y lo recibe">
+  <defs>
+    <marker id="o54-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="o54-fl-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+    <marker id="o54-fl-mal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+  </defs>
+
+  
+  <text x="12" y="28" class="t t-b k-apl">SIN CUIDADO</text>
+  <rect x="40" y="40" width="180" height="46" rx="9" class="d-sis"/><text x="130" y="60" text-anchor="middle" class="t t-b">Venta web</text><text x="130" y="77" text-anchor="middle" class="t t-m" style="font-size:12px">Carmen, OS-77120</text>
+  <rect x="390" y="40" width="180" height="46" rx="9" class="c-tra"/><text x="480" y="68" text-anchor="middle" class="t t-b">Inventario</text>
+  <rect x="740" y="40" width="180" height="46" rx="9" class="d-sis"/><text x="830" y="60" text-anchor="middle" class="t t-b">Venta en tienda</text><text x="830" y="77" text-anchor="middle" class="t t-m" style="font-size:12px">Andrés, OS-77121</text>
+  <g class="vida"><line x1="130" y1="86" x2="130" y2="240"/><line x1="480" y1="86" x2="480" y2="240"/><line x1="830" y1="86" x2="830" y2="240"/></g>
+
+  <line x1="130" y1="124" x2="476" y2="124" class="ln s-tra" style="stroke-width:2" marker-end="url(#o54-fl)"/>
+  <text x="140" y="116" class="t" style="font-size:12px">① ¿primer puerto libre?</text>
+  <line x1="830" y1="124" x2="484" y2="124" class="ln s-tra" style="stroke-width:2" marker-end="url(#o54-fl)"/>
+  <text x="820" y="116" text-anchor="end" class="t" style="font-size:12px">② ¿primer puerto libre?</text>
+
+  <line x1="480" y1="166" x2="134" y2="166" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o54-fl)"/>
+  <text x="140" y="158" class="t" style="font-size:12px">③ «el 6»</text>
+  <line x1="480" y1="166" x2="826" y2="166" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o54-fl)"/>
+  <text x="820" y="158" text-anchor="end" class="t" style="font-size:12px">④ «el 6»</text>
+
+  <line x1="130" y1="206" x2="476" y2="206" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#o54-fl-mal)"/>
+  <text x="140" y="198" class="t t-b" style="font-size:12px">⑤ «el 6 es mío»</text>
+  <line x1="830" y1="226" x2="484" y2="226" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#o54-fl-mal)"/>
+  <text x="820" y="218" text-anchor="end" class="t t-b" style="font-size:12px">⑥ «el 6 es mío»</text>
+
+  <rect x="40" y="250" width="880" height="34" rx="8" class="c-apl"/>
+  <text x="480" y="272" text-anchor="middle" class="t t-b" style="font-size:12px">Resultado: el inventario guarda la última escritura (Andrés). La reserva de Carmen desaparece sin ningún error.</text>
+
+  
+  <text x="12" y="328" class="t t-b k-enl">CON ESCRITURA CONDICIONAL</text>
+  <rect x="40" y="340" width="180" height="46" rx="9" class="d-sis"/><text x="130" y="360" text-anchor="middle" class="t t-b">Venta web</text><text x="130" y="377" text-anchor="middle" class="t t-m" style="font-size:12px">Carmen, OS-77120</text>
+  <rect x="390" y="340" width="180" height="46" rx="9" class="c-tra"/><text x="480" y="368" text-anchor="middle" class="t t-b">Inventario</text>
+  <rect x="740" y="340" width="180" height="46" rx="9" class="d-sis"/><text x="830" y="360" text-anchor="middle" class="t t-b">Venta en tienda</text><text x="830" y="377" text-anchor="middle" class="t t-m" style="font-size:12px">Andrés, OS-77121</text>
+  <g class="vida"><line x1="130" y1="386" x2="130" y2="630"/><line x1="480" y1="386" x2="480" y2="630"/><line x1="830" y1="386" x2="830" y2="630"/></g>
+
+  <line x1="130" y1="420" x2="476" y2="420" class="ln s-tra" style="stroke-width:2" marker-end="url(#o54-fl)"/>
+  <text x="140" y="412" class="t" style="font-size:12px">① ¿primer puerto libre?</text>
+  <line x1="830" y1="420" x2="484" y2="420" class="ln s-tra" style="stroke-width:2" marker-end="url(#o54-fl)"/>
+  <text x="820" y="412" text-anchor="end" class="t" style="font-size:12px">② ¿primer puerto libre?</text>
+
+  <line x1="480" y1="458" x2="134" y2="458" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o54-fl)"/>
+  <text x="140" y="450" class="t" style="font-size:12px">③ «el 6»</text>
+  <line x1="480" y1="458" x2="826" y2="458" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o54-fl)"/>
+  <text x="820" y="450" text-anchor="end" class="t" style="font-size:12px">④ «el 6»</text>
+
+  <line x1="130" y1="496" x2="476" y2="496" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o54-fl)"/>
+  <text x="140" y="488" class="t t-b" style="font-size:12px">⑤ «el 6, si sigue libre»</text>
+  <line x1="830" y1="506" x2="484" y2="506" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o54-fl)"/>
+  <text x="820" y="498" text-anchor="end" class="t t-b" style="font-size:12px">⑥ «el 6, si sigue libre»</text>
+
+  <line x1="480" y1="546" x2="134" y2="546" class="ln s-enl" style="stroke-width:2.4" marker-end="url(#o54-fl-ok)"/>
+  <text x="140" y="538" class="t t-b k-enl" style="font-size:12px">⑦ «listo: el 6 es tuyo»</text>
+  <line x1="480" y1="546" x2="826" y2="546" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#o54-fl-mal)"/>
+  <text x="820" y="538" text-anchor="end" class="t t-b k-apl" style="font-size:12px">⑧ «no cambió nada»</text>
+
+  <line x1="830" y1="584" x2="484" y2="584" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o54-fl)"/>
+  <text x="820" y="576" text-anchor="end" class="t t-b" style="font-size:12px">⑨ busca otra vez: «el 7, si sigue libre»</text>
+  <line x1="480" y1="618" x2="826" y2="618" class="ln s-enl" style="stroke-width:2.4" marker-end="url(#o54-fl-ok)"/>
+  <text x="820" y="610" text-anchor="end" class="t t-b k-enl" style="font-size:12px">⑩ «listo: el 7 es tuyo»</text>
+
+  <rect x="40" y="644" width="880" height="34" rx="8" class="c-enl"/>
+  <text x="480" y="666" text-anchor="middle" class="t t-b" style="font-size:12px">Resultado: Carmen queda con el 6 y Andrés con el 7. La comprobación y la escritura ocurren en un solo paso atómico.</text>
+</svg></div><figcaption><b>Dos ventas y el mismo puerto, con y sin cuidado.</b> Dos franjas, cada una con tres participantes: la venta web de Carmen, la venta de Andrés en la tienda y el inventario; el tiempo corre hacia abajo. Arriba, sin cuidado: ① y ② las dos ventas preguntan por el primer puerto libre, ③ y ④ las dos reciben «el 6», ⑤ y ⑥ las dos escriben «el 6 es mío» y el inventario se queda con la última escritura, sin avisar a nadie. Abajo, con escritura condicional: las mismas lecturas, pero cada venta escribe «el 6, si sigue libre» (⑤ y ⑥). La de Carmen llega primero y gana (⑦); Andrés recibe «no cambió nada» (⑧), busca otra vez (⑨) y se queda con el 7 (⑩). Al pie de cada franja, el resultado.</figcaption></figure><div class="prose"><p>Dos ventas sobre la misma caja en el mismo segundo parecen raras, pero el día en que abre la venta en un barrio nuevo, con todos los canales trabajando a la vez, pasan muchas veces. Y cada choque que el sistema no detecta se descubre en la calle, con un técnico y un cliente esperando.</p><p>Míralo pasar en cámara lenta, y fíjate en lo que cambia cuando la caja tiene un solo puerto libre.</p></div><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Dos ventas, un puerto</h3></div><p class="hint">Elige si el inventario reserva sin cuidado, con bloqueo o con escritura condicional, cuántos puertos libres quedan en la caja y cuántos milisegundos separan a las dos ventas. Aprieta «Vender» y mira, paso a paso, qué lee y qué escribe cada una y con qué puerto queda cada orden. Después simula mil pares de ventas y cuenta los choques.</p><style>
+[id="05-lab-2"] svg{min-width:560px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="05-lab-2"] .o5b-eje{stroke:var(--line);stroke-width:1}
+[id="05-lab-2"] .o5b-tx{fill:var(--muted);font-size:12px}
+[id="05-lab-2"] .o5b-nom{fill:var(--ink);font-size:13px;font-weight:700}
+[id="05-lab-2"] .o5b-lee{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+[id="05-lab-2"] .o5b-pen{fill:var(--paper);stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+[id="05-lab-2"] .o5b-esp{fill:var(--warm-soft);stroke:var(--warm);stroke-width:1}
+[id="05-lab-2"] .o5b-ok{fill:var(--good)}
+[id="05-lab-2"] .o5b-mal{fill:var(--warm)}
+[id="05-lab-2"] .o5b-ev{fill:var(--ink);font:600 12px var(--f-display);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+[id="05-lab-2"] .o5b-cand{stroke:var(--c-tra);stroke-width:2;stroke-dasharray:5 4}
+[id="05-lab-2"] .o5b-barras{display:grid;gap:6px;font:500 .86rem var(--f-display)}
+[id="05-lab-2"] .o5b-barras div{display:grid;grid-template-columns:minmax(120px,190px) 1fr 70px;gap:8px;align-items:center}
+[id="05-lab-2"] .o5b-barras i{display:block;height:12px;border-radius:6px;background:var(--accent);min-width:2px}
+[id="05-lab-2"] .o5b-barras i.mal{background:var(--warm)}
+[id="05-lab-2"] .o5b-barras b{font-family:var(--f-mono);text-align:right}
+</style>
+<div class="opciones">
+  <label>Cómo reserva el inventario
+    <select id="o5b-modo">
+      <option value="sin">Sin cuidado: lee, espera y escribe</option>
+      <option value="lock">Con bloqueo de la caja</option>
+      <option value="cond">Con escritura condicional</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Puertos libres en la caja <output id="o5b-lv">11</output><input type="range" id="o5b-l" min="1" max="11" step="1" value="11" aria-label="Puertos libres en la caja"></label>
+  <label class="ctl">Separación entre las dos ventas <output id="o5b-dv">120 ms</output><input type="range" id="o5b-d" min="0" max="800" step="20" value="120" aria-label="Milisegundos entre la primera y la segunda venta"></label>
+</div>
+<div class="btns"><button type="button" id="o5b-vender" class="primary">Vender</button><button type="button" id="o5b-mil">Simular mil pares de ventas</button></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o5b-svg" viewBox="0 0 640 230" role="img" aria-label="Línea de tiempo de las dos ventas: cuándo lee cada una, cuándo escribe, cuánto espera y con qué puerto queda"></svg></div>
+<div class="readout texto" id="o5b-out" aria-live="polite"></div>
+<div class="o5b-barras" id="o5b-bar" aria-live="polite"></div>
+<p class="hint">Cada venta tarda 300 ms entre leer el primer puerto libre y escribir su reserva. Los números son de ejemplo; en un sistema real el hueco dura menos, pero las ventas son miles.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Provoca una condición de carrera en tu computadora</h3></div><p>Vas a simular dos ventas al mismo tiempo sobre una caja de 16 puertos, con una base de datos pequeña que viene incluida en <b>Python</b>, el lenguaje de programación. Primero sin cuidado y después con una escritura condicional. Todo ocurre en un archivo de tu carpeta actual. Guarda el programa como <code>reservas.py</code>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import sqlite3, threading, time</span>
+<span class="ln"></span>
+<span class="ln">def preparar():</span>
+<span class="ln">    db = sqlite3.connect("caja.db")</span>
+<span class="ln">    db.execute("DROP TABLE IF EXISTS puerto")</span>
+<span class="ln">    db.execute("CREATE TABLE puerto (n INTEGER PRIMARY KEY, estado TEXT, orden TEXT)")</span>
+<span class="ln">    for n in range(1, 17):</span>
+<span class="ln">        db.execute("INSERT INTO puerto VALUES (?, ?, NULL)", (n, "ocupado" if n &lt;= 5 else "libre"))</span>
+<span class="ln">    db.commit(); db.close()</span>
+<span class="ln"></span>
+<span class="ln">def vender_sin_cuidado(orden):</span>
+<span class="ln">    db = sqlite3.connect("caja.db", timeout=5)</span>
+<span class="ln">    n = db.execute("SELECT MIN(n) FROM puerto WHERE estado = 'libre'").fetchone()[0]</span>
+<span class="ln">    time.sleep(0.2)  # el vendedor tarda en confirmar</span>
+<span class="ln">    db.execute("UPDATE puerto SET estado = 'reservado', orden = ? WHERE n = ?", (orden, n))</span>
+<span class="ln">    db.commit(); db.close()</span>
+<span class="ln">    print(orden, "cree que tiene el puerto", n)</span>
+<span class="ln"></span>
+<span class="ln">def vender_con_cuidado(orden):</span>
+<span class="ln">    db = sqlite3.connect("caja.db", timeout=5)</span>
+<span class="ln">    while True:</span>
+<span class="ln">        n = db.execute("SELECT MIN(n) FROM puerto WHERE estado = 'libre'").fetchone()[0]</span>
+<span class="ln">        time.sleep(0.2)</span>
+<span class="ln">        cambio = db.execute("UPDATE puerto SET estado = 'reservado', orden = ? WHERE n = ? AND estado = 'libre'", (orden, n))</span>
+<span class="ln">        db.commit()</span>
+<span class="ln">        if cambio.rowcount == 1:</span>
+<span class="ln">            print(orden, "se queda con el puerto", n); break</span>
+<span class="ln">        print(orden, ": el puerto", n, "ya no estaba libre, prueba otra vez")</span>
+<span class="ln">    db.close()</span>
+<span class="ln"></span>
+<span class="ln">for vender in (vender_sin_cuidado, vender_con_cuidado):</span>
+<span class="ln">    preparar()</span>
+<span class="ln">    print("==", vender.__name__)</span>
+<span class="ln">    hilos = [threading.Thread(target=vender, args=(o,)) for o in ("OS-77120", "OS-77121")]</span>
+<span class="ln">    for h in hilos: h.start()</span>
+<span class="ln">    for h in hilos: h.join()</span>
+<span class="ln">    db = sqlite3.connect("caja.db")</span>
+<span class="ln">    print("En la base:", db.execute("SELECT n, orden FROM puerto WHERE estado = 'reservado'").fetchall())</span>
+<span class="ln">    db.close()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 39 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python reservas.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Remove-Item caja.db</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 reservas.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>rm caja.db</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira la primera parte de la salida: las dos órdenes dicen tener el puerto 6. Lee la línea «En la base»: ¿cuál de las dos quedó registrada?</span></li><li><span>Mira la segunda parte: una orden gana el 6 y la otra recibe el aviso de que ya no estaba libre, vuelve a buscar y se queda con el 7.</span></li><li><span>Compara las dos funciones: la única diferencia está en la condición <code>AND estado = 'libre'</code> y en mirar <code>rowcount</code>, cuántas filas cambió la escritura.</span></li></ol><p><b>Qué observar:</b> sin cuidado, las dos ventas creen haber reservado, pero la base solo guarda la última escritura: la reserva de <code>OS-77120</code> desapareció sin un error. Ese es el peligro de la condición de carrera: no avisa. Con la escritura condicional, la base hace la comprobación y el cambio en un solo paso, y la segunda venta se entera a tiempo. El retraso de 0,2 segundos exagera el hueco para que lo veas siempre; en un sistema real dura milisegundos y el choque aparece solo de vez en cuando, que es lo que lo hace difícil de encontrar.</p></div></section>
+<section><h2>Reservas vencidas y puertos fantasma</h2><div class="prose"><p>Una reserva sin fecha de vencimiento es una promesa que nadie va a cobrar. Por eso toda reserva nace con un <b>plazo</b> (<i>expiry</i>): Fibra Ejemplo usa 15 días, que alcanzan para agendar e instalar casi todas las ventas. Cuando el plazo se cumple y la instalación no llegó, la reserva <b>vence</b> y el recurso vuelve a estar libre.</p><p>Elegir el plazo es un equilibrio entre dos errores:</p><ul><li><b>Plazo corto</b>: los puertos vuelven pronto a la venta, pero una instalación que se atrasó por lluvia, por un permiso del condominio o porque el cliente cambió la cita puede encontrarse con que su puerto ya se lo dieron a otro.</li><li><b>Plazo largo</b>: las ventas lentas están protegidas, pero cada venta que se cayó sin aviso deja un puerto guardado durante semanas, y en una caja de 16 puertos tres reservas muertas son casi un 20 % de la capacidad.</li></ul><p>La salida habitual es un plazo razonable con <b>renovación</b> (<i>renewal</i>) automática mientras la orden esté viva: si la instalación tiene cita, la reserva se extiende hasta la cita. Así vence solo lo que de verdad quedó abandonado.</p><h3>Puertos fantasma</h3><p>Lo peor no es la reserva vencida, que el sistema libera sola. Lo peor es el <b>puerto fantasma</b> (<i>ghost port</i>): un recurso que el inventario muestra en un estado y la calle en otro. Hay dos tipos, y son espejo uno del otro:</p><ul><li><b>Ocupado en el sistema, libre en la calle.</b> Una reserva sin vencimiento de una venta caída, una baja que nunca liberó el puerto, un cambio de puerto del técnico que no volvió al sistema. El efecto es comercial: la factibilidad dice «caja llena» y se pierde una venta donde había lugar.</li><li><b>Libre en el sistema, ocupado en la calle.</b> Una instalación que se hizo sin registrar, o un técnico que conectó en el puerto 7 y dejó anotado el 6. El efecto es operativo: el sistema reserva un puerto que ya tiene una acometida, y el técnico siguiente llega a una caja donde su puerto está usado.</li></ul><p>Los dos se combaten con lo mismo: cerrar cada camino que puede dejar un recurso mal contado, y <b>auditar</b> (<i>audit</i>) cada cierto tiempo lo que dice el inventario contra lo que dice la red. La OLT sabe qué ONT tiene conectadas en cada puerto PON y con qué número de serie; si el inventario dice otra cosa, uno de los dos miente. Esa conciliación es tema del capítulo 3, y la fuerza de campo, que es la que ve la caja con sus propios ojos, la del capítulo 9.</p></div><div class="lab" id="05-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Reservas que vencen</h3></div><p class="hint">Mueve el plazo de las reservas, el porcentaje de ventas que se caen sin aviso y cuánto tarda en promedio una instalación. Enciende o apaga la liberación automática al vencer y la renovación con cita. Mira, a lo largo de 90 días, cuántos puertos quedan bloqueados sin cliente, cuántas ventas se pierden por «caja llena» y cuántas instalaciones llegan tarde a su propio puerto.</p><style>
+[id="05-lab-3"] svg{min-width:540px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="05-lab-3"] .o5c-eje{stroke:var(--line);stroke-width:1}
+[id="05-lab-3"] .o5c-tx{fill:var(--muted);font-size:12px}
+[id="05-lab-3"] .o5c-uso{fill:var(--d-oper)}
+[id="05-lab-3"] .o5c-res{fill:var(--c-tra)}
+[id="05-lab-3"] .o5c-fan{fill:var(--warm)}
+[id="05-lab-3"] .o5c-tope{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4}
+[id="05-lab-3"] .o5c-sw{display:flex;flex-wrap:wrap;gap:14px;font:500 .88rem var(--f-display)}
+[id="05-lab-3"] .o5c-sw input{accent-color:var(--accent)}
+</style>
+<div class="ctls">
+  <label class="ctl">Plazo de la reserva <output id="o5c-pv">15 días</output><input type="range" id="o5c-p" min="3" max="60" step="1" value="15" aria-label="Plazo de la reserva en días"></label>
+  <label class="ctl">Ventas que se caen sin aviso <output id="o5c-cv">20 %</output><input type="range" id="o5c-c" min="0" max="40" step="5" value="20" aria-label="Porcentaje de ventas que se caen sin aviso"></label>
+  <label class="ctl">Días hasta instalar, en promedio <output id="o5c-iv">6</output><input type="range" id="o5c-i" min="2" max="25" step="1" value="6" aria-label="Días promedio entre la venta y la instalación"></label>
+  <label class="ctl">Ventas por día en la zona <output id="o5c-vv">0,6</output><input type="range" id="o5c-v" min="0.2" max="1.2" step="0.1" value="0.6" aria-label="Ventas por día en la zona"></label>
+</div>
+<div class="o5c-sw">
+  <label><input type="checkbox" id="o5c-auto" checked> Liberar automáticamente al vencer</label>
+  <label><input type="checkbox" id="o5c-ren" checked> Renovar la reserva si la orden tiene cita</label>
+  <button type="button" id="o5c-otra">Otra corrida</button>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o5c-svg" viewBox="0 0 620 250" role="img" aria-label="Gráfico de 90 días de los 64 puertos de las cuatro manzanas del puerto PON 0/5/3: en uso, reservados para ventas vivas y bloqueados sin cliente"></svg></div>
+<div class="legend"><span><i style="background:var(--d-oper)"></i>en uso</span><span><i style="background:var(--c-tra)"></i>reservado para una venta viva</span><span><i style="background:var(--warm)"></i>bloqueado sin cliente</span></div>
+<div class="readout texto" id="o5c-out" aria-live="polite"></div>
+<p class="hint">Modelo simplificado: los 64 puertos de las cajas de las manzanas 13 a 16, con 26 en uso el día 0. Cada corrida sortea las ventas de nuevo.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región revisó por qué sus vendedores rechazaban tantas ventas «por falta de puertos» en barrios donde la red se había construido con holgura. La auditoría encontró que una parte importante de los puertos ocupados del sistema no tenía ninguna ONT conectada en la OLT. Las causas eran tres: reservas sin vencimiento de ventas que nunca se instalaron, bajas que desactivaban el servicio pero no liberaban el puerto, y cambios de puerto hechos en la calle que nunca se registraron. La corrección tuvo dos partes: una limpieza única, caja por caja, cruzando el inventario con lo que veía cada OLT, y tres reglas permanentes: toda reserva con plazo, toda baja con su orden de liberación y todo cierre de instalación con el puerto confirmado por el técnico. Las ventas rechazadas en esos barrios bajaron en pocas semanas, sin tender un metro de fibra.</p></div></section>
+<section><h2>Cuándo ampliar: las tendencias de uso salen del NMS y la decisión de ampliar se registra aquí</h2><div class="prose"><p>Llega un día en que la respuesta correcta es «no hay lugar». La caja tiene sus 16 puertos en uso o el puerto PON está tan cargado que no se puede vender otro plan de 1.000 megas. Ese día la factibilidad dice la verdad, pero el negocio necesita saberlo <b>antes</b>, con tiempo para construir.</p><p>El trabajo se reparte entre dos sistemas:</p><ul><li><b>El NMS</b> (<i>Network Management System</i>, sistema de gestión de red) mide. Sabe cuánto tráfico pasa por cada puerto PON en la hora de más uso, cómo creció en los últimos meses y cuándo, al ritmo actual, cruzará un umbral. Las tendencias, los umbrales y los gráficos son tema del curso <a href="https://aaramirez.github.io/nms/temario.html" target="_blank" rel="noopener">NMS: la gestión de red</a>.</li><li><b>El OSS</b> cuenta y decide. Sabe cuántos puertos quedan libres en cada caja, cuántas reservas hay en curso y cuántas ventas se rechazaron por falta de lugar. Y es donde se <b>registra la decisión</b> de ampliar: un proyecto de ampliación con sus recursos nuevos en estado <b>planificado</b> (<i>planned</i>).</li></ul><p>Las reglas para disparar la decisión suelen ser simples y combinan las dos miradas. Por ejemplo: una caja con más del 80 % de sus puertos en uso o reservados, un puerto PON con más del 70 % de uso en la hora pico durante cuatro semanas, o más de cinco ventas rechazadas en una zona en un mes. Cada regla dispara una revisión; la ampliación misma (dividir un puerto PON en dos, agregar un splitter, poner una caja nueva) la diseña el área de ingeniería con las herramientas del curso GPON.</p><p>El estado «planificado» cambia la respuesta de la factibilidad. Una caja que todavía no existe pero tiene fecha de construcción permite responder <b>alternativa</b> en lugar de <b>no calificado</b>: «se puede, a partir del 15 de marzo». El vendedor no pierde al cliente; le ofrece una fecha. Y si la obra se atrasa, el OSS sabe exactamente a qué pedidos avisar.</p></div><figure class="fig fig-flujo" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 500" style="min-width:780px" role="img" aria-label="Flujo de una ampliación entre cinco participantes: el NMS avisa al OSS que un puerto PON pasó el 70 por ciento de uso en la hora pico; el OSS suma puertos libres, reservas y ventas rechazadas y abre una revisión con ingeniería; ingeniería devuelve el diseño de la ampliación; el OSS registra los recursos nuevos como planificados, con fecha, y la factibilidad empieza a responder alternativa desde esa fecha; la cuadrilla de obra confirma lo construido y el OSS pasa los recursos a libres, con lo que ventas recibe calificado">
+  <defs>
+    <marker id="o55-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+    <marker id="o55-fl-nms" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+  </defs>
+  <rect x="15" y="14" width="150" height="50" rx="9" class="c-enl"/><text x="90" y="44" text-anchor="middle" class="t t-b">NMS</text>
+  <rect x="205" y="14" width="150" height="50" rx="9" class="c-tra"/><text x="280" y="36" text-anchor="middle" class="t t-b">OSS</text><text x="280" y="54" text-anchor="middle" class="t t-m" style="font-size:12px">inventario y factibilidad</text>
+  <rect x="395" y="14" width="150" height="50" rx="9" class="caja"/><text x="470" y="44" text-anchor="middle" class="t t-b">Ingeniería</text>
+  <rect x="585" y="14" width="150" height="50" rx="9" class="d-oper"/><text x="660" y="36" text-anchor="middle" class="t t-b">Cuadrilla</text><text x="660" y="54" text-anchor="middle" class="t t-m" style="font-size:12px">de obra</text>
+  <rect x="775" y="14" width="150" height="50" rx="9" class="d-sis"/><text x="850" y="44" text-anchor="middle" class="t t-b">Ventas</text>
+  <g class="vida"><line x1="90" y1="64" x2="90" y2="460"/><line x1="280" y1="64" x2="280" y2="460"/><line x1="470" y1="64" x2="470" y2="460"/><line x1="660" y1="64" x2="660" y2="460"/><line x1="850" y1="64" x2="850" y2="460"/></g>
+
+  <line x1="90" y1="112" x2="276" y2="112" class="ln s-enl" style="stroke-width:2.4" marker-end="url(#o55-fl-nms)"/>
+  <text x="98" y="104" class="t" style="font-size:12px">① uso pico &gt; 70 %</text>
+  <text x="98" y="130" class="t t-m" style="font-size:12px">cuatro semanas</text>
+
+  <rect x="290" y="140" width="170" height="44" rx="6" class="caja"/>
+  <text x="298" y="158" class="t t-m" style="font-size:12px">suma puertos libres,</text>
+  <text x="298" y="175" class="t t-m" style="font-size:12px">reservas y rechazos</text>
+
+  <line x1="280" y1="210" x2="466" y2="210" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o55-fl)"/>
+  <text x="290" y="202" class="t" style="font-size:12px">② abre una revisión</text>
+  <line x1="470" y1="250" x2="284" y2="250" class="ln s-tra ln-d" style="stroke-width:2" marker-end="url(#o55-fl)"/>
+  <text x="290" y="242" class="t" style="font-size:12px">③ diseño: dividir el puerto</text>
+
+  <rect x="290" y="264" width="170" height="44" rx="6" class="c-tra"/>
+  <text x="298" y="282" class="t t-b" style="font-size:12px">④ recursos nuevos</text>
+  <text x="298" y="299" class="t" style="font-size:12px">«planificados», con fecha</text>
+
+  <line x1="280" y1="336" x2="846" y2="336" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o55-fl)"/>
+  <text x="480" y="328" class="t" style="font-size:12px">⑤ factibilidad: «alternativa, desde el 15 de marzo»</text>
+
+  <line x1="660" y1="382" x2="284" y2="382" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o55-fl)"/>
+  <text x="290" y="374" class="t" style="font-size:12px">⑥ obra terminada: confirma lo construido</text>
+
+  <line x1="280" y1="428" x2="846" y2="428" class="ln s-tra" style="stroke-width:2.4" marker-end="url(#o55-fl)"/>
+  <text x="480" y="420" class="t t-b" style="font-size:12px">⑦ recursos «libres»: calificado, sin condición</text>
+
+  <text x="480" y="488" text-anchor="middle" class="t t-m" style="font-size:12px">El NMS mide y avisa; el OSS cuenta, registra la decisión y cambia lo que responde la factibilidad. La obra puede tardar semanas.</text>
+</svg></div><figcaption><b>De la tendencia a la caja nueva.</b> Cinco participantes: el NMS, el OSS (inventario y factibilidad), el área de ingeniería, la cuadrilla de obra y ventas; el tiempo corre hacia abajo. ① El NMS avisa que un puerto PON pasó el 70 % de uso en la hora pico durante cuatro semanas. ② El OSS suma sus datos: puertos libres, reservas y ventas rechazadas en la zona, y abre una revisión. ③ Ingeniería diseña la ampliación y ④ el OSS registra los recursos nuevos como «planificados», con fecha. ⑤ Desde ese momento, la factibilidad responde «alternativa, desde tal fecha». ⑥ Cuando la obra termina, la cuadrilla confirma lo construido y ⑦ el OSS pasa los recursos a «libres»: ventas ya puede ofrecerlos sin condición.</figcaption></figure><div class="ml"><b>En la práctica</b><p>Si trabajas en ventas o en atención, la frase que más vale es el <b>motivo</b> de una respuesta de factibilidad. «No hay cobertura» cierra la conversación; «la caja de su manzana está llena y hay una ampliación prevista para marzo» la mantiene abierta, y deja al cliente en una lista para avisarle. Si un vendedor ve que una casa «sin puertos» tiene vecinos que se dieron de baja hace meses, vale la pena reportarlo: puede ser un puerto fantasma. Y si trabajas en planificación, las ventas rechazadas por zona son un indicador tan importante como el tráfico: el NMS te dice dónde se llena la red, pero solo el OSS te dice dónde se está perdiendo dinero por no tener lugar.</p></div><div class="prose"><p>A Carmen le tocó el puerto 6 de la <code>NAP-ACA-14</code>, el ONU-ID 5 del puerto <code>0/5/3</code> y el número <code>(02) 555-0148</code>, todo reservado a nombre de su pedido por 15 días. Andrés, en la tienda, se quedó con el puerto 7 para su vecino, y ninguno de los dos supo que estuvieron a un segundo de chocar. Lo que te llevas de este capítulo: <b>reservar, asignar y liberar a tiempo; un puerto mal contado es una venta perdida o una instalación fallida.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre cobertura y factibilidad?</summary><p>La cobertura es el mapa general de las zonas donde hay red; la factibilidad es la respuesta para una dirección concreta y un servicio concreto: si hay una caja al alcance con un puerto libre y si la cadena hacia la central tiene lugar y capacidad.</p></details><details><summary>¿Cuáles son las tres respuestas posibles de una consulta de factibilidad y qué debe traer siempre cada una?</summary><p>Calificado (se puede tal como se pidió), alternativa (no lo pedido, pero sí otra cosa o con una obra) y no calificado (no se puede). Las tres traen el motivo.</p></details><details><summary>¿Por qué se reserva al vender y se asigna al instalar, en lugar de asignar de una vez?</summary><p>Porque entre la venta y la instalación pasan días: la venta se puede caer o el técnico puede usar otro puerto. La reserva compromete el recurso sin darlo por usado; la asignación lo da por usado cuando la calle lo confirma.</p></details><details><summary>Las VLAN 100 y 30 de Carmen, ¿se reservan para ella?</summary><p>No. Son compartidas por todos los clientes de Fibra Ejemplo: el servicio las usa sin quitárselas a nadie. Solo se reservan los recursos exclusivos, como el puerto de la caja, el ONU-ID o el número de teléfono.</p></details><details><summary>¿Qué es una condición de carrera y cómo la evita una escritura condicional?</summary><p>Dos procesos leen el mismo dato, deciden con lo que leyeron y escriben, y el resultado depende de quién llega primero. La escritura condicional dice «el puerto es mío solo si sigue libre» y la base comprueba y escribe en un solo paso atómico: el segundo recibe «no cambió nada» y busca otro.</p></details><details><summary>Nombra los dos tipos de puerto fantasma y su efecto.</summary><p>Ocupado en el sistema y libre en la calle, que hace perder ventas; y libre en el sistema y ocupado en la calle, que hace fallar instalaciones.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la geocodificación y por qué en muchos barrios de América Latina es difícil convertir una dirección en un punto del mapa?<small>Pista: busca «geocodificación direcciones informales» y «what3words» o «plus codes».</small></li><li>¿Qué es GeoJSON y cómo se guarda en ese formato un polígono de cobertura?<small>Pista: busca «GeoJSON Polygon <a href="https://www.rfc-editor.org/rfc/rfc7946" target="_blank" rel="noopener">RFC 7946</a>».</small></li><li>¿Qué es un interbloqueo (<i>deadlock</i>) entre dos procesos que se bloquean y cómo lo detecta una base de datos?<small>Pista: busca «deadlock detection database».</small></li><li>¿Qué significa que una base de datos ofrezca transacciones con aislamiento «serializable» y qué costo tiene?<small>Pista: busca «niveles de aislamiento de transacciones SQL».</small></li><li>¿Cómo reparte un puerto GPON su capacidad de subida entre las casas, y qué es la asignación dinámica de ancho de banda?<small>Pista: busca «GPON DBA T-CONT».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/36-oss.html" target="_blank" rel="noopener">OSS: del pedido al servicio funcionando, capítulo 36 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/telco/37-la-planta-en-el-mapa.html" target="_blank" rel="noopener">La planta en el mapa: GIS e inventario de red, capítulo 37 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF645_ServiceQualification" target="_blank" rel="noopener">TMF645 Service Qualification: especificación en GitHub (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF685_ResourcePool" target="_blank" rel="noopener">TMF685 Resource Pool Management: especificación en GitHub (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Optimistic_concurrency_control" target="_blank" rel="noopener">Optimistic concurrency control (Wikipedia, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const NS='http://www.w3.org/2000/svg';
+  // manzanas visibles: número, columna, fila, puerto PON
+  const MZ=[{n:11,c:0,r:0},{n:12,c:1,r:0},{n:13,c:2,r:0},{n:14,c:0,r:1},{n:15,c:1,r:1},{n:16,c:2,r:1}];
+  const PON={'0/5/2':{ont:31,pico:66},'0/5/3':{ont:26,pico:48}};
+  const ponDe=m=>m<=12?'0/5/2':'0/5/3';
+  // clientes por manzana (deterministas)
+  const CLI={11:[162,165,168,170,173,175],12:[178,180,181,186,189,191,192],13:[194,197,199,203,206],14:[210,212,215,221,223],15:[226,229,231,233,236,238],16:[242,244,246,249,251,254,256]};
+  // estado de los puertos de cada caja: usados = clientes; la 16 además con reservas viejas y puertos bloqueados
+  const EXTRA={16:{reservasViejas:6,bloqueados:3}};
+  const W=200,H=110,X0=20,Y0=40,GX=16,GY=46;
+  const svg=$('#o5a-svg');
+  let sel='214';
+  function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+  function casaG(id,x,y,cls,txt){
+    const g=el('g',{class:'o5a-c '+cls,tabindex:'0',role:'button','aria-label':txt,'data-id':id});
+    el('rect',{x,y,width:21,height:30,rx:3},g);
+    const t=el('text',{x:x+10.5,y:y+19,'text-anchor':'middle'},g);t.textContent=String(id).replace('R','');
+    g.addEventListener('click',()=>elegir(String(id)));
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();elegir(String(id));}});
+  }
+  function dibujar(){
+    svg.innerHTML='';
+    const ti=el('text',{x:20,y:24,class:'o5a-pon'});ti.textContent='Puerto PON 0/5/2 (manzanas 9 a 12) · puerto PON 0/5/3 (manzanas 13 a 16), OLT-NORTE-1';
+    MZ.forEach(m=>{
+      const x=X0+m.c*(W+GX),y=Y0+m.r*(H+GY);
+      el('rect',{x,y,width:W,height:H,rx:8,class:'o5a-mz'});
+      const t=el('text',{x:x+8,y:y+16,class:'o5a-mzt'});t.textContent='Manzana '+m.n+' · PON '+ponDe(m.n);
+      const base=(m.n-1)*16;
+      for(let i=0;i<16;i++){
+        const id=base+i+1,cx=x+8+(i%8)*23.5,cy=y+26+Math.floor(i/8)*40;
+        const cli=CLI[m.n].includes(id);
+        casaG(id,cx,cy,(cli?'cli':'')+(String(id)===sel?' sel':''),'Casa '+id+(cli?', ya es cliente':''));
+      }
+      el('rect',{x:x+W-62,y:y+H-4,width:58,height:16,rx:3,class:'o5a-nap'});
+      const nt=el('text',{x:x+W-33,y:y+H+8,'text-anchor':'middle',class:'o5a-napt'});nt.textContent='NAP-'+m.n;
+    });
+    const yr=Y0+2*(H+GY)+10;
+    const c=el('text',{x:20,y:yr,class:'o5a-calle'});c.textContent='Calle Los Robles, al lado del barrio: sin red construida (las casas 6 a 8 tienen obra planificada)';
+    for(let i=1;i<=10;i++)casaG('R'+i,20+(i-1)*30,yr+8,'fuera'+(('R'+i)===sel?' sel':''),'Calle Los Robles '+i+', fuera de la zona servida');
+  }
+  function puertos(m){
+    const usados=CLI[m].length, ex=EXTRA[m]||{reservasViejas:0,bloqueados:0};
+    return {usados,res:ex.reservasViejas,bloq:ex.bloqueados,libres:16-usados-ex.reservasViejas-ex.bloqueados};
+  }
+  function evaluar(id,plan){
+    const P=[];let res,mot;
+    const ok=t=>P.push(['ok','✓',t]),no=t=>P.push(['no','✗',t]),na=t=>P.push(['na','·',t]);
+    if(id[0]==='R'){
+      const n=+id.slice(1);
+      ok('Dirección normalizada: «Calle Los Robles '+n+'», código único en el catálogo.');
+      if(n>=6&&n<=8){
+        no('Zona servida: todavía no; hay una caja nueva planificada para el 15 de marzo.');
+        na('Caja, splitter y puerto PON: se revisan contra los recursos planificados.');
+        res='a';mot='Alternativa: se puede a partir del 15 de marzo, cuando termine la obra de la caja nueva. El vendedor puede tomar el pedido con esa fecha.';
+      }else{
+        no('Zona servida: no. No hay red ni obra planificada en esta calle.');
+        na('Caja, splitter y puerto PON: no se revisan.');
+        res='u';mot='No calificado: fuera de la zona servida, sin obra prevista. Motivo útil para planificación: un pedido más en la calle Los Robles.';
+      }
+      return {P,res,mot};
+    }
+    const c=+id,m=Math.ceil(c/16),pon=ponDe(m),p=PON[pon],pt=puertos(m);
+    ok('Dirección normalizada: «Las Acacias, manzana '+m+', casa '+c+'».');
+    ok('Zona servida: sí, es un hogar pasado.');
+    if(CLI[m].includes(c)){
+      na('Esta casa ya tiene un servicio activo: no es un alta.');
+      res='a';mot='Alternativa: ya es cliente. Lo que corresponde es un cambio de plan sobre su servicio actual (capítulo 11), no un alta nueva.';
+      return {P,res,mot};
+    }
+    if(pt.libres<=0){
+      no('Caja NAP-ACA-'+m+' a menos de 250 m, pero sin puertos libres: '+pt.usados+' en uso, '+pt.res+' reservados hace más de 30 días sin instalar y '+pt.bloq+' bloqueados por obra.');
+      na('Splitter y puerto PON: no se revisan.');
+      res='u';mot='No calificado: caja NAP-ACA-'+m+' sin puertos libres. Ojo: hay '+pt.res+' reservas viejas para '+pt.usados+' clientes en una manzana de 16 casas. Parecen puertos fantasma: vale la pena pedir una auditoría antes de rechazar la venta.';
+      return {P,res,mot};
+    }
+    ok('Caja NAP-ACA-'+m+' a menos de 250 m: '+pt.usados+' puertos en uso, '+pt.libres+' libres. El primer libre es el '+(pt.usados+1)+'.');
+    ok('Salida del splitter de ARM-ACA-01 para esta caja: sana, sin obra.');
+    ok('Lugar en el puerto PON '+pon+': '+p.ont+' de 64 casas.');
+    if(plan==='1000'&&p.pico>=60){
+      no('Capacidad para 1.000 megas: el puerto va al '+p.pico+' % en la hora pico (la regla pide menos del 60 %).');
+      res='a';mot='Alternativa: 1.000 megas no, porque el puerto PON '+pon+' va cargado; 500 megas sí, ahora mismo. Cuando se divida el puerto, se podrá subir.';
+    }else{
+      ok('Capacidad para '+(plan==='1000'?'1.000':plan)+' megas: el puerto va al '+p.pico+' % en la hora pico.');
+      res='q';mot='Calificado: se puede, tal como se pidió. Si la venta se concreta, el OSS vuelve a mirar y reserva el puerto '+(pt.usados+1)+' de la NAP-ACA-'+m+(c===214?' (el puerto 6 de Carmen)':'')+'. Ojo: esta respuesta no aparta nada.';
+    }
+    return {P,res,mot};
+  }
+  function elegir(id){sel=id;const s=$('#o5a-casa');if([...s.options].some(o=>o.value===id))s.value=id;calc();}
+  function calc(){
+    dibujar();
+    const plan=$('#o5a-plan').value,r=evaluar(sel,plan);
+    const nom={q:'calificado · qualified',a:'alternativa · alternate',u:'no calificado · unqualified'}[r.res];
+    $('#o5a-out').innerHTML='<span><b>'+(sel[0]==='R'?'Calle Los Robles '+sel.slice(1):'Casa '+sel)+'</b>, plan de '+(plan==='1000'?'1.000':plan)+' megas</span><ol class="o5a-pasos">'+
+      r.P.map(x=>'<li class="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></li>').join('')+'</ol>'+
+      '<span><span class="o5a-res '+r.res+'">'+nom+'</span></span><span>'+r.mot+'</span>';
+  }
+  $('#o5a-casa').addEventListener('change',e=>elegir(e.target.value));
+  $('#o5a-plan').addEventListener('change',calc);
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const T=300, ini=6; // primer puerto libre: el 6
+  const nom={sin:'sin cuidado',lock:'con bloqueo',cond:'con escritura condicional'};
+  function simular(modo,libres,d){
+    const ult=ini+libres-1, ev=[]; // eventos por venta
+    const A={n:'Carmen · OS-77120',seg:[],fin:null}, B={n:'Andrés · OS-77121',seg:[],fin:null};
+    let r={};
+    if(modo==='sin'){
+      const pA=ini, pB=d<T?ini:(libres>=2?ini+1:null);
+      A.seg.push(['lee',0,T,'lee: «el '+pA+'»']); A.fin=[T,'escribe el '+pA];
+      if(pB===null){B.seg.push(['lee',d,d+20,'lee: sin libres']);B.fin=[d+20,'sin puerto','mal'];r={a:pA,b:null,perdida:false};}
+      else{B.seg.push(['lee',d,d+T,'lee: «el '+pB+'»']);B.fin=[d+T,'escribe el '+pB];
+        const choque=pA===pB; r={a:choque?null:pA,b:pB,perdida:choque,cree:pA};
+        if(choque)A.fin[2]='mal';}
+    }else if(modo==='lock'){
+      A.seg.push(['lee',0,T,'llave · lee el 6']); A.fin=[T,'escribe el 6'];
+      const t0=d<T+10?T+10:d;
+      if(t0>d)B.seg.push(['esp',d,t0,'espera la llave']);
+      if(libres>=2){B.seg.push(['lee',t0,t0+T,'llave · lee el 7']);B.fin=[t0+T,'escribe el 7'];r={a:6,b:7};}
+      else{B.seg.push(['lee',t0,t0+20,'sin libres']);B.fin=[t0+20,'sin puerto: avisa','mal'];r={a:6,b:null};}
+      r.espera=t0-d;
+    }else{
+      A.seg.push(['lee',0,T,'lee: «el 6»']); A.fin=[T,'6 si sigue libre ✓'];
+      if(d<T){
+        B.seg.push(['lee',d,d+T,'lee: «el 6»']);
+        B.seg.push(['esp',d+T,d+T+20,'']);
+        if(libres>=2){B.seg.push(['lee',d+T+20,d+2*T+20,'falló · lee: «el 7»']);B.fin=[d+2*T+20,'7 si sigue libre ✓'];r={a:6,b:7,reint:true};}
+        else{B.seg.push(['lee',d+T+20,d+T+40,'falló · sin libres']);B.fin=[d+T+40,'sin puerto: avisa','mal'];r={a:6,b:null,reint:true};}
+      }else{
+        if(libres>=2){B.seg.push(['lee',d,d+T,'lee: «el 7»']);B.fin=[d+T,'7 si sigue libre ✓'];r={a:6,b:7};}
+        else{B.seg.push(['lee',d,d+20,'sin libres']);B.fin=[d+20,'sin puerto: avisa','mal'];r={a:6,b:null};}
+      }
+    }
+    return {A,B,r};
+  }
+  function dibujar(s,d){
+    const X=t=>130+t/1500*450;
+    let h='<line x1="130" y1="196" x2="590" y2="196" class="o5b-eje"/>';
+    for(let t=0;t<=1500;t+=300)h+='<line x1="'+X(t)+'" y1="40" x2="'+X(t)+'" y2="196" class="o5b-eje" style="stroke-dasharray:2 4"/><text x="'+X(t)+'" y="214" text-anchor="middle" class="o5b-tx">'+t+' ms</text>';
+    [[s.A,70],[s.B,150]].forEach(([v,y],k)=>{
+      h+='<text x="10" y="'+(y+5)+'" class="o5b-nom">'+v.n.split(' · ')[0]+'</text><text x="10" y="'+(y+22)+'" class="o5b-tx">'+v.n.split(' · ')[1]+'</text>';
+      v.seg.forEach(g=>{const w=Math.max(4,X(g[2])-X(g[1]));
+        h+='<rect x="'+X(g[1])+'" y="'+(y-12)+'" width="'+w+'" height="24" rx="5" class="'+(g[0]==='esp'?'o5b-esp':'o5b-lee')+'"/>';
+        if(g[3])h+='<text x="'+(X(g[1])+4)+'" y="'+(y-18)+'" class="o5b-ev">'+g[3]+'</text>';});
+      if(v.fin){const x=X(v.fin[0]);h+='<circle cx="'+x+'" cy="'+y+'" r="7" class="'+(v.fin[2]==='mal'?'o5b-mal':'o5b-ok')+'"/><text x="'+(x+10)+'" y="'+(y+22)+'" class="o5b-ev">'+v.fin[1]+'</text>';}
+    });
+    h+='<text x="10" y="24" class="o5b-tx">Rectángulo azul: lee y decide · naranja: espera o reintenta · punto: escribe (rojo si sale mal)</text>';
+    $('#o5b-svg').innerHTML=h;
+  }
+  function vender(){
+    const modo=$('#o5b-modo').value,l=+$('#o5b-l').value,d=+$('#o5b-d').value;
+    $('#o5b-lv').textContent=l;$('#o5b-dv').textContent=d+' ms';
+    const s=simular(modo,l,d);dibujar(s,d);
+    const r=s.r;let t;
+    if(modo==='sin'&&r.perdida)t='<span class="warn">Choque silencioso: las dos ventas creen tener el puerto 6.</span><span>La base guardó la última escritura, la de Andrés. La orden de Carmen sigue diciendo «puerto 6», pero el inventario ya no la tiene: el día de la instalación, uno de los dos técnicos encontrará el puerto ocupado. Nadie recibió un error.</span>';
+    else if(modo==='sin'&&r.b===null)t='<span class="big">Carmen: puerto 6 · Andrés: sin puerto</span><span>Esta vez no chocaron porque Andrés leyó después de que Carmen escribiera. Fue suerte: acerca las dos ventas a menos de 300 ms y mira qué pasa.</span>';
+    else if(modo==='sin')t='<span class="big">Carmen: puerto 6 · Andrés: puerto 7</span><span>No chocaron porque Andrés leyó cuando la reserva de Carmen ya estaba escrita. Sin cuidado, el resultado depende de la suerte: baja la separación a menos de 300 ms.</span>';
+    else if(r.b===null)t='<span class="big">Carmen: puerto 6 · Andrés: sin puerto, con aviso</span><span>Era el último puerto. '+(modo==='lock'?'Andrés esperó la llave '+r.espera+' ms':'La escritura condicional de Andrés no cambió nada')+' y recibió la verdad a tiempo: la caja se llenó. Puede ofrecerle al vecino una fecha de ampliación en lugar de una instalación que iba a fallar.</span>';
+    else t='<span class="big">Carmen: puerto 6 · Andrés: puerto 7</span><span>'+(modo==='lock'?(r.espera>0?'Andrés esperó '+r.espera+' ms a que Carmen soltara la llave de la caja y leyó la caja ya actualizada.':'Andrés llegó cuando la llave ya estaba libre: no esperó.'):(r.reint?'Andrés llegó tarde al 6: la base le contestó «no cambió nada», volvió a buscar y se quedó con el 7.':'Andrés leyó cuando el 6 ya estaba reservado y tomó el 7 directamente.'))+' Ninguna reserva se perdió.</span>';
+    $('#o5b-out').innerHTML='<span>Modo: '+nom[modo]+', '+l+' puerto'+(l>1?'s':'')+' libre'+(l>1?'s':'')+', '+d+' ms de separación.</span>'+t;
+  }
+  function mil(){
+    const l=+$('#o5b-l').value;let h='';
+    const res={};
+    ['sin','lock','cond'].forEach(m=>{let mal=0,esp=0,rein=0,sin=0;
+      for(let i=0;i<1000;i++){const d=Math.floor(Math.random()*3000);const s=simular(m,l,d).r;
+        if(s.perdida)mal++; if(s.espera>0)esp++; if(s.reint)rein++; if(s.b===null&&!s.perdida)sin++;}
+      res[m]={mal,esp,rein,sin};});
+    const fila=(t,v,cls)=>'<div><span>'+t+'</span><i class="'+(cls||'')+'" style="width:'+(v/10)+'%"></i><b>'+v+'</b></div>';
+    h+='<span style="font-weight:700">Mil pares de ventas con una separación al azar de 0 a 3 segundos ('+l+' libre'+(l>1?'s':'')+'):</span>';
+    h+=fila('Sin cuidado: reservas perdidas sin aviso',res.sin.mal,'mal');
+    h+=fila('Con bloqueo: esperas de la segunda venta',res.lock.esp);
+    h+=fila('Condicional: reintentos',res.cond.rein);
+    h+=fila('Condicional: reservas perdidas',0,'mal');
+    $('#o5b-bar').innerHTML=h;
+  }
+  ['#o5b-modo','#o5b-l','#o5b-d'].forEach(s=>$(s).addEventListener('input',vender));
+  $('#o5b-vender').addEventListener('click',vender);
+  $('#o5b-mil').addEventListener('click',mil);
+  vender();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const N=64, U0=26, D=90;
+  let semilla=7;
+  function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function correr(){
+    const plazo=+$('#o5c-p').value,caida=+$('#o5c-c').value/100,inst=+$('#o5c-i').value,v=+$('#o5c-v').value;
+    const auto=$('#o5c-auto').checked,ren=$('#o5c-ren').checked;
+    const R=rng(semilla);
+    let uso=U0; const res=[]; // {dia, viva, inst, vence}
+    let perdidas=0,tarde=0,vencidasVivas=0; const serie=[];
+    for(let d=0;d<D;d++){
+      // instalaciones del día
+      for(let k=res.length-1;k>=0;k--){const r=res[k];
+        if(r.viva&&r.inst===d){
+          if(r.vencida){ // su puerto se liberó antes: busca otro
+            tarde++; res.splice(k,1);
+            const libres=N-uso-res.length; if(libres>0)uso++;
+          } else {res.splice(k,1);uso++;}
+        }
+      }
+      // vencimientos
+      for(let k=res.length-1;k>=0;k--){const r=res[k];
+        if(!r.vencida&&d-r.dia>=plazo&&auto){
+          if(r.viva&&ren){continue;}
+          if(r.viva){r.vencida=true;vencidasVivas++;res.splice(k,1);r.enEspera=true;espera.push(r);}
+          else res.splice(k,1);
+        }
+      }
+      // ventas nuevas
+      let n=-1,p=1; const L=Math.exp(-v); do{n++;p*=R();}while(p>L); // Poisson
+      for(let j=0;j<n;j++){
+        if(N-uso-res.length<=0){perdidas++;continue;}
+        const viva=R()>=caida;
+        const t=Math.max(1,Math.round(-Math.log(1-R())*inst));
+        res.push({dia:d,viva,inst:d+t,vencida:false});
+      }
+      // las vivas que perdieron su reserva se instalan igual en su día
+      for(let k=espera.length-1;k>=0;k--){const r=espera[k];if(r.inst===d){tarde++;espera.splice(k,1);if(N-uso-res.length>0)uso++;}}
+      const vivas=res.filter(r=>r.viva).length;
+      serie.push([uso,vivas,res.length-vivas]);
+    }
+    return {serie,perdidas,tarde,vencidasVivas,plazo,auto};
+  }
+  let espera=[];
+  function calc(){
+    espera=[];
+    $('#o5c-pv').textContent=$('#o5c-p').value+' días';$('#o5c-cv').textContent=$('#o5c-c').value+' %';
+    $('#o5c-iv').textContent=$('#o5c-i').value;$('#o5c-vv').textContent=(+$('#o5c-v').value).toLocaleString('es',{minimumFractionDigits:1});
+    $('#o5c-ren').disabled=!$('#o5c-auto').checked;
+    const s=correr();
+    const X=d=>50+d/(D-1)*560, Y=n=>210-n/N*180, bw=560/D;
+    let h='<line x1="50" y1="210" x2="610" y2="210" class="o5c-eje"/>';
+    [0,16,32,48,64].forEach(n=>h+='<line x1="50" y1="'+Y(n)+'" x2="610" y2="'+Y(n)+'" class="o5c-eje" style="stroke-dasharray:2 4"/><text x="44" y="'+(Y(n)+4)+'" text-anchor="end" class="o5c-tx">'+n+'</text>');
+    s.serie.forEach((v,d)=>{const x=X(d)-bw/2;let y=210;
+      [[v[0],'o5c-uso'],[v[1],'o5c-res'],[v[2],'o5c-fan']].forEach(([n,c])=>{if(n>0){const hh=n/N*180;y-=hh;h+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw+0.4).toFixed(1)+'" height="'+hh.toFixed(1)+'" class="'+c+'"/>';}});});
+    h+='<line x1="50" y1="'+Y(N)+'" x2="610" y2="'+Y(N)+'" class="o5c-tope"/>';
+    [0,30,60,89].forEach(d=>h+='<text x="'+X(d)+'" y="228" text-anchor="'+(d===89?'end':d===0?'start':'middle')+'" class="o5c-tx">día '+(d+1)+'</text>');
+    h+='<text x="50" y="18" class="o5c-tx">puertos de las cajas de las manzanas 13 a 16 (tope: 64)</text>';
+    $('#o5c-svg').innerHTML=h;
+    const ult=s.serie[D-1], prom=Math.round(s.serie.reduce((a,v)=>a+v[2],0)/D*10)/10;
+    let t='<span class="'+(ult[2]>4?'warn':'big')+'">Día 90: '+ult[0]+' en uso, '+ult[1]+' reservados para ventas vivas, '+ult[2]+' bloqueados sin cliente</span>';
+    t+='<span>Promedio de puertos bloqueados sin cliente: '+prom.toLocaleString('es')+'. Ventas rechazadas por «caja llena»: '+s.perdidas+'. Instalaciones que llegaron y su reserva ya había vencido: '+s.tarde+'.</span>';
+    if(!s.auto)t+='<span>Sin liberación automática, cada venta caída deja su puerto reservado para siempre: la franja roja solo crece. Son puertos fantasma.</span>';
+    else if(s.tarde>0)t+='<span>El plazo es corto para lo que tardan las instalaciones'+($('#o5c-ren').checked?'':' y no hay renovación')+': clientes reales pierden su puerto antes de que llegue el técnico.</span>';
+    else t+='<span>Con plazo, liberación y renovación, lo único que queda bloqueado es la venta caída mientras espera su vencimiento. Prueba un plazo de 60 días y mira cuánto crece la franja roja.</span>';
+    $('#o5c-out').innerHTML=t;
+  }
+  ['#o5c-p','#o5c-c','#o5c-i','#o5c-v','#o5c-auto','#o5c-ren'].forEach(s=>$(s).addEventListener('input',calc));
+  $('#o5c-otra').addEventListener('click',()=>{semilla=Math.floor(Math.random()*1e6);calc();});
+  calc();
+})();
+</script>
+</body>
+</html>

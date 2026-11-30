@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ciclo de vida del servicio · OSS: los sistemas que operan la red · OSS: los sistemas que operan la red</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador convierte una venta en un servicio funcionando y lo mantiene vivo: producto, servicio y recurso, inventario físico y lógico, factibilidad y asignación de recursos, la orden de servicio, la orquestación, la activación, la fuerza de campo, la gestión de servicio y el camino hacia la red autónoma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="ciclo-de-vida-del-servicio">
+<header class="topbar"><a class="brand" href="index.html"><b>OSS</b>: los sistemas que operan la red</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 12</span><h1>El ciclo de vida del servicio: cambios, mudanzas, migraciones y bajas</h1><p class="lede">Un servicio no termina cuando se activa: sube de plan, se muda, cambia de tecnología y un día se da de baja. Cada uno de esos momentos es una orden de cumplimiento con sus propias trampas. Este capítulo las recorre y muestra por qué liberar un recurso importa tanto como asignarlo.</p></header>
+<section><div class="prose"><p>Los capítulos anteriores siguieron el alta de Carmen Díaz hasta que navegó. Pero el alta es solo el primer día de un servicio que puede durar años. En la vida de un cliente pasan cosas: su vecina Elena Paredes, que entró al barrio con 200 megas, un día pide 500. Carmen, un año después de instalarse, se muda al barrio Los Pinos, al otro lado de la ciudad. Fibra Ejemplo decide pasar a sus clientes a una tecnología más rápida. Y un día, Carmen se va.</p><p>Cada uno de esos momentos es una <b>orden de cumplimiento</b> (<i>fulfillment order</i>), como el alta: el BSS pide un cambio, el OSS lo descompone en tareas, reserva y libera recursos, activa en la red y registra cómo quedó. El <a href="01-que-es-el-oss.html">capítulo 1</a> lo adelantó: toda vez que el servicio tiene que quedar distinto de como estaba, hay una orden. Lo que cambia es qué se toca y en qué orden.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en el contrato de arriendo de una oficina en un edificio. Pedir una oficina más grande en el mismo piso es un trámite chico: se cambia el número del contrato, pero la llave, el estacionamiento y la casilla de correo siguen iguales. Mudarse a otro edificio es otra cosa: hay que conseguir la oficina nueva antes de soltar la vieja, mover los teléfonos y avisar el cambio de dirección. Y cuando la empresa se va, alguien tiene que recibir las llaves, revisar que no quede nada adentro y volver a ofrecer la oficina. Si nadie se ocupa de eso, el edificio sigue pagando una oficina vacía que figura como ocupada.</p></div><div class="prose"><p>Ese último caso es el que más le cuesta a un operador: los recursos que nadie libera. Este capítulo recorre los cuatro momentos del ciclo de vida y termina con la disciplina que los ordena a todos: la gestión de cambios.</p></div></section>
+<section><h2>Cambio de plan: qué recursos cambian y cuáles se quedan</h2><div class="prose"><p>Elena Paredes vive en la casa 14 de la calle Los Sauces, en Las Acacias. Fue la primera clienta del barrio: su ONT es la número 1 del puerto <code>0/5/3</code> de la <code>OLT-NORTE-1</code>. Contrató «Hogar 200» y, dos años después, entra a la app y elige «Hogar 500».</p><p>Lo primero que tiene que saber el OSS es <b>qué cambia en la red</b>. La respuesta sale del catálogo de servicios del capítulo 2: entre «Hogar 200» y «Hogar 500», la receta técnica cambia en un solo recurso, el <b>perfil de velocidad</b> (<i>speed profile</i>), el conjunto de límites de subida y bajada que la red aplica a la conexión. Todo lo demás se queda: el puerto PON, la ONT, la caja, las <b>VLAN</b> (<i>Virtual LAN</i>, red local virtual, los carriles separados por servicio), la dirección IP y el número de teléfono.</p><p>Por eso un cambio de plan no necesita visita ni corte. En el BSS es una orden de producto; en el OSS, una orden de servicio con la acción <code>modify</code> (modificar) sobre el servicio de Internet, con una característica nueva: la velocidad. El gestor de órdenes la descompone en una sola tarea de activación: cambiar el perfil.</p><p>Dónde se cambia depende de dónde vive la velocidad en la red. En Fibra Ejemplo vive en un solo lugar: la política del <b>BNG</b> (<i>Broadband Network Gateway</i>, puerta de enlace de banda ancha), que recibe del <b>RADIUS</b> (<i>Remote Authentication Dial-In User Service</i>, servicio de autenticación remota de usuarios) qué política aplicar a cada sesión. Cambiar el plan es cambiar <code>PLAN-200</code> por <code>PLAN-500</code> en el RADIUS y avisarle al BNG que la sesión de Elena cambió. Ese aviso es un <b>CoA</b> (<i>Change of Authorization</i>, cambio de autorización), un mensaje definido en la <a href="https://www.rfc-editor.org/rfc/rfc5176" target="_blank" rel="noopener">RFC 5176</a> que el RADIUS manda al BNG para cambiar una sesión abierta sin cortarla. Elena sigue navegando y, unos segundos después, navega más rápido.</p></div><figure class="fig fig-flujo" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 1000 590" style="min-width:680px" role="img" aria-label="Flujo del cambio de plan de Elena entre seis participantes: BSS, gestor de órdenes, inventario, activación, RADIUS y BNG-NORTE-1. Uno, el BSS manda una orden TMF641 con la acción modify y la velocidad 500/250; dos, el gestor la acepta. Tres, el gestor pregunta al inventario qué cambia; cuatro, el inventario responde que solo el perfil, de PLAN-200 a PLAN-500. Cinco, el gestor pide a la activación cambiar el perfil; seis, la activación pone la política PLAN-500 en el RADIUS; siete, el RADIUS manda un CoA-Request al BNG por el puerto UDP 3799, sin cortar la sesión; ocho, el BNG contesta CoA-ACK. Nueve, el gestor registra el perfil nuevo en el inventario; diez, avisa al BSS que la orden está completa para que prorratee la factura.">
+<style>.o11a-s{font-size:12px}</style><defs>
+<marker id="o11a-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+<marker id="o11a-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+<marker id="o11a-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-oper)"/></marker>
+<marker id="o11a-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+<marker id="o11a-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-casa)"/></marker>
+</defs>
+<rect x="10" y="14" width="120" height="50" rx="9" class="d-sis"/>
+<text x="70" y="44" text-anchor="middle" class="t t-b">BSS</text>
+<rect x="155" y="14" width="120" height="50" rx="9" class="c-tra"/>
+<text x="215" y="35" text-anchor="middle" class="t t-b">Gestor</text><text x="215" y="53" text-anchor="middle" class="t t-b">de órdenes</text>
+<rect x="300" y="14" width="120" height="50" rx="9" class="c-tra"/>
+<text x="360" y="44" text-anchor="middle" class="t t-b">Inventario</text>
+<rect x="445" y="14" width="120" height="50" rx="9" class="c-tra"/>
+<text x="505" y="44" text-anchor="middle" class="t t-b">Activación</text>
+<rect x="590" y="14" width="120" height="50" rx="9" class="d-oper"/>
+<text x="650" y="44" text-anchor="middle" class="t t-b">RADIUS</text>
+<rect x="735" y="14" width="120" height="50" rx="9" class="d-oper"/>
+<text x="795" y="44" text-anchor="middle" class="t t-b">BNG-NORTE-1</text>
+<g class="vida"><line x1="70" y1="64" x2="70" y2="550"/><line x1="215" y1="64" x2="215" y2="550"/><line x1="360" y1="64" x2="360" y2="550"/><line x1="505" y1="64" x2="505" y2="550"/><line x1="650" y1="64" x2="650" y2="550"/><line x1="795" y1="64" x2="795" y2="550"/></g>
+<text x="78" y="90" class="t o11a-s">① TMF641 modify</text><text x="78" y="104" class="t t-m o11a-s">Internet: 500/250</text>
+<line x1="70" y1="112" x2="211" y2="112" class="ln" style="stroke:var(--d-sis);stroke-width:2.4" marker-end="url(#o11a-sis)"/>
+<text x="78" y="144" class="t o11a-s">② acknowledged</text>
+<line x1="215" y1="152" x2="74" y2="152" class="ln ln-d" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#o11a-tra)"/>
+<text x="223" y="192" class="t o11a-s">③ ¿qué cambia?</text>
+<line x1="215" y1="200" x2="356" y2="200" class="ln" style="stroke:var(--c-tra);stroke-width:2.4" marker-end="url(#o11a-tra)"/>
+<text x="223" y="226" class="t o11a-s">④ solo el perfil:</text><text x="223" y="240" class="t t-m o11a-s">PLAN-200 → PLAN-500</text>
+<line x1="360" y1="248" x2="219" y2="248" class="ln ln-d" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#o11a-tra)"/>
+<text x="223" y="290" class="t o11a-s">⑤ cambiar el perfil de Elena</text>
+<line x1="215" y1="298" x2="501" y2="298" class="ln" style="stroke:var(--c-tra);stroke-width:2.4" marker-end="url(#o11a-tra)"/>
+<text x="513" y="332" class="t o11a-s">⑥ política PLAN-500</text>
+<line x1="505" y1="340" x2="646" y2="340" class="ln" style="stroke:var(--c-tra);stroke-width:2.4" marker-end="url(#o11a-tra)"/>
+<text x="658" y="368" class="t o11a-s">⑦ CoA-Request</text><text x="658" y="382" class="t t-m o11a-s">UDP 3799, sin cortar</text>
+<line x1="650" y1="390" x2="791" y2="390" class="ln" style="stroke:var(--d-oper);stroke-width:2.4" marker-end="url(#o11a-oper)"/>
+<text x="658" y="424" class="t o11a-s">⑧ CoA-ACK</text>
+<line x1="795" y1="432" x2="654" y2="432" class="ln ln-d" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#o11a-oper)"/>
+<text x="223" y="474" class="t o11a-s">⑨ perfil nuevo</text>
+<line x1="215" y1="482" x2="356" y2="482" class="ln" style="stroke:var(--c-tra);stroke-width:2.4" marker-end="url(#o11a-tra)"/>
+<text x="78" y="518" class="t o11a-s">⑩ completed: prorratear</text>
+<line x1="215" y1="526" x2="74" y2="526" class="ln" style="stroke:var(--c-tra);stroke-width:2.4" marker-end="url(#o11a-tra)"/>
+<g class="t t-xs t-b">
+<path d="M880 88V162" class="ln" style="stroke:var(--d-sis);stroke-width:3"/>
+<text x="892" y="121.0" style="fill:var(--d-sis)">PEDIDO</text>
+<text x="892" y="137.0" class="t-m o11a-s" style="font-weight:500;letter-spacing:0">segundos</text>
+<path d="M880 180V256" class="ln" style="stroke:var(--c-tra);stroke-width:3"/>
+<text x="892" y="214.0" style="fill:var(--c-tra)">DISEÑO</text>
+<text x="892" y="230.0" class="t-m o11a-s" style="font-weight:500;letter-spacing:0">solo cambia</text>
+<text x="892" y="244.0" class="t-m o11a-s" style="font-weight:500;letter-spacing:0">un recurso</text>
+<path d="M880 276V440" class="ln" style="stroke:var(--d-oper);stroke-width:3"/>
+<text x="892" y="354.0" style="fill:var(--d-oper)">ACTIVACIÓN</text>
+<text x="892" y="370.0" class="t-m o11a-s" style="font-weight:500;letter-spacing:0">segundos,</text>
+<text x="892" y="384.0" class="t-m o11a-s" style="font-weight:500;letter-spacing:0">sin corte</text>
+<path d="M880 462V534" class="ln" style="stroke:var(--c-tra);stroke-width:3"/>
+<text x="892" y="494.0" style="fill:var(--c-tra)">CIERRE</text>
+<text x="892" y="510.0" class="t-m o11a-s" style="font-weight:500;letter-spacing:0">el BSS factura</text>
+<text x="892" y="524.0" class="t-m o11a-s" style="font-weight:500;letter-spacing:0">desde hoy</text>
+</g>
+<text x="500.0" y="572" text-anchor="middle" class="t t-m o11a-s">Todo el cambio toma segundos y Elena no pierde la conexión: el BNG cambia la política de una sesión abierta.</text>
+</svg></div><figcaption><b>El cambio de plan de Elena, mensaje por mensaje.</b> Seis participantes: el BSS, el gestor de órdenes, el inventario, la activación, el RADIUS y el BNG. En el pedido (① y ②) el BSS manda una orden con la acción <code>modify</code> y la velocidad nueva, y el gestor la acepta. En el diseño (③ y ④) el gestor consulta el inventario: el puerto, la ONT y las VLAN no cambian; solo el perfil. En la activación (⑤ a ⑧) la activación cambia <code>PLAN-200</code> por <code>PLAN-500</code> en el RADIUS, el RADIUS manda un CoA al <code>BNG-NORTE-1</code>, el BNG aplica la política nueva a la sesión abierta y contesta con un CoA-ACK. En el cierre (⑨ y ⑩) el inventario registra el perfil nuevo y el gestor avisa al BSS, que prorratea la factura. A la derecha: todo el cambio toma segundos y Elena no pierde la conexión.</figcaption></figure><div class="prose"><p>Si la velocidad viviera en varios lugares (un perfil en la OLT, otro en el BNG, otro en el ACS), el cambio de plan sería tres tareas en lugar de una, y cualquiera de ellas podría fallar y dejar a Elena con 500 megas en un equipo y 200 en otro. El capítulo 43 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/43-cambio-de-plan.html" target="_blank" rel="noopener">Cambio de plan</a>, cuenta esa diferencia y el prorrateo de la factura; el curso <a href="https://aaramirez.github.io/bng/temario.html" target="_blank" rel="noopener">BNG</a> muestra el CoA por dentro.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Lee el mensaje que cambia un plan sin cortar</h3></div><p>La <a href="https://www.rfc-editor.org/rfc/rfc5176" target="_blank" rel="noopener">RFC 5176</a> es pública. Vas a descargarla y buscar los seis tipos de mensaje que define para cambiar o cortar una sesión abierta, y el puerto por el que viajan. Solo descargas un archivo de texto.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -sL -o rfc5176.txt https://www.rfc-editor.org/rfc/rfc5176.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Select-String -Path rfc5176.txt -Pattern "^\s+4[0-5] - "</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Select-String -Path rfc5176.txt -Pattern "UDP port 3799"</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -sL -o rfc5176.txt https://www.rfc-editor.org/rfc/rfc5176.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -E "^ +4[0-5] - " rfc5176.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -n "UDP port 3799" rfc5176.txt</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Ubica los tres mensajes de cambio: <code>CoA-Request</code> (pedido), <code>CoA-ACK</code> (aceptado) y <code>CoA-NAK</code> (rechazado).</span></li><li><span>Ubica los tres de corte: <code>Disconnect-Request</code>, <code>Disconnect-ACK</code> y <code>Disconnect-NAK</code>.</span></li><li><span>Lee la línea del puerto UDP 3799 y fíjate en quién escucha en él: el equipo de red, no el servidor. Borra el archivo cuando termines.</span></li></ol><p><b>Qué observar:</b> el cambio de plan en caliente es un pedido y una respuesta, con un «sí» o un «no» explícito. El OSS puede, y debe, esperar el <code>CoA-ACK</code> antes de dar la orden por cumplida: un <code>CoA-NAK</code> significa que el BNG no aplicó el cambio y Elena sigue en 200. Los mismos mensajes <code>Disconnect</code> sirven para cortar una sesión, por ejemplo en una suspensión por falta de pago.</p></div></section>
+<section><h2>Mudanza: liberar en una dirección y asignar en otra</h2><div class="prose"><p>Un año después de instalarse, Carmen se muda al barrio Los Pinos, que atiende la <code>OLT-SUR-1</code> de la central Sur. Para ella es un trámite: «quiero llevarme mi Internet y mi número». Para el OSS es la orden más delicada del ciclo de vida, porque combina dos órdenes en una: <b>un alta en la dirección nueva y una baja en la vieja</b>, con un número de teléfono que tiene que pasar de una a otra sin perderse.</p><p>En la orden de servicio, la mudanza se ve así: un ítem con la acción <code>add</code> para el servicio en Los Pinos, otro con <code>delete</code> para el de Las Acacias y una relación entre los dos que dice «el segundo depende del primero». Esa relación es el corazón del asunto. El gestor de órdenes (capítulo 6) tiene que decidir el orden, y hay dos caminos:</p><ul><li><b>Activar primero y liberar después.</b> Se reserva, se instala y se activa en Los Pinos; cuando Carmen navega allí, recién se desactiva Las Acacias. Carmen nunca queda sin servicio por culpa del operador, y si algo falla en Los Pinos, todavía tiene lo de antes. A cambio, por unas horas o días hay dos juegos de recursos ocupados para una sola clienta.</li><li><b>Liberar primero y activar después.</b> Se desactiva Las Acacias el día que Carmen se va y se activa Los Pinos cuando llega el técnico. Ahorra recursos, pero Carmen queda sin servicio en el medio, y si la instalación nueva se atrasa, el corte se alarga.</li></ul><p>Casi todos los operadores eligen el primer camino. Lo que pasa en la red, paso a paso:</p><ol class="steps"><li><span><b>Factibilidad en Los Pinos</b> (capítulo 5): ¿hay caja con puerto libre en la dirección nueva?</span></li><li><span><b>Reserva</b>: el puerto 3 de la caja <code>NAP-PIN-06</code> y un lugar en el puerto PON <code>0/2/4</code> de la <code>OLT-SUR-1</code>.</span></li><li><span><b>Visita</b>: una cuadrilla de la zona Sur tiende la acometida e instala. La ONT de Carmen, <code>EJMP0002D214</code>, puede viajar con ella: es la misma caja y el inventario solo cambia su ubicación.</span></li><li><span><b>Activación en Los Pinos</b>: la <code>OLT-SUR-1</code> da de alta la ONT, el RADIUS autoriza la sesión en el BNG de la central Sur, y el número <code>(02) 555-0148</code> se registra en la dirección nueva. Carmen navega con una dirección IP nueva, de otro BNG, pero con el mismo número de teléfono.</span></li><li><span><b>Desactivación en Las Acacias</b>: la <code>OLT-NORTE-1</code> borra la ONT número 5 del puerto <code>0/5/3</code>; el RADIUS cierra la configuración vieja.</span></li><li><span><b>Liberación</b>: el puerto 6 de <code>NAP-ACA-14</code> vuelve a estar libre, y también el número 5 dentro del puerto <code>0/5/3</code>. La acometida de la casa 214 se queda: es un recurso pasivo que servirá al próximo cliente de esa casa.</span></li><li><span><b>Cierre</b>: el inventario de servicios registra la dirección nueva, y el BSS cambia la dirección de facturación.</span></li></ol></div><figure class="fig fig-esquema" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 360" style="min-width:680px" role="img" aria-label="La orden de mudanza de Carmen como dos carriles en el tiempo. Arriba, Los Pinos: factibilidad, reserva del puerto 3 de NAP-PIN-06 y del puerto PON 0/2/4 de la OLT-SUR-1, visita, activación y verificación. Abajo, Las Acacias: el servicio sigue funcionando hasta que la verificación en Los Pinos dispara la desactivación en la OLT-NORTE-1 y la liberación del puerto 6 de NAP-ACA-14 y del lugar 5 del puerto 0/5/3. El número (02) 555-0148 pasa de Las Acacias a Los Pinos en la activación. Al final, el cierre actualiza el inventario y el BSS. Una franja gris marca el tiempo con dos juegos de recursos ocupados.">
+<style>.o11b-s{font-size:12px}</style><defs><marker id="o11b-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="10" y="40" width="820" height="96" rx="10" class="c-enl" style="opacity:.35"/><text x="20" y="32" class="t t-b k-enl">Los Pinos · OLT-SUR-1 (add)</text>
+<rect x="10" y="196" width="820" height="96" rx="10" class="c-fis" style="opacity:.35"/><text x="20" y="314" class="t t-b k-fis">Las Acacias · OLT-NORTE-1 (delete)</text>
+<rect x="24" y="62" width="108" height="52" rx="8" class="caja"/><text x="78" y="84" text-anchor="middle" class="t t-b o11b-s">Factibilidad</text><text x="78" y="101" text-anchor="middle" class="t t-m o11b-s">TMF645</text>
+<rect x="142" y="62" width="108" height="52" rx="8" class="caja"/><text x="196" y="84" text-anchor="middle" class="t t-b o11b-s">Reserva</text><text x="196" y="101" text-anchor="middle" class="t t-m o11b-s">NAP-PIN-06</text>
+<line x1="132" y1="88" x2="140" y2="88" class="ln s-tra" style="stroke-width:2" marker-end="url(#o11b-fl)"/>
+<rect x="260" y="62" width="108" height="52" rx="8" class="caja"/><text x="314" y="84" text-anchor="middle" class="t t-b o11b-s">Visita</text><text x="314" y="101" text-anchor="middle" class="t t-m o11b-s">cuadrilla Sur</text>
+<line x1="250" y1="88" x2="258" y2="88" class="ln s-tra" style="stroke-width:2" marker-end="url(#o11b-fl)"/>
+<rect x="378" y="62" width="108" height="52" rx="8" class="caja"/><text x="432" y="84" text-anchor="middle" class="t t-b o11b-s">Activación</text><text x="432" y="101" text-anchor="middle" class="t t-m o11b-s">OLT, RADIUS, ACS</text>
+<line x1="368" y1="88" x2="376" y2="88" class="ln s-tra" style="stroke-width:2" marker-end="url(#o11b-fl)"/>
+<rect x="496" y="62" width="108" height="52" rx="8" class="caja"/><text x="550" y="84" text-anchor="middle" class="t t-b o11b-s">Verificación</text><text x="550" y="101" text-anchor="middle" class="t t-m o11b-s">navega</text>
+<line x1="486" y1="88" x2="494" y2="88" class="ln s-tra" style="stroke-width:2" marker-end="url(#o11b-fl)"/>
+<rect x="24" y="226" width="580" height="40" rx="8" class="caja"/><text x="314" y="251" text-anchor="middle" class="t o11b-s">el servicio de Carmen sigue funcionando en la casa 214</text>
+<rect x="620" y="220" width="100" height="52" rx="8" class="caja"/><text x="670" y="242" text-anchor="middle" class="t t-b o11b-s">Desactivación</text><text x="670" y="259" text-anchor="middle" class="t t-m o11b-s">borra 0/5/3/5</text>
+<rect x="728" y="220" width="100" height="52" rx="8" class="caja"/><text x="778" y="242" text-anchor="middle" class="t t-b o11b-s">Liberación</text><text x="778" y="259" text-anchor="middle" class="t t-m o11b-s">NAP-ACA-14 p6</text>
+<line x1="720" y1="246" x2="726" y2="246" class="ln s-tra" style="stroke-width:2" marker-end="url(#o11b-fl)"/>
+<path d="M550 114V160H670V216" class="ln s-tra" style="stroke-width:2.4" fill="none" marker-end="url(#o11b-fl)"/>
+<text x="680" y="176" class="t t-b o11b-s k-tra">recién cuando navega</text><text x="680" y="191" class="t t-b o11b-s k-tra">en Los Pinos</text>
+<rect x="352" y="146" width="160" height="28" rx="14" class="caja"/><text x="432" y="165" text-anchor="middle" class="t t-mono t-b o11b-s">(02) 555-0148</text>
+<path d="M432 226V178" class="ln ln-d" style="stroke-width:1.6"/><path d="M432 146V120" class="ln" style="stroke-width:1.8" fill="none" marker-end="url(#o11b-fl)"/>
+<text x="344" y="165" text-anchor="end" class="t t-m o11b-s">el número pasa en la activación</text>
+<rect x="844" y="40" width="106" height="252" rx="10" class="c-tra"/><text x="897" y="150" text-anchor="middle" class="t t-b o11b-s">Cierre</text><text x="897" y="168" text-anchor="middle" class="t t-m o11b-s">inventario</text><text x="897" y="184" text-anchor="middle" class="t t-m o11b-s">y BSS</text>
+<rect x="142" y="326" width="686" height="18" rx="4" class="fl-muted" style="opacity:.35"/><text x="485" y="339" text-anchor="middle" class="t t-b o11b-s">dos juegos de recursos ocupados para una clienta</text>
+</svg></div><figcaption><b>La orden de mudanza: dos órdenes en una.</b> Dos carriles horizontales, uno por dirección, y el tiempo corriendo de izquierda a derecha. Arriba, Los Pinos, en verde: factibilidad, reserva, visita, activación y verificación. Abajo, Las Acacias, en naranja: el servicio sigue funcionando hasta que una flecha vertical, que sale de «verificación» en Los Pinos, dispara la desactivación y la liberación. En el medio, el número <code>(02) 555-0148</code>, que pasa de un carril al otro en el momento de la activación. A la derecha, el cierre que actualiza el inventario y el BSS. Una franja gris marca el tiempo en que Carmen tiene dos juegos de recursos ocupados.</figcaption></figure><div class="prose"><p>La pregunta que este capítulo repite es: <b>¿qué queda pendiente si la orden se corta a la mitad?</b> Una orden de mudanza que se detiene después del paso 4 deja a Carmen navegando en Los Pinos, pero a la <code>OLT-NORTE-1</code> con una ONT registrada que ya no está ahí, al RADIUS con una cuenta de más y al puerto 6 de la caja <code>NAP-ACA-14</code> ocupado por nadie. Ese es el <b>puerto fantasma</b> del capítulo 5: figura ocupado, no se puede vender y nadie lo usa. Pruébalo.</p></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mudanza</h3></div><p class="hint">Muda a Carmen de Las Acacias a Los Pinos. Elige el orden de la orden (activar primero o liberar primero) y avanza paso a paso. Mira qué recursos se reservan, se asignan y se liberan en cada barrio y si Carmen tiene servicio. Después corta la orden en un paso cualquiera y mira qué queda pendiente y quién tendría que arreglarlo.</p><style>
+[id="11-lab-1"] .o11a-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+[id="11-lab-1"] .o11a-barrio{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--paper)}
+[id="11-lab-1"] .o11a-barrio h4{margin:0 0 6px;font:700 .9rem var(--f-display)}
+[id="11-lab-1"] .o11a-barrio table{width:100%;border-collapse:collapse;font-size:.84rem}
+[id="11-lab-1"] .o11a-barrio td{padding:3px 0;vertical-align:top}
+[id="11-lab-1"] .o11a-barrio td:last-child{text-align:right;font-family:var(--f-mono);font-size:.8rem}
+[id="11-lab-1"] .o11a-e{display:inline-block;padding:1px 7px;border-radius:9px;background:var(--grid);color:var(--muted)}
+[id="11-lab-1"] .o11a-e.uso{background:var(--accent-soft);color:var(--accent)}
+[id="11-lab-1"] .o11a-e.res{background:var(--c-fis-s);color:var(--c-fis)}
+[id="11-lab-1"] .o11a-e.lib{background:var(--good-soft);color:var(--good)}
+[id="11-lab-1"] .o11a-e.mal{background:var(--warm-soft);color:var(--warm);font-weight:700}
+[id="11-lab-1"] .o11a-pasos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+[id="11-lab-1"] .o11a-pasos li{font:600 .78rem var(--f-display);padding:4px 8px;border-radius:12px;border:1px solid var(--line);color:var(--muted)}
+[id="11-lab-1"] .o11a-pasos li.hecho{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+[id="11-lab-1"] .o11a-pasos li.ahora{background:var(--accent);color:var(--card);border-color:var(--accent)}
+[id="11-lab-1"] .o11a-carmen{font:600 .95rem var(--f-display);padding:8px 12px;border-radius:8px;text-align:center}
+</style>
+<div class="opciones">
+  <label>Orden de la mudanza
+    <select id="o11a-est">
+      <option value="A">Activar primero en Los Pinos, liberar después Las Acacias</option>
+      <option value="B">Liberar primero Las Acacias, activar después Los Pinos</option>
+    </select></label>
+</div>
+<div class="btns">
+  <button type="button" id="o11a-ant">◀ Paso anterior</button>
+  <button type="button" id="o11a-sig" class="primary">Siguiente paso ▶</button>
+  <button type="button" id="o11a-ini">Volver al principio</button>
+</div>
+<ol class="o11a-pasos" id="o11a-pasos" aria-label="Pasos de la orden"></ol>
+<div class="o11a-carmen" id="o11a-carmen" aria-live="polite"></div>
+<div class="o11a-grid">
+  <div class="o11a-barrio"><h4>Las Acacias · OLT-NORTE-1</h4><table id="o11a-ac"></table></div>
+  <div class="o11a-barrio"><h4>Los Pinos · OLT-SUR-1</h4><table id="o11a-pi"></table></div>
+</div>
+<div class="readout texto" id="o11a-out" aria-live="polite"></div></div></section>
+<section><h2>Baja: desactivar, liberar recursos y recuperar el equipo</h2><div class="prose"><p>Tiempo después, Carmen decide irse de Fibra Ejemplo. La baja parece la orden más sencilla, porque solo hay que apagar. Pero es la que más deja tirado si se hace mal, porque nadie reclama por un recurso que sobra.</p><p>Una baja bien hecha tiene tres partes.</p><p><b>Desactivar.</b> Es la mudanza sin la parte nueva: la <code>OLT-SUR-1</code> borra la ONT de su puerto, el RADIUS borra la cuenta, el ACS deja de gestionar el equipo y el número deja de sonar. En el inventario de servicios, los servicios de Carmen pasan al estado <b>terminado</b> (<i>terminated</i>). La desactivación espera la fecha que diga el BSS: la del fin del contrato o la del último día pagado.</p><p><b>Liberar.</b> Cada recurso vuelve a su lugar, pero no todos de la misma forma:</p><ul><li>El <b>puerto de la caja</b> y el lugar en el puerto PON se liberan enseguida: no tienen historia.</li><li>La <b>dirección IP</b>, si era fija, pasa por una <b>cuarentena</b> (<i>quarantine</i>): un tiempo sin asignarse a nadie, para que no le lleguen al cliente nuevo conexiones dirigidas al anterior.</li><li>El <b>número de teléfono</b> tiene reglas propias. Si Carmen se lo lleva a otro operador por <b>portabilidad numérica</b> (<i>number portability</i>), el número sale del operador y no se libera. Si no, entra en cuarentena por el plazo que fijan el operador o el regulador, antes de dárselo a otro cliente.</li><li>La <b>acometida</b> y la <b>roseta</b> se quedan en la casa, como un recurso pasivo listo para el próximo cliente.</li></ul><p><b>Recuperar el equipo.</b> La ONT es del operador. Una <b>orden de retiro</b> (<i>equipment recovery order</i>) agenda una visita o le pide a Carmen que la devuelva en una oficina. Cuando llega a la bodega se prueba y se reacondiciona o se retira, el camino de vuelta que dibujó el capítulo 9. Si la ONT no vuelve, el BSS puede cobrarla.</p></div><figure class="fig fig-comparacion" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 860 440" style="min-width:680px" role="img" aria-label="Tabla de qué pasa con cada recurso de Carmen en tres órdenes. Cambio de plan: todo igual salvo el perfil de velocidad, que cambia. Mudanza: el puerto de la caja y el lugar en el puerto PON se liberan en Las Acacias y se asignan en Los Pinos; la ONT cambia de lugar y viaja con Carmen; las VLAN y el perfil quedan iguales; la dirección IP cambia porque es otro BNG; el número se mantiene; la acometida se queda en la casa 214. Baja: el puerto de la caja, el lugar en el PON, las VLAN y el perfil se liberan; la ONT se recupera; la IP y el número entran en cuarentena, o el número sale por portabilidad; la acometida queda para el próximo cliente.">
+<style>.o11c-s{font-size:12px}</style>
+<text x="330" y="30" text-anchor="middle" class="t t-b">Cambio de plan</text>
+<text x="505" y="30" text-anchor="middle" class="t t-b">Mudanza</text>
+<text x="680" y="30" text-anchor="middle" class="t t-b">Baja</text>
+<text x="20" y="72" class="t t-b o11c-s">Puerto de la caja</text>
+<rect x="250" y="50" width="160" height="38" rx="7" class="caja"/>
+<text x="330" y="74" text-anchor="middle" class="t t-b o11c-s">igual</text>
+<rect x="425" y="50" width="160" height="38" rx="7" class="c-enl"/>
+<text x="505" y="74" text-anchor="middle" class="t t-b o11c-s">se libera</text>
+<rect x="600" y="50" width="160" height="38" rx="7" class="c-enl"/>
+<text x="680" y="74" text-anchor="middle" class="t t-b o11c-s">se libera</text>
+<text x="20" y="118" class="t t-b o11c-s">Lugar en el puerto PON</text>
+<rect x="250" y="96" width="160" height="38" rx="7" class="caja"/>
+<text x="330" y="120" text-anchor="middle" class="t t-b o11c-s">igual</text>
+<rect x="425" y="96" width="160" height="38" rx="7" class="c-enl"/>
+<text x="505" y="120" text-anchor="middle" class="t t-b o11c-s">se libera</text>
+<rect x="600" y="96" width="160" height="38" rx="7" class="c-enl"/>
+<text x="680" y="120" text-anchor="middle" class="t t-b o11c-s">se libera</text>
+<text x="20" y="164" class="t t-b o11c-s">ONT</text>
+<rect x="250" y="142" width="160" height="38" rx="7" class="caja"/>
+<text x="330" y="166" text-anchor="middle" class="t t-b o11c-s">igual</text>
+<rect x="425" y="142" width="160" height="38" rx="7" class="c-red"/>
+<text x="505" y="158" text-anchor="middle" class="t t-b o11c-s">cambia</text><text x="505" y="173" text-anchor="middle" class="t t-m o11c-s">viaja con Carmen</text>
+<rect x="600" y="142" width="160" height="38" rx="7" class="c-tra"/>
+<text x="680" y="166" text-anchor="middle" class="t t-b o11c-s">se recupera</text>
+<text x="20" y="210" class="t t-b o11c-s">VLAN</text>
+<rect x="250" y="188" width="160" height="38" rx="7" class="caja"/>
+<text x="330" y="212" text-anchor="middle" class="t t-b o11c-s">igual</text>
+<rect x="425" y="188" width="160" height="38" rx="7" class="caja"/>
+<text x="505" y="212" text-anchor="middle" class="t t-b o11c-s">igual</text>
+<rect x="600" y="188" width="160" height="38" rx="7" class="c-enl"/>
+<text x="680" y="212" text-anchor="middle" class="t t-b o11c-s">se libera</text>
+<text x="20" y="256" class="t t-b o11c-s">Perfil de velocidad</text>
+<rect x="250" y="234" width="160" height="38" rx="7" class="c-red"/>
+<text x="330" y="258" text-anchor="middle" class="t t-b o11c-s">cambia</text>
+<rect x="425" y="234" width="160" height="38" rx="7" class="caja"/>
+<text x="505" y="258" text-anchor="middle" class="t t-b o11c-s">igual</text>
+<rect x="600" y="234" width="160" height="38" rx="7" class="c-enl"/>
+<text x="680" y="258" text-anchor="middle" class="t t-b o11c-s">se libera</text>
+<text x="20" y="302" class="t t-b o11c-s">Dirección IP</text>
+<rect x="250" y="280" width="160" height="38" rx="7" class="caja"/>
+<text x="330" y="304" text-anchor="middle" class="t t-b o11c-s">igual</text>
+<rect x="425" y="280" width="160" height="38" rx="7" class="c-red"/>
+<text x="505" y="296" text-anchor="middle" class="t t-b o11c-s">cambia</text><text x="505" y="311" text-anchor="middle" class="t t-m o11c-s">otro BNG</text>
+<rect x="600" y="280" width="160" height="38" rx="7" class="c-fis"/>
+<text x="680" y="304" text-anchor="middle" class="t t-b o11c-s">cuarentena</text>
+<text x="20" y="348" class="t t-b o11c-s">Número de teléfono</text>
+<rect x="250" y="326" width="160" height="38" rx="7" class="caja"/>
+<text x="330" y="350" text-anchor="middle" class="t t-b o11c-s">igual</text>
+<rect x="425" y="326" width="160" height="38" rx="7" class="caja"/>
+<text x="505" y="342" text-anchor="middle" class="t t-b o11c-s">igual</text><text x="505" y="357" text-anchor="middle" class="t t-m o11c-s">se mantiene</text>
+<rect x="600" y="326" width="160" height="38" rx="7" class="c-fis"/>
+<text x="680" y="342" text-anchor="middle" class="t t-b o11c-s">cuarentena</text><text x="680" y="357" text-anchor="middle" class="t t-m o11c-s">o sale por portabilidad</text>
+<text x="20" y="394" class="t t-b o11c-s">Acometida y roseta</text>
+<rect x="250" y="372" width="160" height="38" rx="7" class="caja"/>
+<text x="330" y="396" text-anchor="middle" class="t t-b o11c-s">igual</text>
+<rect x="425" y="372" width="160" height="38" rx="7" class="caja"/>
+<text x="505" y="388" text-anchor="middle" class="t t-b o11c-s">igual</text><text x="505" y="403" text-anchor="middle" class="t t-m o11c-s">se queda en la 214</text>
+<rect x="600" y="372" width="160" height="38" rx="7" class="caja"/>
+<text x="680" y="388" text-anchor="middle" class="t t-b o11c-s">igual</text><text x="680" y="403" text-anchor="middle" class="t t-m o11c-s">queda para el próximo</text>
+<text x="20" y="428" class="t t-m o11c-s">En la mudanza, «se libera» vale para Las Acacias: en Los Pinos se reserva y se asigna un recurso nuevo del mismo tipo.</text>
+</svg></div><figcaption><b>Qué pasa con cada recurso en cada orden.</b> Una tabla: las filas son los recursos de Carmen (puerto de la caja, lugar en el puerto PON, ONT, VLAN, perfil de velocidad, dirección IP, número de teléfono y acometida); las columnas, tres órdenes (cambio de plan, mudanza y baja). Cada celda dice qué le pasa al recurso: «igual» en blanco, «cambia» en azul, «se libera» en verde, «cuarentena» en ámbar y «se recupera» en violeta. Se ve de un vistazo que el cambio de plan toca una sola fila, que la mudanza toca la mitad y que la baja libera todo, pero no todo de la misma forma.</figcaption></figure><div class="prose"><p>La regla del capítulo está en esa tabla: <b>liberar es tan importante como asignar</b>. Un operador con miles de bajas al año que no libera bien termina con cajas que figuran llenas y están medio vacías, ventas que se rechazan por falta de cobertura donde sí la hay, y ONT que nadie sabe dónde están. El capítulo 3 llamó a eso deuda de inventario; las bajas mal cerradas son una de sus fuentes principales.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Los estados de un servicio en la API del inventario</h3></div><p>El inventario de servicios del TM Forum, TMF638, define los estados por los que pasa un servicio de su alta a su baja, y las acciones que se le pueden aplicar. Vas a descargar la especificación y leerlos. Solo descargas un archivo de texto.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -sL -o tmf638.json https://raw.githubusercontent.com/tmforum-apis/TMF638_ServiceInventory/main/TMF638-ServiceInventory-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d = Get-Content tmf638.json -Raw | ConvertFrom-Json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.definitions.ServiceStateType.enum</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.definitions.OrderItemActionType.enum</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -sL -o tmf638.json https://raw.githubusercontent.com/tmforum-apis/TMF638_ServiceInventory/main/TMF638-ServiceInventory-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -A 10 '"ServiceStateType": {' tmf638.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -A 8 '"OrderItemActionType": {' tmf638.json</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Ordena los seis estados del servicio en el orden en que los vive el servicio de Carmen: de la factibilidad a la baja.</span></li><li><span>Relaciona cada acción (<code>add</code>, <code>modify</code>, <code>delete</code>, <code>noChange</code>) con una orden de este capítulo.</span></li><li><span>Piensa en la mudanza: ¿qué acción lleva el servicio de Los Pinos y cuál el de Las Acacias? Borra el archivo al terminar.</span></li></ol><p><b>Qué observar:</b> <code>terminated</code> es un estado, no un borrado: el servicio de Carmen sigue en el inventario después de la baja, con su historia, y eso permite responder meses después qué recursos usó y cuándo se liberaron. Que exista <code>inactive</code>, distinto de <code>terminated</code>, permite representar un servicio suspendido, que conserva sus recursos aunque no funcione. <code>noChange</code> sirve en las órdenes compuestas: en una mudanza, el servicio de voz puede quedar igual mientras el de Internet se mueve.</p></div></section>
+<section><h2>Migrar de tecnología: de GPON a XGS-PON por lotes</h2><div class="prose"><p>Hasta aquí, el cliente pidió el cambio. Ahora lo pide el operador. Fibra Ejemplo instaló Las Acacias con <b>GPON</b> (<i>Gigabit-capable Passive Optical Network</i>, red óptica pasiva con capacidad de gigabits, norma UIT-T G.984), que reparte unos 2,5 Gbit/s de bajada entre todas las casas de un puerto. Con planes de 1.000 megas cada vez más vendidos, el puerto se queda corto. La tecnología siguiente es <b>XGS-PON</b> (<i>10-Gigabit-capable Symmetric PON</i>, PON simétrica de 10 gigabits, norma UIT-T G.9807.1), que da casi 10 Gbit/s de bajada y de subida por puerto.</p><p>La buena noticia es que no hay que tocar la calle: XGS-PON usa otras <b>longitudes de onda</b> (<i>wavelengths</i>), otros «colores» de luz, y puede viajar por la misma fibra y los mismos splitters que GPON. Lo que cambia está en las puntas: en la central, el puerto de la OLT; en la casa, la ONT. Las dos tecnologías conviven en la misma fibra mientras dura la migración. El curso <a href="https://aaramirez.github.io/gpon/temario.html" target="_blank" rel="noopener">GPON</a> explica cómo conviven, y el curso <a href="https://aaramirez.github.io/olt/temario.html" target="_blank" rel="noopener">OLT</a>, qué tarjetas se usan.</p></div><figure class="fig fig-arquitectura" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:680px" role="img" aria-label="GPON y XGS-PON en la misma fibra. En la central, un puerto de la OLT que habla las dos tecnologías. La misma fibra y los mismos splitters llevan las dos luces. En las casas, unas ONT GPON reciben 1.490 nanómetros de bajada y transmiten 1.310 de subida; otras ONT XGS-PON reciben 1.577 y transmiten 1.270. Cada ONT escucha solo su color. Abajo, la capacidad del puerto: 2,5 gigabits por segundo de bajada para las casas GPON y casi 10 para las XGS-PON.">
+<style>.o11d-s{font-size:12px}</style>
+<rect x="10" y="20" width="940" height="250" rx="12" class="d-oper" style="opacity:.25"/>
+<rect x="30" y="90" width="170" height="110" rx="10" class="caja"/><text x="115" y="118" text-anchor="middle" class="t t-b">Puerto de la OLT</text><text x="115" y="136" text-anchor="middle" class="t t-m o11d-s">habla GPON y XGS-PON</text>
+<rect x="50" y="150" width="60" height="30" rx="5" class="c-red"/><text x="80" y="170" text-anchor="middle" class="t t-b o11d-s">GPON</text><rect x="120" y="150" width="70" height="30" rx="5" class="c-tra"/><text x="155" y="170" text-anchor="middle" class="t t-b o11d-s">XGS</text>
+<text x="30" y="44" class="t t-xs t-b t-m">CENTRAL NORTE</text><text x="300" y="44" class="t t-xs t-b t-m">LA CALLE: NO CAMBIA</text><text x="700" y="44" class="t t-xs t-b t-m">LAS CASAS</text>
+<line x1="200" y1="145" x2="420" y2="145" class="ln s-fis" style="stroke-width:3"/><line x1="200" y1="139" x2="420" y2="139" style="stroke:var(--c-red);stroke-width:1.5;stroke-dasharray:6 4"/><line x1="200" y1="151" x2="420" y2="151" style="stroke:var(--c-tra);stroke-width:1.5;stroke-dasharray:2 3"/>
+<text x="230" y="125" class="t t-m o11d-s">misma fibra, dos colores</text>
+<rect x="420" y="115" width="110" height="60" rx="8" class="caja"/><text x="475" y="141" text-anchor="middle" class="t t-b o11d-s">Splitters</text><text x="475" y="158" text-anchor="middle" class="t t-m o11d-s">1:8 × 1:8</text>
+<line x1="530" y1="145" x2="640" y2="90" class="ln s-fis" style="stroke-width:2"/>
+<rect x="640" y="70" width="290" height="44" rx="8" class="c-red"/><text x="654" y="88" class="t t-b o11d-s">ONT GPON</text><text x="654" y="105" class="t o11d-s">baja 1.490 nm · sube 1.310 nm</text>
+<line x1="530" y1="145" x2="640" y2="150" class="ln s-fis" style="stroke-width:2"/>
+<rect x="640" y="130" width="290" height="44" rx="8" class="c-red"/><text x="654" y="148" class="t t-b o11d-s">ONT GPON</text><text x="654" y="165" class="t o11d-s">baja 1.490 nm · sube 1.310 nm</text>
+<line x1="530" y1="145" x2="640" y2="210" class="ln s-fis" style="stroke-width:2"/>
+<rect x="640" y="190" width="290" height="44" rx="8" class="c-tra"/><text x="654" y="208" class="t t-b o11d-s">ONT XGS-PON</text><text x="654" y="225" class="t o11d-s">baja 1.577 nm · sube 1.270 nm</text>
+<text x="640" y="258" class="t t-m o11d-s">Cada ONT escucha su color y descarta el otro.</text>
+<text x="30" y="300" class="t t-b">Capacidad de bajada del puerto, compartida entre sus casas</text>
+<rect x="30" y="314" width="90" height="26" rx="4" class="c-red"/><text x="130" y="332" class="t o11d-s">GPON: unos 2,5 Gbit/s</text>
+<rect x="30" y="350" width="360" height="26" rx="4" class="c-tra"/><text x="400" y="368" class="t o11d-s">XGS-PON: casi 10 Gbit/s, también de subida</text>
+</svg></div><figcaption><b>GPON y XGS-PON en la misma fibra.</b> A la izquierda, en la central, un puerto de la OLT que habla las dos tecnologías. En el medio, la misma fibra y los mismos splitters de siempre, sin cambios. A la derecha, las casas: unas con ONT GPON (luz de 1.490 nm de bajada y 1.310 nm de subida) y otras con ONT XGS-PON (1.577 nm de bajada y 1.270 nm de subida). Cada ONT escucha solo su color y descarta el otro. Abajo, una barra de capacidad: 2,5 Gbit/s de bajada para las casas GPON y casi 10 Gbit/s para las XGS-PON, que se van llenando a medida que se migran clientes.</figcaption></figure><div class="prose"><p>Para el OSS, una migración es un <b>cambio masivo</b> (<i>mass change</i>): miles de órdenes parecidas que se ejecutan por <b>lotes</b> (<i>batches</i>) en <b>ventanas de mantenimiento</b> (<i>maintenance windows</i>), los horarios de madrugada en que se permite tocar la red. Cada lote mueve un grupo de clientes, por ejemplo los de un puerto PON. Para cada cliente, el OSS tiene que:</p><ul><li><b>Planificar</b>: elegir a quién se migra primero (los de 1.000 megas y los puertos más llenos), reservar los puertos nuevos y las ONT XGS-PON.</li><li><b>Cambiar el equipo</b>: una visita o un envío de la ONT nueva, con una orden de retiro de la vieja (capítulo 9).</li><li><b>Mover el servicio</b>: dar de alta la ONT nueva en el puerto nuevo, con el mismo perfil, las mismas VLAN y el mismo número.</li><li><b>Liberar</b>: borrar la ONT vieja del puerto GPON y devolverla a la bodega.</li><li><b>Registrar</b>: que el inventario diga qué clientes están en cada tecnología, porque el mismo plan necesita recetas distintas en cada una.</li></ul><p>El tamaño del lote es una decisión de riesgo. Lotes grandes terminan antes, pero si algo sale mal, sale mal para muchos a la vez, y quizá no haya tiempo de volver atrás antes de que amanezca. Lotes chicos son más seguros, pero la migración dura meses. Casi siempre se empieza con un <b>piloto</b> (<i>pilot</i>) pequeño para descubrir los problemas cuando todavía son baratos.</p></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Migración por lotes</h3></div><p class="hint">Hay que migrar los 8 puertos PON de Las Acacias, unas 205 casas. Mueve cuántos puertos se migran por ventana, la probabilidad de que un puerto salga mal y cuánto dura la vuelta atrás. Mira cuántas noches lleva la migración, cuántos clientes quedan expuestos en cada ventana y si alcanza el tiempo antes de las 6:00. Agrega un piloto y compara.</p><style>
+[id="11-lab-2"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="11-lab-2"] .o11b-tm{fill:var(--muted);font-size:12px}
+[id="11-lab-2"] .o11b-tb{fill:var(--ink);font:700 12px var(--f-display)}
+[id="11-lab-2"] .o11b-p{fill:var(--c-tra)}
+[id="11-lab-2"] .o11b-v{fill:var(--warm);opacity:.75}
+[id="11-lab-2"] .o11b-pi{fill:var(--c-enl)}
+[id="11-lab-2"] .o11b-eje{stroke:var(--line);stroke-width:1}
+[id="11-lab-2"] .o11b-lim{stroke:var(--warm);stroke-width:2;stroke-dasharray:6 4}
+</style>
+<div class="ctls">
+  <label class="ctl">Puertos PON por ventana <output id="o11b-nv">2</output><input type="range" id="o11b-n" min="1" max="8" step="1" value="2" aria-label="Puertos PON que se migran en cada ventana"></label>
+  <label class="ctl">Probabilidad de que un puerto salga mal <output id="o11b-pv">10 %</output><input type="range" id="o11b-p" min="1" max="40" step="1" value="10" aria-label="Probabilidad de falla por puerto"></label>
+  <label class="ctl">Duración de la vuelta atrás <output id="o11b-rv">40 min</output><input type="range" id="o11b-r" min="10" max="120" step="5" value="40" aria-label="Minutos que toma volver atrás un puerto"></label>
+</div>
+<div class="opciones"><label><span><input type="checkbox" id="o11b-pil"> Empezar con un piloto de un puerto (lo que se aprende baja a la mitad la probabilidad de falla de los siguientes)</span></label></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o11b-svg" viewBox="0 0 640 250" role="img" aria-label="Plan de noches de la migración: en cada noche, los puertos que se migran y el peor caso con todas las vueltas atrás, frente al límite de las 6:00"></svg></div>
+<div class="legend"><span><i style="background:var(--c-tra)"></i>migrar un puerto (25 min)</span><span><i style="background:var(--warm)"></i>vuelta atrás si todos salen mal</span><span><i style="background:var(--c-enl)"></i>piloto</span></div>
+<div class="readout texto" id="o11b-out" aria-live="polite"></div>
+<p class="hint">Datos de ejemplo: 8 puertos PON en Las Acacias, unas 26 casas por puerto, ventana de 1:00 a 6:00 (300 minutos). Cada puerto corta a sus clientes unos 25 minutos mientras se mueve. Para toda la red: unos 3.850 puertos, 8 centrales trabajando en paralelo.</p></div></section>
+<section><h2>Gestión de cambios en la red: ventanas, aprobación y riesgo</h2><div class="prose"><p>Un cambio de plan, una migración, la actualización del software de una OLT y el reemplazo de una tarjeta tienen algo en común: tocan la red que usan los clientes. La <b>gestión de cambios</b> (<i>change management</i>) es la disciplina que decide cuándo, cómo y con qué permiso se toca. Viene de <b>ITIL</b> (<i>Information Technology Infrastructure Library</i>), el conjunto de buenas prácticas de gestión de servicios de tecnología más usado en la industria, que el curso <a href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/temario.html" target="_blank" rel="noopener">Arquitectura de sistemas de un telco</a> presenta con sus primos COBIT e ISO 20000.</p><p>Cada cambio empieza con una <b>solicitud de cambio</b> (<i>change request</i>) que dice qué se va a tocar, por qué, cuándo, qué puede salir mal y cómo se vuelve atrás. Con eso se clasifica:</p><ul><li><b>Cambio estándar</b> (<i>standard change</i>): repetido, de bajo riesgo y con un procedimiento aprobado de antemano. El cambio de plan de Elena es uno: se hace miles de veces por mes y nadie lo aprueba uno por uno.</li><li><b>Cambio normal</b> (<i>normal change</i>): necesita evaluación y aprobación. La migración de un puerto PON lo es. La aprueba un <b>comité de cambios</b> (<i>Change Advisory Board</i>, <b>CAB</b>), un grupo de personas de red, sistemas, atención y negocio que revisa el riesgo y los cambios que chocan entre sí.</li><li><b>Cambio de emergencia</b> (<i>emergency change</i>): se hace ya, para arreglar una falla, con aprobación rápida y revisión posterior.</li></ul><p>El <b>riesgo</b> de un cambio se piensa como dos números: la <b>probabilidad</b> de que salga mal y el <b>impacto</b> si sale mal. El impacto lo calcula el inventario de servicios, con el mismo análisis del capítulo 10: tocar la tarjeta 5 de la <code>OLT-NORTE-1</code> pone en juego a 205 clientes y dos acuerdos de nivel de servicio. Por eso esos cambios van en la <b>ventana de mantenimiento</b>, de madrugada, con aviso previo a los clientes empresa (y entonces el tiempo de corte no cuenta para su acuerdo, como vimos) y con el <b>plan de vuelta atrás</b> (<i>rollback plan</i>) escrito y probado.</p></div><figure class="fig fig-flujo" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 330" style="min-width:680px" role="img" aria-label="Recorrido de un cambio en la red: solicitud con qué, por qué, cuándo y plan de vuelta atrás; evaluación de impacto y probabilidad por el OSS; clasificación en estándar, normal o de emergencia; aprobación del comité de cambios para los normales; ventana de mantenimiento de madrugada con aviso a los clientes; ejecución por el NOC; verificación de la red antes y después por el OSS. Si está bien, cierre con el inventario actualizado; si no, vuelta atrás al estado anterior y análisis. Los cambios estándar saltan la aprobación.">
+<style>.o11e-s{font-size:12px}</style><defs><marker id="o11e-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="o11e-fw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10" y="60" width="118" height="70" rx="9" class="c-tra"/><text x="69" y="84" text-anchor="middle" class="t t-b o11e-s">Solicitud</text>
+<text x="69" y="102" text-anchor="middle" class="t t-m o11e-s">qué y por qué,</text>
+<text x="69" y="117" text-anchor="middle" class="t t-m o11e-s">cómo volver</text>
+<text x="69" y="150" text-anchor="middle" class="t t-xs t-b t-m">PERSONA</text>
+<rect x="144" y="60" width="118" height="70" rx="9" class="c-tra"/><text x="203" y="84" text-anchor="middle" class="t t-b o11e-s">Evaluación</text>
+<text x="203" y="102" text-anchor="middle" class="t t-m o11e-s">impacto y</text>
+<text x="203" y="117" text-anchor="middle" class="t t-m o11e-s">probabilidad</text>
+<text x="203" y="150" text-anchor="middle" class="t t-xs t-b t-m">OSS</text>
+<line x1="128" y1="95" x2="141" y2="95" class="ln s-tra" style="stroke-width:2" marker-end="url(#o11e-fl)"/>
+<rect x="278" y="60" width="118" height="70" rx="9" class="c-tra"/><text x="337" y="84" text-anchor="middle" class="t t-b o11e-s">Clasificación</text>
+<text x="337" y="102" text-anchor="middle" class="t t-m o11e-s">estándar, normal</text>
+<text x="337" y="117" text-anchor="middle" class="t t-m o11e-s">o emergencia</text>
+<text x="337" y="150" text-anchor="middle" class="t t-xs t-b t-m">OSS</text>
+<line x1="262" y1="95" x2="275" y2="95" class="ln s-tra" style="stroke-width:2" marker-end="url(#o11e-fl)"/>
+<rect x="412" y="60" width="118" height="70" rx="9" class="c-tra"/><text x="471" y="84" text-anchor="middle" class="t t-b o11e-s">Aprobación</text>
+<text x="471" y="102" text-anchor="middle" class="t t-m o11e-s">comité de</text>
+<text x="471" y="117" text-anchor="middle" class="t t-m o11e-s">cambios (CAB)</text>
+<text x="471" y="150" text-anchor="middle" class="t t-xs t-b t-m">COMITÉ</text>
+<line x1="396" y1="95" x2="409" y2="95" class="ln s-tra" style="stroke-width:2" marker-end="url(#o11e-fl)"/>
+<rect x="546" y="60" width="118" height="70" rx="9" class="c-tra"/><text x="605" y="84" text-anchor="middle" class="t t-b o11e-s">Ventana</text>
+<text x="605" y="102" text-anchor="middle" class="t t-m o11e-s">madrugada,</text>
+<text x="605" y="117" text-anchor="middle" class="t t-m o11e-s">aviso a clientes</text>
+<text x="605" y="150" text-anchor="middle" class="t t-xs t-b t-m">NOC</text>
+<line x1="530" y1="95" x2="543" y2="95" class="ln s-tra" style="stroke-width:2" marker-end="url(#o11e-fl)"/>
+<rect x="680" y="60" width="118" height="70" rx="9" class="c-tra"/><text x="739" y="84" text-anchor="middle" class="t t-b o11e-s">Ejecución</text>
+<text x="739" y="102" text-anchor="middle" class="t t-m o11e-s">a mano o</text>
+<text x="739" y="117" text-anchor="middle" class="t t-m o11e-s">automatizada</text>
+<text x="739" y="150" text-anchor="middle" class="t t-xs t-b t-m">NOC</text>
+<line x1="664" y1="95" x2="677" y2="95" class="ln s-tra" style="stroke-width:2" marker-end="url(#o11e-fl)"/>
+<rect x="814" y="60" width="118" height="70" rx="9" class="c-tra"/><text x="873" y="84" text-anchor="middle" class="t t-b o11e-s">Verificación</text>
+<text x="873" y="102" text-anchor="middle" class="t t-m o11e-s">red antes</text>
+<text x="873" y="117" text-anchor="middle" class="t t-m o11e-s">y después</text>
+<text x="873" y="150" text-anchor="middle" class="t t-xs t-b t-m">OSS</text>
+<line x1="798" y1="95" x2="811" y2="95" class="ln s-tra" style="stroke-width:2" marker-end="url(#o11e-fl)"/>
+<path d="M337 60V36H547V56" class="ln ln-d" style="stroke-width:1.6" fill="none" marker-end="url(#o11e-fl)"/><text x="442" y="30" text-anchor="middle" class="t t-m o11e-s">el cambio estándar no pasa por el comité</text>
+<path d="M873 130V190H700V216" class="ln" style="stroke:var(--good);stroke-width:2" fill="none"/><path d="M873 190H900V216" class="ln" style="stroke:var(--warm);stroke-width:2" fill="none"/>
+<rect x="560" y="220" width="240" height="56" rx="9" class="c-enl"/><text x="680" y="243" text-anchor="middle" class="t t-b o11e-s">Bien: cierre</text><text x="680" y="261" text-anchor="middle" class="t t-m o11e-s">inventario actualizado</text>
+<rect x="810" y="220" width="140" height="56" rx="9" class="caja" style="stroke:var(--warm)"/><text x="880" y="243" text-anchor="middle" class="t t-b o11e-s" style="fill:var(--warm)">Mal: vuelta atrás</text><text x="880" y="261" text-anchor="middle" class="t t-m o11e-s">y análisis</text>
+<path d="M880 276V306H22V134" class="ln" style="stroke:var(--warm);stroke-width:1.6;stroke-dasharray:5 4" fill="none" marker-end="url(#o11e-fw)"/><text x="440" y="300" text-anchor="middle" class="t o11e-s" style="fill:var(--warm)">lo aprendido vuelve a la próxima solicitud</text>
+</svg></div><figcaption><b>El recorrido de un cambio en la red.</b> De izquierda a derecha: la solicitud de cambio; la evaluación, donde el inventario de servicios calcula el impacto y se estima la probabilidad; la clasificación en estándar, normal o de emergencia; la aprobación del comité de cambios para los normales; la ventana de mantenimiento con aviso a los clientes; la ejecución; la verificación, que compara el estado de la red antes y después. De la verificación salen dos caminos: si está bien, el cierre con el inventario actualizado; si no, la vuelta atrás, que regresa la red al estado anterior y abre un análisis. Debajo de cada paso, quién lo hace: el OSS, el comité o el NOC.</figcaption></figure><div class="prose"><p>El OSS participa en casi todos los pasos: calcula el impacto, marca los servicios como «en mantenimiento» para que atención lo sepa, suspende las alarmas esperadas y, al final, verifica que los servicios volvieron.</p></div></section>
+<section><h2>La automatización de cambios masivos</h2><div class="prose"><p>Migrar 205 casas a mano es posible; migrar cien mil, no. Los cambios masivos se automatizan: un programa toma la lista de clientes del inventario, arma los comandos de cada lote, los ejecuta en la ventana, verifica cada servicio y, si algo falla, vuelve atrás solo. Las herramientas para hacerlo (scripts, recetas de Ansible, APIs de las plataformas de gestión, el lote piloto y la verificación) se presentan en el capítulo 30 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/30-automatizacion-de-red.html" target="_blank" rel="noopener">Automatización de red</a>. Aquí basta con la idea: la automatización multiplica lo bueno y lo malo, y por eso un cambio masivo se automatiza <b>con</b> gestión de cambios, no en su lugar.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región revisó su inventario después de cinco años de operación y encontró que una parte importante de los puertos de sus cajas figuraban ocupados por servicios dados de baja. Las bajas se cerraban en el BSS, que dejaba de facturar, pero la orden hacia el OSS fallaba en silencio cuando el equipo ya no respondía, y nadie la rescataba. El resultado eran ventas rechazadas en zonas que sí tenían puertos libres. La solución fue doble: una conciliación que comparaba los servicios activos del inventario con los contratos vigentes del BSS y con lo que veían las OLT, y una regla para que ninguna baja se diera por cerrada hasta que el inventario confirmara la liberación de cada recurso.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en ventas, un cambio de plan bien diseñado no necesita visita: si el sistema te pide agendar una para subir de 200 a 500, pregunta por qué. Si trabajas en atención, una mudanza se agenda con la fecha en que el cliente llega a la casa nueva, no con la que se va de la vieja. Si trabajas en finanzas, revisa cuántas bajas del mes tienen todavía recursos sin liberar y equipos sin recuperar: es plata parada. Y si trabajas en la red, ningún cambio sin solicitud: el que «solo tarda cinco minutos» es el que nadie sabe deshacer.</p></div><div class="prose"><p>Lo que te llevas de este capítulo cabe en una frase: <b>liberar es tan importante como asignar: un recurso que no se libera es capacidad perdida.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué recurso cambia en un cambio de plan de 200 a 500 megas y cuáles se quedan igual?</summary><p>Cambia solo el perfil de velocidad (la política del BNG). Se quedan el puerto PON, la ONT, la caja, las VLAN, la dirección IP y el número.</p></details><details><summary>¿Para qué sirve un CoA en un cambio de plan?</summary><p>Para que el RADIUS le diga al BNG que cambie la política de una sesión abierta sin cortarla: el cliente sigue navegando y sube de velocidad en segundos.</p></details><details><summary>¿Por qué en una mudanza conviene activar primero en la dirección nueva y liberar después la vieja?</summary><p>Porque el cliente nunca queda sin servicio por culpa del operador, y si la instalación nueva falla, todavía tiene la anterior. El costo es tener dos juegos de recursos ocupados por un tiempo.</p></details><details><summary>¿Qué queda pendiente si una mudanza se corta justo después de activar en la dirección nueva?</summary><p>La desactivación y la liberación de la dirección vieja: la OLT sigue con la ONT registrada, el RADIUS con la cuenta vieja y el puerto de la caja ocupado por nadie (un puerto fantasma).</p></details><details><summary>¿Por qué un número de teléfono o una IP fija no se reasignan enseguida después de una baja?</summary><p>Por la cuarentena: para que al cliente nuevo no le lleguen llamadas o conexiones dirigidas al anterior.</p></details><details><summary>¿Qué diferencia hay entre un cambio estándar y uno normal?</summary><p>El estándar es repetido, de bajo riesgo y viene aprobado de antemano; el normal necesita evaluación de riesgo y la aprobación del comité de cambios.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo funciona la portabilidad numérica entre operadores y quién lleva la base de datos de los números portados?<small>Pista: busca «portabilidad numérica base de datos centralizada».</small></li><li>¿Qué es un multiplexor por división de longitud de onda (WDM) y cómo separa dos colores de luz en una misma fibra?<small>Pista: busca «WDM filtro coexistencia GPON XGS-PON».</small></li><li>¿Qué son 25G-PON y 50G-PON, y qué norma define a la segunda?<small>Pista: busca «ITU-T G.9804 50G-PON».</small></li><li>¿Qué es el prorrateo de una factura y cómo se calcula cuando el plan cambia a mitad de mes?<small>Pista: busca «prorrateo cambio de plan facturación».</small></li><li>¿Qué es un análisis posterior a un incidente «sin culpables» (<i>blameless postmortem</i>) y por qué se recomienda?<small>Pista: busca «blameless postmortem».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/43-cambio-de-plan.html" target="_blank" rel="noopener">Cambio de plan: la velocidad en caliente, capítulo 43 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/telco/30-automatizacion-de-red.html" target="_blank" rel="noopener">Automatización de red, capítulo 30 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc5176" target="_blank" rel="noopener">RFC 5176: Dynamic Authorization Extensions to RADIUS (inglés) <small>norma</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.9807.1" target="_blank" rel="noopener">UIT-T G.9807.1: XGS-PON (inglés) <small>norma</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Change_management_%28ITSM%29" target="_blank" rel="noopener">Change management en ITSM (Wikipedia, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const INI={ap:'en uso',ao:'registrada',ar:'activa',pp:'libre',po:'—',pr:'—',num:'A',srv:'A',inv:'Las Acacias'};
+  const FIN={ap:'libre',ao:'borrada',ar:'borrada',pp:'en uso',po:'registrada',pr:'activa',num:'P',srv:'P',inv:'Los Pinos'};
+  const P={
+    fac:['Factibilidad en Los Pinos','Hay caja con puerto libre en la dirección nueva: NAP-PIN-06 tiene el puerto 3 libre y el puerto PON 0/2/4 de la OLT-SUR-1 tiene lugar.',{}],
+    res:['Reserva en Los Pinos','Se reservan el puerto 3 de NAP-PIN-06 y el lugar 9 del puerto PON 0/2/4. Nadie más puede venderlos.',{pp:'reservado',po:'reservada'}],
+    vis:['Visita en Los Pinos','La cuadrilla de la zona Sur tiende la acometida y conecta la ONT EJMP0002D214, que viajó con Carmen.',{pp:'en uso'}],
+    act:['Activación en Los Pinos','La OLT-SUR-1 da de alta la ONT como 0/2/4/9, el RADIUS autoriza la sesión en el BNG de la central Sur y el número (02) 555-0148 se registra en la dirección nueva.',{po:'registrada',pr:'activa',num:'P',srv:'P'}],
+    ver:['Verificación','Carmen navega en Los Pinos y tiene tono. Recién ahora se puede tocar Las Acacias.',{}],
+    des:['Desactivación en Las Acacias','La OLT-NORTE-1 borra la ONT 0/5/3/5 y el RADIUS borra la cuenta vieja.',{ao:'borrada',ar:'borrada'}],
+    lib:['Liberación en Las Acacias','El puerto 6 de NAP-ACA-14 y el lugar 5 del puerto 0/5/3 vuelven a estar libres. La acometida se queda en la casa 214.',{ap:'libre'}],
+    cie:['Cierre','El inventario de servicios registra la dirección nueva y el BSS cambia la dirección de facturación.',{inv:'Los Pinos'}]
+  };
+  const ORD={A:['fac','res','vis','act','ver','des','lib','cie'],B:['fac','res','des','lib','vis','act','ver','cie']};
+  let k=0;
+  function estado(est){const st=Object.assign({},INI);ORD[est].slice(0,k).forEach(id=>{Object.assign(st,P[id][2]);});
+    if(est==='B'&&k>=3&&st.srv==='A')st.srv='-';
+    if(est==='A'&&k>=3&&st.srv==='A')st.srv='-';
+    return st;}
+  const cl=v=>v==='en uso'||v==='registrada'||v==='activa'?'uso':v==='reservado'||v==='reservada'?'res':v==='libre'||v==='borrada'?'lib':'';
+  function fila(n,v,mal){return '<tr><td>'+n+'</td><td><span class="o11a-e '+(mal?'mal':cl(v))+'">'+v+'</span></td></tr>';}
+  function pinta(){
+    const est=$('#o11a-est').value,ord=ORD[est],st=estado(est);
+    $('#o11a-pasos').innerHTML=ord.map((id,i)=>'<li class="'+(i<k-1?'hecho':i===k-1?'ahora':'')+'">'+(i+1)+'. '+P[id][0]+'</li>').join('');
+    const fantasma=st.srv!=='A'&&st.ap==='en uso';
+    $('#o11a-ac').innerHTML=fila('Puerto 6 de NAP-ACA-14',st.ap,fantasma&&st.srv==='P')+fila('ONT en 0/5/3/5',st.ao,st.srv==='P'&&st.ao==='registrada')+fila('Cuenta en el RADIUS',st.ar,st.srv==='P'&&st.ar==='activa')+fila('Número (02) 555-0148',st.num==='A'?'aquí':'ya no',false);
+    $('#o11a-pi').innerHTML=fila('Puerto 3 de NAP-PIN-06',st.pp)+fila('ONT en 0/2/4/9',st.po)+fila('Cuenta en el RADIUS',st.pr)+fila('Número (02) 555-0148',st.num==='P'?'aquí':'todavía no',false);
+    const c=$('#o11a-carmen');
+    if(st.srv==='A'){c.textContent='Carmen navega en Las Acacias';c.style.background='var(--accent-soft)';c.style.color='var(--accent)';}
+    else if(st.srv==='P'){c.textContent='Carmen navega en Los Pinos';c.style.background='var(--good-soft)';c.style.color='var(--good)';}
+    else{c.textContent='Carmen está sin servicio';c.style.background='var(--warm-soft)';c.style.color='var(--warm)';}
+    let r='';
+    if(k===0)r='<span>Aprieta «Siguiente paso». En cada paso, la lectura dice qué quedaría pendiente si la orden se cortara justo ahí.</span>';
+    else{
+      const id=ord[k-1];r='<span class="big">Paso '+k+': '+P[id][0]+'</span><span>'+P[id][1]+'</span>';
+      const pend=[];
+      if(k<ord.length){
+        if(st.pp==='reservado'&&st.srv!=='P')pend.push('el puerto de Los Pinos queda reservado sin cliente: vencerá o habrá que liberarlo a mano (capítulo 5)');
+        if(st.srv==='P'&&st.ao==='registrada')pend.push('la OLT-NORTE-1 sigue con una ONT registrada que ya no está ahí');
+        if(st.srv==='P'&&st.ar==='activa')pend.push('el RADIUS tiene una cuenta de más');
+        if(st.srv!=='A'&&st.ap==='en uso')pend.push('el puerto 6 de NAP-ACA-14 queda como puerto fantasma: ocupado por nadie');
+        if(st.srv==='-')pend.push('Carmen queda sin servicio hasta que alguien retome la orden: es lo primero que se rescata');
+        if(est==='B'&&st.ap==='libre'&&st.srv!=='P')pend.push('ya no hay vuelta atrás: el puerto de Las Acacias puede venderse a otro');
+        if(st.inv==='Las Acacias'&&st.srv==='P')pend.push('el inventario y el BSS siguen con la dirección vieja');
+        r+='<span class="warn">Si la orden se corta aquí: '+(pend.length?pend.join('; ')+'.':'nada grave, solo hay que retomarla.')+'</span><span>Quién lo arregla: una persona en la bandeja de fallout (capítulo 6), comparando el inventario con lo que ven las OLT.</span>';
+      }else r+='<span class="ok">Orden completa: todo lo de Las Acacias quedó libre y todo lo de Los Pinos, en uso.</span>';
+    }
+    $('#o11a-out').innerHTML=r;
+    $('#o11a-sig').disabled=k>=ord.length;$('#o11a-ant').disabled=k===0;
+  }
+  $('#o11a-sig').addEventListener('click',()=>{k++;pinta();});
+  $('#o11a-ant').addEventListener('click',()=>{if(k)k--;pinta();});
+  $('#o11a-ini').addEventListener('click',()=>{k=0;pinta();});
+  $('#o11a-est').addEventListener('change',()=>{k=0;pinta();});
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const PUERTOS=8, CLI=26, DUR=25, VEN=300, RED=3850, CEN=8;
+  const f=(x,d)=>x.toLocaleString('es',{maximumFractionDigits:d||0});
+  function calc(){
+    const n=+$('#o11b-n').value, p0=+$('#o11b-p').value/100, rb=+$('#o11b-r').value, pil=$('#o11b-pil').checked;
+    $('#o11b-nv').textContent=n;$('#o11b-pv').textContent=f(p0*100)+' %';$('#o11b-rv').textContent=rb+' min';
+    const noches=[];let rest=PUERTOS;
+    if(pil){noches.push({n:1,p:p0,pil:true});rest--;}
+    const p=pil?p0/2:p0;
+    while(rest>0){const m=Math.min(n,rest);noches.push({n:m,p});rest-=m;}
+    const X=m=>70+m/420*550;
+    let h='<text x="8" y="16" class="o11b-tm">minutos desde la 1:00</text>';
+    for(let m=0;m<=420;m+=60)h+='<line x1="'+X(m)+'" y1="24" x2="'+X(m)+'" y2="'+(30+noches.length*26)+'" class="o11b-eje"/><text x="'+X(m)+'" y="'+(46+noches.length*26)+'" text-anchor="middle" class="o11b-tm">'+(1+m/60)+':00</text>';
+    h+='<line x1="'+X(VEN)+'" y1="20" x2="'+X(VEN)+'" y2="'+(34+noches.length*26)+'" class="o11b-lim"/><text x="'+(X(VEN)+4)+'" y="18" class="o11b-tm" style="fill:var(--warm)">6:00 cierra la ventana</text>';
+    let peorFuera=0;
+    noches.forEach((q,i)=>{const y=30+i*26;h+='<text x="8" y="'+(y+15)+'" class="o11b-tb">noche '+(i+1)+'</text>';
+      for(let j=0;j<q.n;j++)h+='<rect x="'+(X(j*DUR)+1)+'" y="'+y+'" width="'+(X(DUR)-X(0)-2)+'" height="20" rx="3" class="'+(q.pil?'o11b-pi':'o11b-p')+'"/>';
+      const fin=q.n*DUR, peor=fin+q.n*rb;
+      h+='<rect x="'+X(fin)+'" y="'+(y+5)+'" width="'+Math.max(0,Math.min(X(peor),X(420))-X(fin))+'" height="10" rx="2" class="o11b-v"/>';
+      if(peor>VEN)peorFuera++;});
+    $('#o11b-svg').setAttribute('viewBox','0 0 640 '+(60+noches.length*26));
+    $('#o11b-svg').innerHTML=h;
+    const q=noches[noches.length>1&&pil?1:0];
+    const exp=q.n*CLI, pal=1-Math.pow(1-q.p,q.n), esp=q.n*q.p, fueraEsp=q.n*DUR+esp*rb>VEN;
+    const nochesRed=Math.ceil(RED/CEN/n)+(pil?1:0);
+    let r='<span class="big">'+noches.length+' noches para Las Acacias'+(pil?' (con el piloto)':'')+'</span>';
+    r+='<span>Por noche: '+q.n+' puertos, unos '+exp+' clientes con un corte de 25 minutos cada uno.</span>';
+    r+='<span>Probabilidad de que al menos un puerto salga mal en una noche: '+f(pal*100)+' %. Puertos con vuelta atrás esperados por noche: '+f(esp,1)+'.</span>';
+    r+='<span class="'+(peorFuera?'warn':'ok')+'">'+(peorFuera?'En '+peorFuera+' de '+noches.length+' noches, si todo sale mal, la vuelta atrás no termina antes de las 6:00: '+(q.n*CLI)+' clientes amanecerían sin servicio.':'Aun en el peor caso, todas las vueltas atrás terminan antes de las 6:00.')+(fueraEsp?' Incluso el caso esperado se pasa de la ventana.':'')+'</span>';
+    r+='<span>Para toda la red, con el mismo ritmo en las 8 centrales: unas '+f(nochesRed)+' noches (unos '+f(nochesRed/30,1)+' meses).</span>';
+    $('#o11b-out').innerHTML=r;
+  }
+  ['#o11b-n','#o11b-p','#o11b-r'].forEach(s=>$(s).addEventListener('input',calc));
+  $('#o11b-pil').addEventListener('change',calc);
+  calc();
+})();
+</script>
+</body>
+</html>
