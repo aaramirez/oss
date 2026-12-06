@@ -4,7 +4,7 @@ Cómo un operador convierte una venta en un servicio funcionando y lo mantiene v
 
 **Ver en línea:** https://aaramirez.github.io/oss/
 
-Este repositorio solo tiene el sitio generado. El curso está en preparación: la tabla de contenido ya está publicada para revisión.
+Este repositorio solo tiene el sitio generado. Curso completo: 12 capítulos con laboratorios interactivos, diagramas y prácticas.
 
 | # | Capítulo |
 |---|---|
