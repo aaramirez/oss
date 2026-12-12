@@ -1,0 +1,35 @@
+# OSS: los sistemas que operan la red
+
+> Cómo un operador convierte una venta en un servicio funcionando y lo mantiene vivo: producto, servicio y recurso, inventario físico y lógico, factibilidad y asignación de recursos, la orden de servicio, la orquestación, la activación, la fuerza de campo, la gestión de servicio y el camino hacia la red autónoma.
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/oss/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/oss/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/oss/temario.md)
+
+## Parte 1 · El mapa de la operación
+
+- [01. Qué es el OSS](https://aaramirez.github.io/oss/01-que-es-el-oss.md)
+- [02. Producto, servicio y recurso](https://aaramirez.github.io/oss/02-producto-servicio-recurso.md)
+
+## Parte 2 · Saber qué hay
+
+- [03. Inventario físico](https://aaramirez.github.io/oss/03-inventario-fisico.md)
+- [04. Inventario lógico](https://aaramirez.github.io/oss/04-inventario-logico.md)
+- [05. Factibilidad y asignación](https://aaramirez.github.io/oss/05-factibilidad-y-asignacion.md)
+
+## Parte 3 · Hacerlo funcionar
+
+- [06. La orden de servicio](https://aaramirez.github.io/oss/06-orden-de-servicio.md)
+- [07. Orquestación](https://aaramirez.github.io/oss/07-orquestacion.md)
+- [08. Activación](https://aaramirez.github.io/oss/08-activacion.md)
+- [09. Fuerza de campo](https://aaramirez.github.io/oss/09-fuerza-de-campo.md)
+
+## Parte 4 · Mantenerlo vivo
+
+- [10. Gestión de servicio](https://aaramirez.github.io/oss/10-gestion-de-servicio.md)
+- [11. Ciclo de vida del servicio](https://aaramirez.github.io/oss/11-ciclo-de-vida-del-servicio.md)
+- [12. Hacia la red autónoma](https://aaramirez.github.io/oss/12-hacia-la-red-autonoma.md)
